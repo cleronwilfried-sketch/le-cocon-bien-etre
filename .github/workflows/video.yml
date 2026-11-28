@@ -1,0 +1,23 @@
+name: Publicité Le Cocon
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/render.py'
+      - '.github/workflows/video.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install pillow
+      - run: python video/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: le-cocon-publicite
+          path: video/output/le-cocon.mp4
+          retention-days: 14
