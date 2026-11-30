@@ -305,3 +305,10 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 .hero-home.with-storefront{background:linear-gradient(90deg,rgba(26,35,38,.92),rgba(26,35,38,.65) 55%,rgba(26,35,38,.38)),url('/assets/galerie-facade.webp') center center/cover no-repeat!important}
 .hero-home.with-storefront::before{display:none!important}
 @media(max-width:767px){.hero-home.with-storefront{background:linear-gradient(0deg,rgba(26,35,38,.86),rgba(26,35,38,.52)),url('/assets/galerie-facade.webp') center center/cover no-repeat!important}}
+
+/* Explicit photo stacking on all viewport sizes. */
+#app .hero-home.with-storefront{position:relative!important;isolation:isolate!important;background:#242d2f!important}
+#app .hero-home.with-storefront > img.hero-facade-photo{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;z-index:0!important}
+#app .hero-home.with-storefront > img.hero-facade-photo + span{z-index:1!important}
+#app .hero-home.with-storefront > .copy{position:relative!important;z-index:2!important}
+@media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo + span{background:linear-gradient(0deg,rgba(26,35,38,.86),rgba(26,35,38,.52))!important}}
