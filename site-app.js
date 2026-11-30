@@ -115,7 +115,7 @@ function legal(which){
 }
 function updatePageMetadata(id){
  const titles={
- '':'Le Cocon Bien-être | Head Spa et massage à Pont-l’Évêque',
+ '':'Head Spa et massage à Pont-l’Évêque | Le Cocon Bien-être',
  'soins':'Soins et massages bien-être à Pont-l’Évêque | Le Cocon',
  'head-spa':'Head Spa à Pont-l’Évêque | Le Cocon Bien-être',
  'massage-bien-etre':'Massage bien-être à Pont-l’Évêque | Le Cocon',
@@ -135,7 +135,7 @@ function updatePageMetadata(id){
  const title=titles[canonicalId]||'Le Cocon Bien-être à Pont-l’Évêque';
  document.title=title;
  const desc=document.querySelector('meta[name="description"]');
- if(desc)desc.content=canonicalId?'Découvrez '+title.replace(/ \| .*/, '')+'. Retrouvez les informations et réservez vos soins au Cocon sur Planity.':'Découvrez Le Cocon, salon de Head Spa et de massages bien-être à Pont-l’Évêque (Calvados). Modelages, réflexologie, soins à deux successifs et cartes cadeaux. Réservation sur Planity.';
+ if(desc && (location.hash || location.pathname==='/' || location.pathname==='/index.html'))desc.content=canonicalId?'Découvrez '+title.replace(/ \| .*/, '')+'. Retrouvez les informations et réservez vos soins au Cocon sur Planity.':'Découvrez Le Cocon, salon de Head Spa et de massages bien-être à Pont-l’Évêque (Calvados). Modelages, réflexologie, soins à deux successifs et cartes cadeaux. Réservation sur Planity.';
  const canonical=document.querySelector('link[rel="canonical"]');
  if(canonical)canonical.href='https://www.lecocon14.com/'+(canonicalId||'');
  const ogTitle=document.querySelector('meta[property="og:title"]');
