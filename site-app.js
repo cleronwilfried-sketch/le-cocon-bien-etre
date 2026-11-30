@@ -139,7 +139,7 @@ function updatePageMetadata(id){
  const canonical=document.querySelector('link[rel="canonical"]');
  if(canonical)canonical.href='https://www.lecocon14.com/'+(canonicalId||'');
  const ogTitle=document.querySelector('meta[property="og:title"]');
- if(ogTitle)ogTitle.content=title;
+ if(ogTitle && (location.hash || location.pathname==='/' || location.pathname==='/index.html'))ogTitle.content=title;
  const ogDescription=document.querySelector('meta[property="og:description"]');
  if(ogDescription&&desc)ogDescription.content=desc.content;
  const ogUrl=document.querySelector('meta[property="og:url"]');
