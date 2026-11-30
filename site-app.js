@@ -113,7 +113,37 @@ function legal(which){
  const p=localizedLegal(which),t=LEGAL_TRANSLATIONS[lang];
  return `<section class="legal-page"><div class="legal-wrap"><a class="legal-back" href="/#/">← ${t?t.back:"Retour à l’accueil"}</a><span class="eyebrow">LE COCON · ${t?t.info:"INFORMATIONS"}</span><h1>${p.title}</h1><p class="legal-intro">${p.intro}</p>${p.sections.map(([title,body])=>`<section class="legal-panel"><h2>${title}</h2>${body}</section>`).join('')}<div class="mini-links"><a href="/#/mentions-legales">${t?t.legal:"Mentions légales"}</a><a href="/#/politique-confidentialite">${t?t.privacy:"Confidentialité"}</a><a href="/#/cookies">${t?t.cookies:"Cookies"}</a></div></div></section>`;
 }
-function render(){if(/^#\/?contact\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/contact-et-acces');if(/^#\/?experience\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/le-lieu');if(/^#\/?bons-cadeaux\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/cartes-cadeaux');nav();const route=decodeURIComponent(location.hash.replace(/^#\/?/,'')),id=location.hash?route.replace(/^\//,''):(document.body.dataset.appRoute||'');let html= id===''?home():id==='soins'?list():id==='le-lieu'?place():id==='galerie'?galleryPage():id==='cartes-cadeaux'?gifts():id==='bien-etre-a-deux'?duoPage():id==='entreprises'?companyPage():id==='contact-et-acces'?contact():['mentions-legales','politique-confidentialite','cookies'].includes(id)?legal(id):SERVICES.find(s=>s.id===id)?details(SERVICES.find(s=>s.id===id)):home();document.getElementById('app').innerHTML=html;document.getElementById('links').classList.remove('open');document.getElementById('hamb').setAttribute('aria-expanded','false');document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===link(id)));window.scrollTo(0,0);}
+function updatePageMetadata(id){
+ const titles={
+ '':'Le Cocon Bien-être | Head Spa et massage à Pont-l’Évêque',
+ 'soins':'Soins et massages bien-être à Pont-l’Évêque | Le Cocon',
+ 'head-spa':'Head Spa à Pont-l’Évêque | Le Cocon Bien-être',
+ 'massage-bien-etre':'Massage bien-être à Pont-l’Évêque | Le Cocon',
+ 'massage-pierres-chaudes':'Massage aux pierres chaudes à Pont-l’Évêque | Le Cocon',
+ 'reflexologie-plantaire':'Réflexologie plantaire à Pont-l’Évêque | Le Cocon',
+ 'reflexologie-palmaire':'Réflexologie palmaire à Pont-l’Évêque | Le Cocon',
+ 'naturopathie':'Naturopathie à Pont-l’Évêque | Le Cocon',
+ 'massage-huiles':'Massage aux huiles à Pont-l’Évêque | Le Cocon',
+ 'massages-en-entreprise':'Massages en entreprise dans le Calvados | Le Cocon',
+ 'bien-etre-a-deux':'Bien-être à deux à Pont-l’Évêque | Le Cocon',
+ 'cartes-cadeaux':'Cartes cadeaux Head Spa et massage | Le Cocon',
+ 'galerie':'Photos du salon Le Cocon à Pont-l’Évêque',
+ 'le-lieu':'Le salon Le Cocon à Pont-l’Évêque',
+ 'contact-et-acces':'Contact et accès au Cocon | Pont-l’Évêque'
+ };
+ const canonicalId=id==='entreprises'?'massages-en-entreprise':id;
+ const title=titles[canonicalId]||'Le Cocon Bien-être à Pont-l’Évêque';
+ document.title=title;
+ const desc=document.querySelector('meta[name="description"]');
+ if(desc&&canonicalId)desc.content='Découvrez '+title.replace(/ \| .*/, '')+'. Retrouvez les informations et réservez vos soins au Cocon sur Planity.';
+ const canonical=document.querySelector('link[rel="canonical"]');
+ if(canonical)canonical.href='https://www.lecocon14.com/'+(canonicalId||'');
+ const ogTitle=document.querySelector('meta[property="og:title"]');
+ if(ogTitle)ogTitle.content=title;
+ const ogUrl=document.querySelector('meta[property="og:url"]');
+ if(ogUrl)ogUrl.content='https://www.lecocon14.com/'+(canonicalId||'');
+}
+function render(){if(/^#\/?contact\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/contact-et-acces');if(/^#\/?experience\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/le-lieu');if(/^#\/?bons-cadeaux\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/cartes-cadeaux');nav();const route=decodeURIComponent(location.hash.replace(/^#\/?/,'')),id=location.hash?route.replace(/^\//,''):(document.body.dataset.appRoute||'');let html= id===''?home():id==='soins'?list():id==='le-lieu'?place():id==='galerie'?galleryPage():id==='cartes-cadeaux'?gifts():id==='bien-etre-a-deux'?duoPage():(id==='entreprises'||id==='massages-en-entreprise')?companyPage():id==='contact-et-acces'?contact():['mentions-legales','politique-confidentialite','cookies'].includes(id)?legal(id):SERVICES.find(s=>s.id===id)?details(SERVICES.find(s=>s.id===id)):home();document.getElementById('app').innerHTML=html;updatePageMetadata(id);document.getElementById('links').classList.remove('open');document.getElementById('hamb').setAttribute('aria-expanded','false');document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===link(id)));window.scrollTo(0,0);}
 document.getElementById('brand-logo').src=HEADER_ORIGINAL_LOTUS;document.getElementById('language').value=lang;document.getElementById('language').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('lecocon-lang',lang)}catch(e){}render()});document.getElementById('hamb').addEventListener('click',()=>{let links=document.getElementById('links'),on=links.classList.toggle('open');document.getElementById('hamb').setAttribute('aria-expanded',String(on))});window.addEventListener('hashchange',render);
 const lightbox=document.getElementById('lightbox');
 const giftPreviewStyle=document.createElement('style');
