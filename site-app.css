@@ -70,7 +70,7 @@ main{min-height:65vh}.hero{display:grid;grid-template-columns:1fr 1fr;min-height
 
 /* Accueil signature — photographie de la vitrine, fondu graphite et signature. */
 .hero-home{position:relative;min-height:770px;display:flex!important;align-items:center!important;overflow:hidden!important;padding:clamp(45px,7vw,100px) clamp(25px,8vw,120px)!important;background:#242d2f!important;isolation:isolate}
-.hero-home:before{content:''!important;display:block!important;position:absolute!important;inset:0!important;left:0!important;top:0!important;transform:none!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;z-index:-2!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(26,35,38,.98) 0%,rgba(26,35,38,.92) 26%,rgba(26,35,38,.55) 57%,rgba(26,35,38,.33) 100%),linear-gradient(0deg,#222c2f 0%,transparent 35%),url('./01.jpg') center 44%/cover no-repeat!important;filter:saturate(.8)}
+.hero-home:before{content:''!important;display:block!important;position:absolute!important;inset:0!important;left:0!important;top:0!important;transform:none!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;z-index:-2!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(26,35,38,.98) 0%,rgba(26,35,38,.92) 26%,rgba(26,35,38,.55) 57%,rgba(26,35,38,.33) 100%),linear-gradient(0deg,#222c2f 0%,transparent 35%),url('./assets/galerie-facade.webp') center center/cover no-repeat!important;filter:saturate(.8)}
 .hero-home:after{content:''!important;position:absolute!important;right:-100px!important;top:8%!important;width:590px!important;height:590px!important;border:1px solid rgba(221,184,145,.18)!important;border-radius:50%!important;pointer-events:none!important}
 .hero-home .copy{max-width:710px!important;padding:20px 0!important;position:relative;z-index:2}
 .hero-logo-lockup{max-width:390px!important;margin:0 0 30px!important}
@@ -81,7 +81,7 @@ main{min-height:65vh}.hero{display:grid;grid-template-columns:1fr 1fr;min-height
 .hero-home .hero-side{display:none!important}
 .hero-home .eyebrow{color:#e4be95}
 .hero-home .btn{box-shadow:0 8px 30px rgba(0,0,0,.15)}
-@media(max-width:760px){.hero-home{min-height:700px;padding:58px 22px!important}.hero-home:before{background:linear-gradient(0deg,rgba(27,36,39,.93),rgba(27,36,39,.60)),url('./01.jpg') center/cover no-repeat!important}.hero-home h1{font-size:clamp(52px,11vw,75px)!important}.hero-logo-lockup{max-width:290px!important}}
+@media(max-width:760px){.hero-home{min-height:700px;padding:58px 22px!important}.hero-home:before{background:linear-gradient(0deg,rgba(27,36,39,.93),rgba(27,36,39,.60)),url('./assets/galerie-facade.webp') center center/cover no-repeat!important}.hero-home h1{font-size:clamp(52px,11vw,75px)!important}.hero-logo-lockup{max-width:290px!important}}
 
 .hero-home.with-storefront{isolation:isolate;background:linear-gradient(90deg,rgba(23,30,33,.94) 0%,rgba(24,31,34,.75) 43%,rgba(24,31,34,.32) 100%),var(--storefront) center center / cover no-repeat;min-height:680px;display:flex;align-items:center}
 .hero-home.with-storefront .copy{width:min(650px,100%);padding:45px 0}
