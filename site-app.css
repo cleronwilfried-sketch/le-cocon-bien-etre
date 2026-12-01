@@ -585,3 +585,36 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .section.contact-access .cocon-social{margin-top:16px;padding-top:12px}
 #app > .section.contact-access .contact-directory{margin-top:16px;padding-top:12px}
 }
+
+/* Contact: editorial desktop layout, practical details and map side by side. */
+@media(min-width:1024px){
+#app > .contact-access{padding:24px 0 42px!important}
+#app > .contact-access > .container{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px 24px;align-items:start}
+#app > .contact-access .sectiontop{grid-column:1/-1;width:100%;margin:0 0 2px!important}
+#app > .contact-access .contact-unified{display:grid;grid-template-columns:1fr 1fr;margin:0!important;align-self:stretch;background:linear-gradient(135deg,#303b3d,#293335);border-radius:8px}
+#app > .contact-access .contact-column{padding:18px 20px!important}
+#app > .contact-access .contact-column > h2{font-size:25px!important;line-height:1.15;margin:0 0 13px!important}
+#app > .contact-access .contact-column .eyebrow{font-size:10px;letter-spacing:.13em;margin-bottom:4px}
+#app > .contact-access .contact-details{gap:10px!important}
+#app > .contact-access .contact-details p{font-size:14px;line-height:1.5}
+#app > .contact-access .contact-phone a{font-size:clamp(20px,1.85vw,27px);white-space:nowrap}
+#app > .contact-access .contact-address{font-size:15px;line-height:1.6;margin:0 0 12px}
+#app > .contact-access .contact-actions{gap:7px;margin-top:12px!important}
+#app > .contact-access .contact-gold-link,#app > .contact-access .contact-visit .btn{min-height:36px;padding:8px 10px;font-size:12px}
+#app > .contact-access .contact-directory{margin-top:14px!important;padding-top:12px!important}
+#app > .contact-access .contact-directory a{font-size:12px;line-height:1.4}
+#app > .contact-access .cocon-social{margin:14px 0 0!important;padding:12px 0 0!important}
+#app > .contact-access .contact-column .cocon-social h2{font:600 12px/1.5 Arial,sans-serif!important;letter-spacing:.02em;margin:0 0 8px!important;color:var(--gold)}
+#app > .contact-access .cocon-social-links{gap:6px;flex-wrap:wrap}
+#app > .contact-access .cocon-social .cocon-social-link{font-size:11px;padding:7px 8px;gap:5px}
+#app > .contact-access .cocon-social-link svg{width:15px;height:15px}
+#app > .contact-access .contact-map{align-self:stretch;min-width:0;margin:0!important}
+#app > .contact-access .contact-map .map-wrap{height:100%!important;min-height:320px;position:relative;overflow:hidden;border:1px solid rgba(223,185,142,.25);border-radius:8px}
+#app > .contact-access .contact-map iframe{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important;border:0}
+#app > .contact-access .contact-local{grid-column:1/-1;margin:0 auto!important;font-size:12px}
+#app > .contact-access .review-feature{grid-column:1/-1;margin:0!important;padding:0!important}
+#app > .contact-access .review-feature-inner{padding:16px 22px!important;min-height:0!important}
+#app > .contact-access .review-feature-copy h2{font-size:clamp(23px,2.1vw,30px)!important;margin:4px 0!important}
+#app > .contact-access .review-feature-copy p{font-size:13px;margin:0!important}
+#app > .contact-access .review-feature-button{padding:10px 16px!important;min-height:44px!important}
+}
