@@ -429,3 +429,13 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home.with-storefront .actions .btn{text-shadow:none!important;filter:none}
 #app .hero-home.with-storefront .actions .btn:first-child{color:#20282b!important;background:#d8b58c!important;font-weight:700}
 @media(max-width:767px){#app .hero-home.with-storefront > .copy::before{inset:-16px -12px;background:radial-gradient(ellipse at center,rgba(15,21,22,.65) 0%,rgba(15,21,22,.50) 50%,rgba(15,21,22,.16) 82%,transparent 100%)}}
+
+/* Match the digital Christmas lights to the warm-white lights on the real storefront. */
+#app .hero-home .cocon-festive-bulb{background:#fff0d6;box-shadow:0 0 6px 2px #ffe4bb,0 0 15px 4px #ffd6a063}
+#app .hero-home .cocon-festive-drop{background:#e8cba2}
+#app .hero-home .cocon-festive-drop:after{color:#fff0d6;text-shadow:0 0 7px #ffe0af,0 0 13px #ffd4a066}
+#app .hero-home .cocon-festive-spark{color:#fff1dc;text-shadow:0 0 5px #ffe2b8,0 0 10px #ffd7a077}
+#app .hero-home .cocon-festive-bauble:after{color:#fff1db;text-shadow:0 0 5px #ffe6c4}
+#app .hero-home .cocon-festive-greeting{color:#ffebd0;text-shadow:0 0 6px #ffdbab77;animation:cocon-warm-white-greeting 3s ease-in-out infinite alternate}
+@keyframes cocon-warm-white-greeting{from{text-shadow:0 0 4px #ffdbab44}to{text-shadow:0 0 10px #ffe0b399}}
+@media(prefers-reduced-motion:reduce){#app .hero-home .cocon-festive-greeting{animation:none!important}}
