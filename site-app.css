@@ -378,3 +378,5 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home.with-storefront .actions .btn{min-height:40px!important;padding-top:8px!important;padding-bottom:8px!important}
 #app .hero-home.with-storefront .actions .christmas-gift-cta{min-height:44px!important}
 }
+
+.home-treatment-band{gap:12px clamp(14px,2.4vw,36px);padding:16px 20px;text-align:center;align-items:center;font-size:10px;letter-spacing:.11em}.home-treatment-band span{white-space:nowrap}@media(max-width:767px){.home-treatment-band{gap:9px 16px;padding:13px 12px;font-size:10px}}
