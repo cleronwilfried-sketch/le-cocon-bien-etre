@@ -532,7 +532,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .section:first-child .sectiontop{margin:0 auto 24px}
 #app > .section:first-child .sectiontop p{line-height:1.6;margin:8px 0}
 #app > .section:first-child .grid{gap:16px}
-#app > .section:first-child .card img{height:clamp(145px,23vh,220px)}
+
 #app > .section:first-child .card .body{padding:16px 18px}
 #app > .section:first-child .card h3{font-size:25px;margin:6px 0}
 #app > .section:first-child .card p{line-height:1.55;margin:6px 0}
@@ -619,21 +619,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .contact-access .review-feature-button{padding:10px 16px!important;min-height:44px!important}
 }
 
-/* Desktop treatment catalogue: compact introduction, uncropped photographs, readable cards. */
-@media(min-width:1024px){
-#app > .treatments-page:first-child{padding:20px 0 42px!important}
-#app > .treatments-page .sectiontop{max-width:none;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:22px;row-gap:4px;text-align:left;margin:0 0 18px!important}
-#app > .treatments-page .sectiontop .eyebrow{flex-basis:100%}
-#app > .treatments-page .sectiontop h1{font-size:clamp(34px,3vw,46px)!important;margin:0!important;line-height:1.12}
-#app > .treatments-page .sectiontop p{font-size:15px;margin:0!important;line-height:1.5}
-#app > .treatments-page .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px!important;align-items:stretch}
-#app > .treatments-page .card{display:flex;flex-direction:column;background:#303b3d;border:1px solid rgba(223,185,142,.25);border-radius:5px}
-#app > .treatments-page .card img{width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;background:#222b2d;display:block}
-#app > .treatments-page .card .body{padding:14px 18px 17px!important;flex:1}
-#app > .treatments-page .card .body .eyebrow{font-size:9px;letter-spacing:.13em}
-#app > .treatments-page .card h3{font-size:25px!important;line-height:1.15;margin:6px 0!important}
-#app > .treatments-page .card p{font-size:14px;line-height:1.5;margin:6px 0 9px!important}
-}
+
 
 /* Desktop contact: fit practical information in a short browser viewport. */
 @media(min-width:1024px){
@@ -704,4 +690,19 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .photo-section:first-child .salon-grid > button:first-child{grid-column:span 2!important;grid-row:span 2!important;background:#222b2d}
 #app > .photo-section:first-child .salon-grid > button > img{width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover}
 #app > .photo-section:first-child .salon-grid > button:first-child > img{object-fit:contain!important}
+}
+
+/* Desktop treatment catalogue: generous original imagery and understated typography. */
+@media(min-width:1024px){
+#app > .treatments-page,#app > .section:first-child:has(> .container > .grid > .card[href="/head-spa"]){padding:20px 0 46px!important}
+#app > .treatments-page .sectiontop,#app > .section:first-child:has(> .container > .grid > .card[href="/head-spa"]) .sectiontop{max-width:none;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:24px;row-gap:4px;text-align:left;margin:0 0 18px!important}
+#app > .treatments-page .sectiontop .eyebrow,#app > .section:first-child:has(> .container > .grid > .card[href="/head-spa"]) .sectiontop .eyebrow{flex-basis:100%}
+#app > .treatments-page .sectiontop h1,#app > .section:first-child:has(> .container > .grid > .card[href="/head-spa"]) .sectiontop h1{font-size:clamp(34px,3vw,46px)!important;margin:0!important;line-height:1.12}
+#app > .treatments-page .sectiontop p,#app > .section:first-child:has(> .container > .grid > .card[href="/head-spa"]) .sectiontop p{font-size:15px;margin:0!important}
+#app > .treatments-page .grid,#app > .section:first-child:has(> .container > .grid > .card[href="/head-spa"]) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px!important}
+#app > .section:first-child .grid > .card{display:flex;flex-direction:column;border:1px solid rgba(223,185,142,.28);border-radius:5px;background:#303b3d;overflow:hidden}
+#app > .section:first-child .grid > .card > img{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;display:block}
+#app > .section:first-child .grid > .card .body{padding:14px 18px 17px!important;flex:1}
+#app > .section:first-child .grid > .card h3{font-size:25px!important;line-height:1.18;margin:5px 0 7px!important}
+#app > .section:first-child .grid > .card p{font-size:14px;line-height:1.5;margin:6px 0 10px!important}
 }
