@@ -112,3 +112,21 @@ header.nav{line-height:normal}header.nav a{text-decoration:none}header.nav butto
  header.nav .navinner .links a:last-child{color:var(--gold,#dfb98e);font-weight:700}
  header.nav .navinner #language{flex:0 0 auto;max-width:85px}
 }
+
+/* Compact desktop opening for standalone treatment, company and legal pages. */
+@media(min-width:1024px){
+body > .hero{min-height:0;align-items:start;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+body > .hero .hero-copy{padding:30px 6% 24px;justify-content:flex-start;min-width:0}
+body > .hero h1{font-size:clamp(36px,3.8vw,56px);line-height:1.1;margin:12px 0}
+body > .hero .lead{font-size:16px;line-height:1.55;margin:6px 0 12px}
+body > .hero .back{margin-top:10px}
+body > .hero .hero-photo{height:clamp(240px,calc(100svh - 230px),460px);min-height:0;object-fit:contain;object-position:center;background:#242d2f}
+body > main.content{padding-top:16px;max-width:1120px}
+body > main.content .panel{padding:24px 30px;margin:12px 0 26px}
+body > main.content h2{margin:12px 0 16px}
+body > main.content .panel h2{margin-top:0}
+body > main.content p{font-size:15px;line-height:1.65;margin:10px 0}
+body > main.legal-shell{padding-top:24px}
+body > main.legal-shell h1{margin:12px 0 18px;font-size:clamp(36px,4vw,55px)}
+body > main.legal-shell .legal-panel{padding:20px 28px}
+}
