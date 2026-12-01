@@ -135,7 +135,7 @@ body > main.legal-shell .legal-panel{padding:20px 28px}
 footer:has(.foot),footer.cocon-common-footer{box-sizing:border-box;max-width:none!important;margin:0!important;padding:44px 5% 30px!important;background:#1d2628!important;border-top:1px solid rgba(223,185,142,.35)!important;text-align:center!important;color:#cad0cf!important}
 footer .foot,footer.cocon-common-footer .foot{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:22px!important;max-width:1180px!important;margin:0 auto!important;text-align:center!important}
 footer .foot>div{width:100%;min-width:0;text-align:center!important}
-footer .foot strong,footer.cocon-common-footer .foot strong{display:block;color:#dfb98e;font:400 clamp(29px,3vw,39px)/1.2 Georgia,serif!important;letter-spacing:.18em!important}
+footer .foot strong,footer.cocon-common-footer .foot strong{display:block;color:#dfb98e;font:27px Georgia,serif!important;letter-spacing:.1em!important}
 footer .foot strong::after{content:'';display:block;width:46px;height:1px;background:#dfb98e;margin:17px auto 0}
 footer .footer-address{margin:13px auto 4px!important;line-height:1.75;color:#e5e3df;font-size:13px}
 footer .footer-social-links{justify-content:center!important;margin:10px auto 4px!important;gap:8px 22px!important}
