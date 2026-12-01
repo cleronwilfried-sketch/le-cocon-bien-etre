@@ -722,3 +722,29 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .gift-hero .gift-card-preview figure img{height:clamp(48px,10svh,78px)!important;width:100%!important;object-fit:contain!important}
 #app .gift-hero .gift-card-preview figcaption{margin-top:2px!important}
 }
+
+/* Planity treatment catalogue: intact photography and expandable service details. */
+.planity-catalogue .catalogue-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.catalogue-nav a{border:1px solid rgba(223,185,142,.35);padding:9px 13px;border-radius:4px;color:var(--gold);font-size:13px}
+.catalogue-nav a:hover,.catalogue-nav a:focus-visible{background:var(--gold);color:#20292b}
+.catalogue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.catalogue-card{scroll-margin-top:125px;border:1px solid rgba(223,185,142,.3);background:#303b3d;border-radius:6px;overflow:hidden;min-width:0}
+.catalogue-card .catalogue-photo{display:block;width:100%;height:auto;object-fit:contain;background:#20292b}
+.catalogue-body{padding:18px}
+.catalogue-body h2{font-size:28px;line-height:1.15;margin:7px 0 10px}
+.catalogue-body p{font-size:14px;line-height:1.55;color:var(--muted);margin:7px 0 14px}
+.catalogue-formulas details{border-top:1px solid rgba(223,185,142,.22)}
+.catalogue-formulas summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;cursor:pointer;font-size:14px;font-weight:600;list-style:none}
+.catalogue-formulas summary::-webkit-details-marker{display:none}
+.catalogue-formulas summary::before{content:"+";color:var(--gold);flex:none}
+.catalogue-formulas details[open] summary::before{content:"−"}
+.catalogue-formulas summary>span:first-child{flex:1}
+.catalogue-duration{color:var(--gold);white-space:nowrap;font-size:12px}
+.catalogue-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.catalogue-actions .btn{padding:12px 14px}
+.catalogue-more{font-size:13px;color:var(--gold);text-decoration:underline}
+.catalogue-conditions{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:6px}
+.catalogue-conditions h2{font-size:26px;margin:0 0 10px}
+.catalogue-conditions p{font-size:14px;line-height:1.6}
+@media(max-width:1023px){.catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.catalogue-grid{grid-template-columns:1fr}.catalogue-body{padding:16px}.catalogue-nav{gap:6px}.catalogue-nav a{font-size:12px}}
