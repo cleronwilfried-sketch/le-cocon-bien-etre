@@ -569,3 +569,19 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .gift-hero .gift-card-preview > div{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
 #app .gift-hero > .hero-img{height:clamp(300px,calc(100svh - 140px),690px)!important}
 }
+
+/* Contact desktop: compact heading, prominent practical information. */
+@media(min-width:1024px){
+#app > .section.contact-access{padding-top:18px!important}
+#app > .section.contact-access .sectiontop{max-width:1184px;margin:0 auto 14px!important;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:22px;row-gap:4px}
+#app > .section.contact-access .sectiontop > .eyebrow{flex-basis:100%;font-size:10px;letter-spacing:.15em}
+#app > .section.contact-access .sectiontop h1{font-size:clamp(30px,2.7vw,42px)!important;line-height:1.12;margin:0!important}
+#app > .section.contact-access .sectiontop p{font-size:14px;line-height:1.5;margin:0!important}
+#app > .section.contact-access .contact-unified{margin-top:0!important;margin-bottom:16px!important}
+#app > .section.contact-access .contact-column{padding:20px 28px!important}
+#app > .section.contact-access .contact-column h2{font-size:28px;margin-bottom:14px!important}
+#app > .section.contact-access .contact-details{gap:10px}
+#app > .section.contact-access .contact-actions{margin-top:12px}
+#app > .section.contact-access .cocon-social{margin-top:16px;padding-top:12px}
+#app > .section.contact-access .contact-directory{margin-top:16px;padding-top:12px}
+}
