@@ -652,3 +652,19 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .contact-access .contact-directory{margin-top:10px!important;padding-top:10px!important}
 #app > .contact-access .contact-address{margin-bottom:6px!important}
 }
+
+/* Duo: consistent photographic scale and a refined, compact editorial rhythm. */
+@media(min-width:1024px){
+#app > .duo-intro,#app > .duo-experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:center;min-height:0;max-width:1240px;margin:0 auto;padding:24px 28px;background:transparent;color:var(--text)}
+#app > .duo-intro > .copy,#app > .duo-experience > .copy{padding:10px 20px!important;align-self:center;min-width:0}
+#app > .duo-intro h1{font-size:clamp(35px,3.4vw,49px)!important;line-height:1.12;margin:10px 0 14px!important}
+#app > .duo-experience h2{font-size:clamp(29px,2.8vw,40px);line-height:1.15;margin:8px 0 12px}
+#app > .duo-intro .copy p,#app > .duo-experience .copy p{font-size:15px;line-height:1.6;margin:0 0 12px;color:var(--muted)}
+#app > .duo-intro .hero-img,#app > .duo-experience > img{width:100%;height:clamp(270px,49vh,390px)!important;min-height:0!important;margin:0!important;align-self:center;background:#20292b;border:1px solid rgba(223,185,142,.25);border-radius:6px;overflow:hidden}
+#app > .duo-intro .hero-img img,#app > .duo-experience > img{object-fit:contain!important;object-position:center;filter:none}
+#app > .duo-experience .eyebrow{color:var(--gold)}
+#app > .duo-experience{border-top:1px solid rgba(223,185,142,.18)}
+#app > .duo-experience .actions,#app > .duo-intro .actions{margin-top:12px;gap:8px}
+#app > .duo-experience .actions .btn{background:transparent!important;color:var(--gold)!important;border-color:var(--gold)!important}
+#app > .duo-intro ~ .photo-section{padding:32px 5% 50px}
+}
