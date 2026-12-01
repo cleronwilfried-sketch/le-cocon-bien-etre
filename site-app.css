@@ -847,3 +847,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .hero-home.with-storefront > img.hero-facade-photo{top:-60px!important;bottom:auto!important;height:calc(100% + 60px)!important}
 #app .hero-home.with-storefront .cocon-festive-greeting{top:12px!important}
 @media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo{top:-30px!important;height:calc(100% + 30px)!important}}
+
+/* Homepage: remove seasonal greeting and gently level the storefront. */
+#app .hero-home .cocon-festive{display:none!important}
+#app .hero-home.with-storefront > img.hero-facade-photo{transform:rotate(0.7deg) scale(1.025)!important;transform-origin:center center!important}
