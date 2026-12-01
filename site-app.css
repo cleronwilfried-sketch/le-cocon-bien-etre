@@ -812,3 +812,12 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 
 /* Duo photographs: larger, frameless, preserving original proportions. */
 @media(min-width:1024px){#app > .duo-intro .hero-img img,#app > .duo-experience > img{max-height:clamp(340px,60vh,470px)!important}#app > .duo-intro,#app > .duo-experience{gap:28px;padding:24px 28px}}
+
+/* Home: balanced editorial photography, equal visual heights without frames. */
+@media(min-width:768px){
+#app .home-lower .split{max-width:1120px;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);gap:38px}
+#app .home-lower .split > img{max-height:360px!important;max-width:100%!important;width:auto!important;height:auto!important}
+#app .home-lower .salon-grid{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;max-width:1160px}
+#app .home-lower .salon-grid > button,#app .home-lower .salon-grid > button:first-child{width:100%;height:auto!important;display:flex;align-items:center;justify-content:center;overflow:visible}
+#app .home-lower .salon-grid > button > img,#app .home-lower .salon-grid > button:first-child > img{width:100%!important;height:clamp(240px,24vw,325px)!important;object-fit:contain!important;max-height:none!important;background:transparent!important}
+}
