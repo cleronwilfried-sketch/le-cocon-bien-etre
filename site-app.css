@@ -751,3 +751,6 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 
 /* Four-column desktop treatment catalogue */
 @media(min-width:1200px){#app .planity-catalogue .catalogue-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#app .planity-catalogue .catalogue-photo{width:100%;height:auto;object-fit:contain}#app .planity-catalogue .catalogue-body{padding:14px}#app .planity-catalogue .catalogue-body h2{font-size:25px}#app .planity-catalogue .catalogue-formulas summary{gap:7px;overflow-wrap:anywhere}}
+
+/* Home catalogue uses the same service families and intact photos as Nos soins. */
+.home-catalogue-grid .card img{width:100%;height:auto;object-fit:contain}.home-catalogue-grid .card{display:flex;flex-direction:column}.home-catalogue-grid .card .body{flex:1}@media(min-width:1200px){.home-catalogue-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.home-catalogue-grid .card .body{padding:16px}.home-catalogue-grid .card h3{font-size:24px;line-height:1.2}}
