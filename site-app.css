@@ -305,7 +305,11 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home.with-storefront{position:relative!important;isolation:isolate!important;background:#242d2f!important}
 #app .hero-home.with-storefront::before,
 #app .hero-home.with-storefront::after{display:none!important}
-#app .hero-home.with-storefront > img.hero-facade-photo{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;z-index:0!important;pointer-events:none}
+#app .hero-home.with-storefront > img.hero-facade-photo{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:0% center!important;transform:scale(1.15);transform-origin:left center;z-index:0!important;pointer-events:none}
 #app .hero-home.with-storefront > img.hero-facade-photo + span{position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(90deg,rgba(26,35,38,.90),rgba(26,35,38,.65) 55%,rgba(26,35,38,.40))!important;pointer-events:none}
 #app .hero-home.with-storefront > .copy{position:relative!important;z-index:2!important}
 @media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo + span{background:linear-gradient(0deg,rgba(26,35,38,.86),rgba(26,35,38,.52))!important}}
+
+/* Keep the right-hand downpipe outside the homepage cover on all viewports. */
+#app .hero-home.with-storefront{overflow:hidden!important}
+@media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo{object-position:18% center!important;transform:scale(1.10);transform-origin:left center}}
