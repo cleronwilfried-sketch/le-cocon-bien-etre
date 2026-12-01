@@ -452,3 +452,5 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home .cocon-festive-bulb{background:#ffcf65!important;box-shadow:0 0 6px 2px #ffc34d,0 0 16px 5px #ffae3566!important}
 #app .hero-home .cocon-festive-drop:after,#app .hero-home .cocon-festive-spark{color:#ffdc79!important;text-shadow:0 0 6px #ffc54d,0 0 13px #ffb13c88!important}
 #app .hero-home .cocon-festive-bauble:after{color:#ffe09a!important;text-shadow:0 0 5px #ffc54d!important}
+
+#app .hero-home.with-storefront .hero-intro-panel .lead:only-child{margin:0!important}
