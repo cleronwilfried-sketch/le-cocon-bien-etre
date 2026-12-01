@@ -454,3 +454,14 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home .cocon-festive-bauble:after{color:#ffe09a!important;text-shadow:0 0 5px #ffc54d!important}
 
 #app .hero-home.with-storefront .hero-intro-panel .lead:only-child{margin:0!important}
+
+/* Soften the peripheral downpipes while retaining the warm light and sharp central storefront. */
+@media(min-width:768px){
+#app .hero-home.with-storefront > img.hero-facade-photo + span{
+background:transparent!important;
+backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
+mask-image:linear-gradient(to right,#000 0%,#000 3%,transparent 9%,transparent 91%,#000 97%,#000 100%);
+-webkit-mask-image:linear-gradient(to right,#000 0%,#000 3%,transparent 9%,transparent 91%,#000 97%,#000 100%);
+}
+}
