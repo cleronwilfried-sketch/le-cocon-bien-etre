@@ -517,3 +517,36 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .gift-hero .gift-option-cta{min-height:52px;padding:8px 12px}
 #app .gift-hero .gift-help{margin-top:8px;padding-top:7px}
 }
+
+/* Desktop interior pages: show meaningful content in the first viewport. */
+@media(min-width:1024px){
+#app > .hero:not(.gift-hero){min-height:0;align-items:start;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+#app > .hero:not(.gift-hero) > .copy{align-self:start;padding:clamp(24px,3vw,48px) clamp(28px,4vw,60px);min-width:0}
+#app > .hero:not(.gift-hero) > .copy h1,#app > .section:first-child .sectiontop h1{font-size:clamp(38px,4.1vw,64px);line-height:1.08;margin:12px 0 16px}
+#app > .hero:not(.gift-hero) > .copy p{font-size:15px;line-height:1.6;margin:0 0 14px}
+#app > .hero:not(.gift-hero) > .copy .actions,#app > .hero:not(.gift-hero) > .copy .mini-links{margin-top:16px;gap:10px}
+#app > .hero:not(.gift-hero) > .hero-img{align-self:start;min-height:0;height:clamp(320px,calc(100svh - 140px),690px);margin:18px 22px 18px 0;background:#242d2f}
+#app > .hero:not(.gift-hero) > .hero-img img{width:100%;height:100%;object-fit:contain;object-position:center;filter:none}
+#app > .hero:not(.gift-hero) > .hero-img:after{display:none}
+#app > .section:first-child{padding:32px 0 60px}
+#app > .section:first-child .sectiontop{margin:0 auto 24px}
+#app > .section:first-child .sectiontop p{line-height:1.6;margin:8px 0}
+#app > .section:first-child .grid{gap:16px}
+#app > .section:first-child .card img{height:clamp(145px,23vh,220px)}
+#app > .section:first-child .card .body{padding:16px 18px}
+#app > .section:first-child .card h3{font-size:25px;margin:6px 0}
+#app > .section:first-child .card p{line-height:1.55;margin:6px 0}
+#app > .photo-section:first-child{padding:30px 5% 60px}
+#app > .photo-section:first-child .photo-heading{margin-bottom:20px}
+#app > .photo-section:first-child .photo-heading h2{font-size:clamp(38px,4vw,58px);margin:6px 0 10px}
+#app > .photo-section:first-child .salon-grid{grid-auto-rows:clamp(145px,23vh,225px)}
+#app > .photo-section:first-child .salon-grid button{min-height:0}
+#app > .photo-section:first-child .salon-grid img{aspect-ratio:auto}
+#app > .section.contact-access:first-child .contact-unified{margin:18px 0 24px}
+#app > .section.contact-access:first-child .contact-column{padding:24px 30px}
+#app > .section.contact-access:first-child .contact-column h2{margin-bottom:16px}
+#app > .section.contact-access:first-child .contact-details{gap:13px}
+#app > .section.contact-access:first-child .contact-actions{margin-top:14px}
+#app > .legal-page{padding-top:32px}
+#app > .legal-page h1{font-size:clamp(38px,4.3vw,60px)}
+}
