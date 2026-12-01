@@ -414,7 +414,7 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 
 /* Keep the festive greeting clear of the introductory text on every screen. */
 #app .hero-home.with-storefront > img.hero-facade-photo + span{background:linear-gradient(90deg,rgba(26,35,38,.50),rgba(26,35,38,.40) 40%,rgba(26,35,38,.28) 70%,rgba(26,35,38,.24))!important}
-@media(min-width:1024px){#app .hero-home.with-storefront.cocon-seasonal{padding-top:144px!important}}
+@media(min-width:1024px){#app .hero-home.with-storefront.cocon-seasonal{padding-top:179px!important}}
 @media(min-width:768px) and (max-width:1023px){#app .hero-home.with-storefront.cocon-seasonal{padding-top:138px!important}}
 @media(max-width:767px){
 #app .hero-home.with-storefront.cocon-seasonal{padding-top:132px!important}
