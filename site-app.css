@@ -866,3 +866,20 @@ footer .footer-seo-links a{font-size:11px!important;text-decoration:none!importa
 footer .footer-seo-links a:hover{text-decoration:underline!important}
 footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-height:1.6}
 @media(max-width:600px){footer:has(.foot),footer.cocon-common-footer{padding:32px 6% 25px!important}footer .foot{gap:16px!important}footer .footer-links,footer.cocon-common-footer .footer-links{gap:12px 17px!important}footer .footer-seo-links{gap:8px 13px!important}}
+
+/* Homepage reviews: illuminated champagne accents and fine double gold frames. */
+#app .home-lower .testimonials{padding:clamp(38px,4.5vw,62px) 5%!important;background:radial-gradient(ellipse at 50% 0%,#465457 0%,#303b3d 48%,#232c2e 100%)!important;border-block:1px solid #b99869;color:#fff4e3}
+#app .home-lower .testimonials-heading{margin:0 auto 30px!important}
+#app .home-lower .testimonials-heading .eyebrow{color:#f1d2a3;letter-spacing:.23em}
+#app .home-lower .testimonials-heading h2{color:#fff3dc;font-size:clamp(32px,3.8vw,48px)!important;text-shadow:0 2px 18px #e0b77b35}
+#app .home-lower .testimonials-heading h2::after{content:"";display:block;width:76px;height:1px;margin:17px auto;background:linear-gradient(90deg,transparent,#f1d09e,transparent)}
+#app .home-lower .testimonials-heading p{color:#eee4d6}
+#app .home-lower .testimonial-grid{gap:20px!important;align-items:stretch}
+#app .home-lower .testimonial-card{position:relative;isolation:isolate;text-align:center;align-items:center;padding:30px 25px 24px!important;min-height:220px!important;background:linear-gradient(145deg,#fffaf0,#f1e4d1 72%,#ead6b9)!important;border:1px solid #d5af72!important;border-radius:8px;box-shadow:0 10px 24px #11191b55,0 0 16px #dbb67b22;color:#293335}
+#app .home-lower .testimonial-card::before{content:"";position:absolute;inset:5px;border:1px solid #b38a50;border-radius:5px;pointer-events:none;z-index:-1}
+#app .home-lower .testimonial-stars{color:#99621e;font-size:23px;letter-spacing:.14em;text-shadow:0 1px 0 #fff}
+#app .home-lower .testimonial-card blockquote{color:#293335!important;font:italic 400 17px/1.65 Georgia,serif;margin:14px 0 18px!important}
+#app .home-lower .testimonial-source{color:#79501f!important;border-top:1px solid #c9ab7f;padding-top:12px;min-width:105px}
+#app .home-lower .review-feature{background:linear-gradient(110deg,#283234,#3c4849,#283234)!important;border-bottom:1px solid #b99869;padding:18px 5%!important}
+#app .home-lower .review-feature-inner{border:1px solid #b99869;border-radius:6px;padding:20px 24px!important}
+@media(max-width:767px){#app .home-lower .testimonial-grid{gap:14px!important}#app .home-lower .testimonial-card{min-height:0!important;padding:24px 22px!important}#app .home-lower .review-feature-inner{padding:18px!important}}
