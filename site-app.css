@@ -634,3 +634,21 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .treatments-page .card h3{font-size:25px!important;line-height:1.15;margin:6px 0!important}
 #app > .treatments-page .card p{font-size:14px;line-height:1.5;margin:6px 0 9px!important}
 }
+
+/* Desktop contact: fit practical information in a short browser viewport. */
+@media(min-width:1024px){
+#app > .contact-access > .container{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:10px 18px}
+#app > .contact-access{padding-top:16px!important}
+#app > .contact-access .contact-column{padding:14px 16px!important}
+#app > .contact-access .contact-column > h2{margin-bottom:8px!important;font-size:24px!important}
+#app > .contact-access .contact-details{gap:7px!important}
+#app > .contact-access .contact-actions{gap:6px;margin-top:8px!important}
+#app > .contact-access .contact-gold-link,#app > .contact-access .contact-visit .btn{min-height:32px!important;padding:6px 9px!important}
+#app > .contact-access .cocon-social{margin-top:10px!important;padding-top:9px!important}
+#app > .contact-access .cocon-social-links{display:flex!important;gap:5px!important;flex-wrap:wrap}
+#app > .contact-access .cocon-social .cocon-social-link{min-height:32px!important;padding:6px 7px!important;font-size:11px!important;flex:0 0 auto}
+#app > .contact-access .contact-column .cocon-social h2{margin-bottom:6px!important}
+#app > .contact-access .contact-map .map-wrap{min-height:280px!important}
+#app > .contact-access .contact-directory{margin-top:10px!important;padding-top:10px!important}
+#app > .contact-access .contact-address{margin-bottom:6px!important}
+}
