@@ -677,3 +677,12 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .photo-section:first-child .salon-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
 #app > .photo-section:first-child .salon-grid button:first-child img{object-fit:contain;background:#20292b}
 }
+
+/* Desktop: expose both purchase guides before the specimen previews. */
+@media(min-width:1024px){
+#app .gift-hero .gift-option{display:flex;flex-direction:column}
+#app .gift-hero .gift-option > .gift-option-cta{order:0}
+#app .gift-hero .gift-option > .gift-option-intro{order:1}
+#app .gift-hero .gift-option > .gift-help{order:2;margin:5px 0 0!important;padding-top:7px!important}
+#app .gift-hero .gift-option > .gift-card-preview{order:3;margin:12px 0 0!important}
+}
