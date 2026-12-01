@@ -318,3 +318,7 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home.with-storefront > img.hero-facade-photo{object-position:center 18%!important;transform:none!important;transform-origin:center!important}
 @media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo{object-position:68% 18%!important}}
 @media(min-width:768px) and (max-width:1100px){#app .hero-home.with-storefront > img.hero-facade-photo{object-position:58% 18%!important}}
+
+/* Homepage: blend the pavement into the graphite site background. */
+#app .hero-home.with-storefront > img.hero-facade-photo + span{background:linear-gradient(to bottom,transparent 58%,rgba(36,45,47,.18) 70%,rgba(36,45,47,.92) 91%,#242d2f 100%),linear-gradient(90deg,rgba(26,35,38,.90),rgba(26,35,38,.65) 55%,rgba(26,35,38,.40))!important}
+@media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo + span{background:linear-gradient(to bottom,transparent 58%,rgba(36,45,47,.24) 70%,rgba(36,45,47,.94) 91%,#242d2f 100%),linear-gradient(0deg,rgba(26,35,38,.86),rgba(26,35,38,.52))!important}}
