@@ -794,3 +794,10 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .home-lower .salon-grid > button,#app .home-lower .salon-grid > button:first-child{display:flex;flex:0 1 auto;min-width:0;max-width:40%;height:auto!important;min-height:0!important;align-items:center;justify-content:center;background:transparent!important;border:0!important;overflow:visible}
 #app .home-lower .salon-grid > button > img,#app .home-lower .salon-grid > button:first-child > img{display:block;width:auto!important;max-width:100%!important;height:clamp(160px,17vw,230px)!important;max-height:230px!important;aspect-ratio:auto!important;object-fit:contain;background:transparent!important;border-radius:5px}
 }
+
+/* Duo: natural photo silhouettes, no surrounding rectangular frames. */
+@media(min-width:1024px){
+#app > .duo-intro .hero-img{display:flex;align-items:center;justify-content:center;width:100%;height:auto!important;min-height:0!important;max-height:none!important;background:transparent!important;border:0!important;border-radius:0;overflow:visible}
+#app > .duo-intro .hero-img img,#app > .duo-experience > img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:clamp(240px,44vh,350px)!important;min-height:0!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:6px;justify-self:center;align-self:center;filter:none}
+#app > .duo-intro,#app > .duo-experience{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;padding:22px 28px}
+}
