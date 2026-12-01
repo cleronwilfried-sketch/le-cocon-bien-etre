@@ -686,3 +686,10 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .gift-hero .gift-option > .gift-help{order:2;margin:5px 0 0!important;padding-top:7px!important}
 #app .gift-hero .gift-option > .gift-card-preview{order:3;margin:12px 0 0!important}
 }
+
+/* Dedicated gallery: two large photographs per row, full proportions. */
+@media(min-width:1024px){
+#app > .photo-section:first-child .salon-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;max-width:1320px!important;gap:18px!important;align-items:start}
+#app > .photo-section:first-child .salon-grid > button,#app > .photo-section:first-child .salon-grid > button:first-child{grid-column:auto!important;grid-row:auto!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important}
+#app > .photo-section:first-child .salon-grid > button > img,#app > .photo-section:first-child .salon-grid > button:first-child > img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}
+}
