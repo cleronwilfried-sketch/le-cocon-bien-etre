@@ -668,3 +668,12 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .duo-experience .actions .btn{background:transparent!important;color:var(--gold)!important;border-color:var(--gold)!important}
 #app > .duo-intro ~ .photo-section{padding:32px 5% 50px}
 }
+
+/* Dedicated gallery: generous photographs, with the facade featured prominently. */
+@media(min-width:1024px){
+#app > .photo-section:first-child .salon-grid{max-width:1320px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:16px}
+#app > .photo-section:first-child .salon-grid button{min-height:0;aspect-ratio:4/3}
+#app > .photo-section:first-child .salon-grid button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+#app > .photo-section:first-child .salon-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+#app > .photo-section:first-child .salon-grid button:first-child img{object-fit:contain;background:#20292b}
+}
