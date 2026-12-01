@@ -393,3 +393,14 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home.with-storefront .lead{margin-bottom:10px!important;line-height:1.45!important}
 #app .hero-home.with-storefront .actions{gap:7px!important}
 }
+
+/* Keep the festive lights above, rather than over, the homepage logo. */
+@media(min-width:1024px){
+#app .hero-home.with-storefront.cocon-seasonal{padding-top:92px!important}
+#app .hero-home.with-storefront .cocon-festive-greenery{height:60px!important}
+#app .hero-home.with-storefront .cocon-festive-bulb,#app .hero-home.with-storefront .cocon-festive-bauble,#app .hero-home.with-storefront .cocon-festive-spark{top:calc(var(--y)*.62)!important}
+#app .hero-home.with-storefront .cocon-festive-drop{top:10px!important;max-height:34px!important}
+#app .hero-home.with-storefront .cocon-festive-drop:after{font-size:21px!important;bottom:-12px!important}
+#app .hero-home.with-storefront .cocon-festive-greeting{top:62px!important;font-size:clamp(24px,2.7vw,36px)!important}
+#app .hero-home.with-storefront .hero-logo-lockup img{max-height:72px!important}
+}
