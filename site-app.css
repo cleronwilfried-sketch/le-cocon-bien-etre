@@ -851,3 +851,18 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 /* Homepage: remove seasonal greeting and gently level the storefront. */
 #app .hero-home .cocon-festive{display:none!important}
 #app .hero-home.with-storefront > img.hero-facade-photo{transform:rotate(0.7deg) scale(1.025)!important;transform-origin:center center!important}
+
+/* Shared hotel-inspired footer: centered identity, contact and navigation. */
+footer:has(.foot),footer.cocon-common-footer{box-sizing:border-box;max-width:none!important;margin:0!important;padding:44px 5% 30px!important;background:#1d2628!important;border-top:1px solid rgba(223,185,142,.35)!important;text-align:center!important;color:#cad0cf!important}
+footer .foot,footer.cocon-common-footer .foot{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:22px!important;max-width:1180px!important;margin:0 auto!important;text-align:center!important}
+footer .foot>div{width:100%;min-width:0;text-align:center!important}
+footer .foot strong,footer.cocon-common-footer .foot strong{display:block;color:#dfb98e;font:400 clamp(29px,3vw,39px)/1.2 Georgia,serif!important;letter-spacing:.18em!important}
+footer .foot strong::after{content:'';display:block;width:46px;height:1px;background:#dfb98e;margin:17px auto 0}
+footer .footer-address{margin:13px auto 4px!important;line-height:1.75;color:#e5e3df;font-size:13px}
+footer .footer-social-links{justify-content:center!important;margin:10px auto 4px!important;gap:8px 22px!important}
+footer .footer-links,footer.cocon-common-footer .footer-links{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:10px 22px!important;margin:0 auto!important;padding:20px 0 0!important;border-top:1px solid rgba(223,185,142,.19);font-size:12px!important;max-width:1080px!important}
+footer .footer-seo-links,footer.cocon-common-footer .footer-seo-links{justify-content:center!important;align-items:center!important;max-width:1000px!important;margin:15px auto 0!important;gap:8px 16px!important}
+footer .footer-seo-links a{font-size:11px!important;text-decoration:none!important;opacity:.8}
+footer .footer-seo-links a:hover{text-decoration:underline!important}
+footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-height:1.6}
+@media(max-width:600px){footer:has(.foot),footer.cocon-common-footer{padding:32px 6% 25px!important}footer .foot{gap:16px!important}footer .footer-links,footer.cocon-common-footer .footer-links{gap:12px 17px!important}footer .footer-seo-links{gap:8px 13px!important}}
