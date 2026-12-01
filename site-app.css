@@ -785,3 +785,12 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 .home-lower .cta h2{font-size:clamp(30px,3vw,44px);margin:8px 0}
 .home-lower .cta p{margin:8px auto 16px}
 @media(max-width:767px){.home-lower .split{grid-template-columns:1fr;margin:24px auto;gap:14px}.home-lower .split img{height:auto}.home-lower .split .copy{padding:6px 0}.home-lower .salon-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px}.home-lower .salon-grid button:first-child{grid-column:span 2;grid-row:auto}.home-lower .testimonial-grid{gap:9px}}
+
+/* Home photographs: consistent visual height, no surrounding image boxes. */
+@media(min-width:768px){
+#app .home-lower .split{max-width:1040px;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:40px}
+#app .home-lower .split > img{width:auto!important;height:auto!important;max-width:100%!important;max-height:270px!important;justify-self:center;object-fit:contain;background:none!important}
+#app .home-lower .salon-grid{display:flex!important;justify-content:center;align-items:center;gap:clamp(12px,2vw,24px);max-width:1160px}
+#app .home-lower .salon-grid > button,#app .home-lower .salon-grid > button:first-child{display:flex;flex:0 1 auto;min-width:0;max-width:40%;height:auto!important;min-height:0!important;align-items:center;justify-content:center;background:transparent!important;border:0!important;overflow:visible}
+#app .home-lower .salon-grid > button > img,#app .home-lower .salon-grid > button:first-child > img{display:block;width:auto!important;max-width:100%!important;height:clamp(160px,17vw,230px)!important;max-height:230px!important;aspect-ratio:auto!important;object-fit:contain;background:transparent!important;border-radius:5px}
+}
