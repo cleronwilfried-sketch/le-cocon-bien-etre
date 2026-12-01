@@ -801,3 +801,11 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .duo-intro .hero-img img,#app > .duo-experience > img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:clamp(240px,44vh,350px)!important;min-height:0!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:6px;justify-self:center;align-self:center;filter:none}
 #app > .duo-intro,#app > .duo-experience{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;padding:22px 28px}
 }
+
+/* Homepage gallery: hide inactive fallback labels and use three substantial photographs. */
+.photo-fallback[hidden]{display:none!important}
+#app .home-lower .salon-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1220px;align-items:center}
+#app .home-lower .salon-grid > button,#app .home-lower .salon-grid > button:first-child{display:block;width:100%;max-width:none;grid-column:auto;grid-row:auto;height:auto!important;min-height:0!important;background:transparent!important;border:0!important;overflow:hidden;border-radius:6px}
+#app .home-lower .salon-grid > button > img,#app .home-lower .salon-grid > button:first-child > img{width:100%!important;height:clamp(260px,28vw,370px)!important;max-height:none!important;object-fit:cover!important;object-position:center;aspect-ratio:auto!important;background:transparent!important}
+#app .home-lower .salon-grid > button:first-child > img{object-fit:contain!important;height:auto!important}
+@media(max-width:767px){#app .home-lower .salon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#app .home-lower .salon-grid > button:first-child{grid-column:span 2}#app .home-lower .salon-grid > button > img{height:220px!important}}
