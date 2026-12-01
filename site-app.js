@@ -116,26 +116,26 @@ function legal(which){
 function updatePageMetadata(id){
  const titles={
  '':'Head Spa et massage à Pont-l’Évêque | Le Cocon Bien-être',
- 'soins':'Soins et massages bien-être à Pont-l’Évêque | Le Cocon',
+ 'soins':'Soins et massages bien-être à Pont-l’Évêque | Le Cocon Bien-être',
  'head-spa':'Head Spa à Pont-l’Évêque | Le Cocon Bien-être',
- 'massage-bien-etre':'Massage bien-être à Pont-l’Évêque | Le Cocon',
- 'massage-pierres-chaudes':'Massage aux pierres chaudes à Pont-l’Évêque | Le Cocon',
- 'reflexologie-plantaire':'Réflexologie plantaire à Pont-l’Évêque | Le Cocon',
- 'reflexologie-palmaire':'Réflexologie palmaire à Pont-l’Évêque | Le Cocon',
- 'naturopathie':'Naturopathie à Pont-l’Évêque | Le Cocon',
- 'massage-huiles':'Massage aux huiles à Pont-l’Évêque | Le Cocon',
- 'massages-en-entreprise':'Massages en entreprise dans le Calvados | Le Cocon',
- 'bien-etre-a-deux':'Bien-être à deux à Pont-l’Évêque | Le Cocon',
- 'cartes-cadeaux':'Cartes cadeaux Head Spa et massage | Le Cocon',
- 'galerie':'Photos du salon Le Cocon à Pont-l’Évêque',
- 'le-lieu':'Le salon Le Cocon à Pont-l’Évêque',
- 'contact-et-acces':'Contact et accès au Cocon | Pont-l’Évêque'
+ 'massage-bien-etre':'Massage bien-être à Pont-l’Évêque | Le Cocon Bien-être',
+ 'massage-pierres-chaudes':'Massage aux pierres chaudes à Pont-l’Évêque | Le Cocon Bien-être',
+ 'reflexologie-plantaire':'Réflexologie plantaire à Pont-l’Évêque | Le Cocon Bien-être',
+ 'reflexologie-palmaire':'Réflexologie palmaire à Pont-l’Évêque | Le Cocon Bien-être',
+ 'naturopathie':'Naturopathie à Pont-l’Évêque | Le Cocon Bien-être',
+ 'massage-huiles':'Massage aux huiles à Pont-l’Évêque | Le Cocon Bien-être',
+ 'massages-en-entreprise':'Massages en entreprise dans le Calvados | Le Cocon Bien-être',
+ 'bien-etre-a-deux':'Bien-être à deux à Pont-l’Évêque | Le Cocon Bien-être',
+ 'cartes-cadeaux':'Cartes cadeaux Head Spa et massage | Le Cocon Bien-être',
+ 'galerie':'Photos du salon Le Cocon Bien-être à Pont-l’Évêque',
+ 'le-lieu':'Le salon Le Cocon Bien-être à Pont-l’Évêque',
+ 'contact-et-acces':'Contact et accès au Cocon Bien-être | Pont-l’Évêque'
  };
  const canonicalId=id==='entreprises'?'massages-en-entreprise':id;
  const title=titles[canonicalId]||'Le Cocon Bien-être à Pont-l’Évêque';
  if(location.hash || location.pathname==='/' || location.pathname==='/index.html')document.title=title;
  const desc=document.querySelector('meta[name="description"]');
- if(desc && (location.hash || location.pathname==='/' || location.pathname==='/index.html'))desc.content=canonicalId?'Découvrez '+title.replace(/ \| .*/, '')+'. Retrouvez les informations et réservez vos soins au Cocon sur Planity.':'Découvrez Le Cocon, salon de Head Spa et de massages bien-être à Pont-l’Évêque (Calvados). Modelages, réflexologie, soins à deux successifs et cartes cadeaux. Réservation sur Planity.';
+ if(desc && (location.hash || location.pathname==='/' || location.pathname==='/index.html'))desc.content=canonicalId?'Découvrez '+title.replace(/ \| .*/, '')+'. Retrouvez les informations et réservez vos soins au Cocon sur Planity.':'Découvrez Le Cocon Bien-être, salon de Head Spa et de massages bien-être à Pont-l’Évêque (Calvados). Modelages, réflexologie, soins à deux successifs et cartes cadeaux. Réservation sur Planity.';
  const canonical=document.querySelector('link[rel="canonical"]');
  if(canonical)canonical.href='https://www.lecocon14.com/'+(canonicalId||'');
  const ogTitle=document.querySelector('meta[property="og:title"]');
