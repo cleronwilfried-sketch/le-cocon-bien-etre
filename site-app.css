@@ -340,3 +340,29 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home.with-storefront .christmas-stars i.desktop-more-star{display:none!important}
 @media(min-width:768px){#app .hero-home.with-storefront{min-height:clamp(440px,calc(100svh - 155px),690px)!important}#app .hero-home.with-storefront > img.hero-facade-photo + span{background:linear-gradient(to bottom,transparent 58%,rgba(36,45,47,.18) 70%,rgba(36,45,47,.92) 91%,#242d2f 100%),linear-gradient(90deg,rgba(26,35,38,.90),rgba(26,35,38,.78) 34%,rgba(26,35,38,.22) 66%,rgba(26,35,38,.16))!important}}
 @media(max-width:767px){#app .hero-home.with-storefront{padding:24px 18px 26px!important;min-height:0!important}#app .hero-home.with-storefront.cocon-seasonal{padding-top:68px!important}#app .hero-home.with-storefront > .copy{width:100%!important;max-width:400px!important}#app .hero-home.with-storefront .hero-logo-lockup{width:170px!important;margin-bottom:8px!important}#app .hero-home.with-storefront .hero-logo-lockup img{max-height:80px!important}#app .hero-home.with-storefront h1{font-size:clamp(34px,8.5vw,46px)!important;margin:10px 0!important}#app .hero-home.with-storefront .lead{font-size:13px;line-height:1.5!important;margin-bottom:12px!important}#app .hero-home.with-storefront .actions .btn:not(.christmas-gift-cta){font-size:10px!important;letter-spacing:.04em!important}#app .hero-home.with-storefront .actions .christmas-gift-cta{grid-template-columns:30px minmax(0,1fr) 30px!important}#app .hero-home.with-storefront .christmas-gift-label{font-size:11px!important}}
+
+/* Approved desktop layout, December 1: a restrained text column and a clear storefront. */
+@media(min-width:1024px){
+#app .hero-home.with-storefront{min-height:clamp(420px,calc(100svh - 160px),670px)!important;padding:clamp(20px,3vh,36px) 5vw!important;align-items:center!important}
+#app .hero-home.with-storefront.cocon-seasonal{padding-top:clamp(64px,9vh,88px)!important}
+#app .hero-home.with-storefront > .copy{width:40vw!important;max-width:560px!important}
+#app .hero-home.with-storefront .hero-logo-lockup{width:clamp(165px,17vw,235px)!important;max-width:235px!important;margin-bottom:12px!important}
+#app .hero-home.with-storefront .hero-logo-lockup img{max-height:clamp(65px,12vh,105px)!important}
+#app .hero-home.with-storefront h1{font-size:clamp(38px,min(4.5vw,7.8vh),68px)!important;line-height:1.04!important;margin:10px 0 12px!important}
+#app .hero-home.with-storefront h1 em{display:block}
+#app .hero-home.with-storefront .home-services{font-size:10px;letter-spacing:.09em;line-height:1.5}
+#app .hero-home.with-storefront .lead{max-width:460px!important;font-size:clamp(13px,1vw,15px);line-height:1.55!important;margin-bottom:15px!important}
+#app .hero-home.with-storefront .actions{max-width:460px!important;gap:10px!important}
+#app .hero-home.with-storefront .actions .btn{min-height:44px!important}
+#app .hero-home.with-storefront .actions .christmas-gift-cta{min-height:52px!important}
+#app .hero-home.with-storefront .christmas-gift-label{font-size:14px!important}
+#app .hero-home.with-storefront > img.hero-facade-photo + span{background:linear-gradient(to bottom,transparent 58%,rgba(36,45,47,.18) 70%,rgba(36,45,47,.92) 91%,#242d2f 100%),linear-gradient(90deg,rgba(26,35,38,.96) 0%,rgba(26,35,38,.88) 27%,rgba(26,35,38,.68) 40%,rgba(26,35,38,.19) 56%,rgba(26,35,38,.10) 100%)!important}
+}
+@media(min-width:1024px) and (max-height:760px){
+#app .hero-home.with-storefront{padding-top:18px!important;padding-bottom:18px!important}
+#app .hero-home.with-storefront.cocon-seasonal{padding-top:62px!important}
+#app .hero-home.with-storefront .hero-logo-lockup{margin-bottom:7px!important}
+#app .hero-home.with-storefront h1{margin:8px 0!important}
+#app .hero-home.with-storefront .lead{margin-bottom:10px!important}
+#app .hero-home.with-storefront .actions{gap:7px!important}
+}
