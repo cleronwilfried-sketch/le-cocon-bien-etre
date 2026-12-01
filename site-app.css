@@ -844,7 +844,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 @media(max-width:767px){#app .home-lower .salon-grid > button > img,#app .home-lower .salon-grid > button:first-child > img{max-height:240px!important}}
 
 /* Homepage only: raise the real storefront after removing the artificial garland. */
-#app .hero-home.with-storefront > img.hero-facade-photo{top:-60px!important;bottom:auto!important;height:calc(100% + 60px)!important}
+#app .hero-home.with-storefront > img.hero-facade-photo{top:-40px!important;bottom:auto!important;height:calc(100% + 60px)!important}
 #app .hero-home.with-storefront .cocon-festive-greeting{top:12px!important}
 @media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo{top:-30px!important;height:calc(100% + 30px)!important}}
 
