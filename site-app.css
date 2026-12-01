@@ -420,3 +420,12 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 #app .hero-home.with-storefront.cocon-seasonal{padding-top:132px!important}
 #app .hero-home.with-storefront > img.hero-facade-photo + span{background:rgba(26,35,38,.48)!important}
 }
+
+/* Natural storefront lighting; localized soft contrast behind the introductory text only. */
+#app .hero-home.with-storefront > img.hero-facade-photo + span{background:none!important}
+#app .hero-home.with-storefront > .copy{text-shadow:none!important;isolation:isolate}
+#app .hero-home.with-storefront > .copy::before{content:"";position:absolute;inset:-22px -30px -22px -22px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 43% 48%,rgba(15,21,22,.55) 0%,rgba(15,21,22,.39) 45%,rgba(15,21,22,.15) 70%,transparent 100%);filter:blur(12px)}
+#app .hero-home.with-storefront > .copy :is(h1,.lead,.home-services){text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#app .hero-home.with-storefront .actions .btn{text-shadow:none!important;filter:none}
+#app .hero-home.with-storefront .actions .btn:first-child{color:#20282b!important;background:#d8b58c!important;font-weight:700}
+@media(max-width:767px){#app .hero-home.with-storefront > .copy::before{inset:-16px -12px;background:radial-gradient(ellipse at center,rgba(15,21,22,.65) 0%,rgba(15,21,22,.50) 50%,rgba(15,21,22,.16) 82%,transparent 100%)}}
