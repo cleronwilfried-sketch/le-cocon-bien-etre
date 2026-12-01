@@ -459,9 +459,9 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 @media(min-width:768px){
 #app .hero-home.with-storefront > img.hero-facade-photo + span{
 background:transparent!important;
-backdrop-filter:blur(16px);
--webkit-backdrop-filter:blur(16px);
-mask-image:linear-gradient(to right,#000 0%,#000 3%,transparent 9%,transparent 91%,#000 97%,#000 100%);
--webkit-mask-image:linear-gradient(to right,#000 0%,#000 3%,transparent 9%,transparent 91%,#000 97%,#000 100%);
+backdrop-filter:blur(3px);
+-webkit-backdrop-filter:blur(3px);
+mask-image:linear-gradient(to right,#000 0%,#000 1%,transparent 3%,transparent 97%,#000 99%,#000 100%);
+-webkit-mask-image:linear-gradient(to right,#000 0%,#000 1%,transparent 3%,transparent 97%,#000 99%,#000 100%);
 }
 }
