@@ -472,3 +472,6 @@ mask-image:none!important;
 #app .hero-home.with-storefront > .copy{margin-top:auto!important;margin-bottom:0!important;align-self:flex-end!important}
 #app .hero-home.with-storefront .actions{margin-bottom:0!important}
 }
+
+/* Desktop: lift the storefront slightly so the bow sits just below the festive greeting. */
+@media(min-width:1024px){#app .hero-home.with-storefront > img.hero-facade-photo{object-position:center calc(8% - 14px)!important}}
