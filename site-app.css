@@ -313,3 +313,8 @@ footer .footer-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:1
 /* Keep the right-hand downpipe outside the homepage cover on all viewports. */
 #app .hero-home.with-storefront{overflow:hidden!important}
 @media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo{object-position:18% center!important;transform:scale(1.10);transform-origin:left center}}
+
+/* Homepage cover: centered crop on wide and narrow displays, without artificial zoom. */
+#app .hero-home.with-storefront > img.hero-facade-photo{object-position:center 45%!important;transform:none!important;transform-origin:center!important}
+@media(max-width:767px){#app .hero-home.with-storefront > img.hero-facade-photo{object-position:68% center!important}}
+@media(min-width:768px) and (max-width:1100px){#app .hero-home.with-storefront > img.hero-facade-photo{object-position:58% center!important}}
