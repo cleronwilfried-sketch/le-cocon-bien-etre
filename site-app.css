@@ -833,3 +833,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .place-cta h2{font-size:clamp(28px,3vw,40px);margin:8px 0}
 @media(min-width:1024px){#app > .place-opening{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:1023px){#app > .place-opening{grid-template-columns:1fr;gap:16px;padding:22px 6%}#app > .place-opening > .hero-img img{max-height:340px}}
+
+/* Rounded actual gallery photographs on the homepage, including the facade. */
+#app .home-lower .salon-grid > button > img,#app .home-lower .salon-grid > button:first-child > img{border-radius:8px!important;clip-path:inset(0 round 8px);}
+#app .home-lower .salon-grid > button{border-radius:8px!important;overflow:hidden!important;background:transparent!important;border:0!important}
