@@ -539,9 +539,9 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .photo-section:first-child{padding:30px 5% 60px}
 #app > .photo-section:first-child .photo-heading{margin-bottom:20px}
 #app > .photo-section:first-child .photo-heading h2{font-size:clamp(38px,4vw,58px);margin:6px 0 10px}
-#app > .photo-section:first-child .salon-grid{grid-auto-rows:clamp(145px,23vh,225px)}
-#app > .photo-section:first-child .salon-grid button{min-height:0}
-#app > .photo-section:first-child .salon-grid img{aspect-ratio:auto}
+
+
+
 #app > .section.contact-access:first-child .contact-unified{margin:18px 0 24px}
 #app > .section.contact-access:first-child .contact-column{padding:24px 30px}
 #app > .section.contact-access:first-child .contact-column h2{margin-bottom:16px}
@@ -669,14 +669,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .duo-intro ~ .photo-section{padding:32px 5% 50px}
 }
 
-/* Dedicated gallery: generous photographs, with the facade featured prominently. */
-@media(min-width:1024px){
-#app > .photo-section:first-child .salon-grid{max-width:1320px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:16px}
-#app > .photo-section:first-child .salon-grid button{min-height:0;aspect-ratio:4/3}
-#app > .photo-section:first-child .salon-grid button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-#app > .photo-section:first-child .salon-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-#app > .photo-section:first-child .salon-grid button:first-child img{object-fit:contain;background:#20292b}
-}
+
 
 /* Desktop: expose both purchase guides before the specimen previews. */
 @media(min-width:1024px){
@@ -687,9 +680,4 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .gift-hero .gift-option > .gift-card-preview{order:3;margin:12px 0 0!important}
 }
 
-/* Dedicated gallery: two large photographs per row, full proportions. */
-@media(min-width:1024px){
-#app > .photo-section:first-child .salon-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;max-width:1320px!important;gap:18px!important;align-items:start}
-#app > .photo-section:first-child .salon-grid > button,#app > .photo-section:first-child .salon-grid > button:first-child{grid-column:auto!important;grid-row:auto!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important}
-#app > .photo-section:first-child .salon-grid > button > img,#app > .photo-section:first-child .salon-grid > button:first-child > img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}
-}
+
