@@ -618,3 +618,19 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .contact-access .review-feature-copy p{font-size:13px;margin:0!important}
 #app > .contact-access .review-feature-button{padding:10px 16px!important;min-height:44px!important}
 }
+
+/* Desktop treatment catalogue: compact introduction, uncropped photographs, readable cards. */
+@media(min-width:1024px){
+#app > .treatments-page:first-child{padding:20px 0 42px!important}
+#app > .treatments-page .sectiontop{max-width:none;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:22px;row-gap:4px;text-align:left;margin:0 0 18px!important}
+#app > .treatments-page .sectiontop .eyebrow{flex-basis:100%}
+#app > .treatments-page .sectiontop h1{font-size:clamp(34px,3vw,46px)!important;margin:0!important;line-height:1.12}
+#app > .treatments-page .sectiontop p{font-size:15px;margin:0!important;line-height:1.5}
+#app > .treatments-page .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px!important;align-items:stretch}
+#app > .treatments-page .card{display:flex;flex-direction:column;background:#303b3d;border:1px solid rgba(223,185,142,.25);border-radius:5px}
+#app > .treatments-page .card img{width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;background:#222b2d;display:block}
+#app > .treatments-page .card .body{padding:14px 18px 17px!important;flex:1}
+#app > .treatments-page .card .body .eyebrow{font-size:9px;letter-spacing:.13em}
+#app > .treatments-page .card h3{font-size:25px!important;line-height:1.15;margin:6px 0!important}
+#app > .treatments-page .card p{font-size:14px;line-height:1.5;margin:6px 0 9px!important}
+}
