@@ -550,3 +550,22 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .legal-page{padding-top:32px}
 #app > .legal-page h1{font-size:clamp(38px,4.3vw,60px)}
 }
+
+/* Desktop gift options: show both purchase choices side by side before scrolling. */
+@media(min-width:1024px){
+#app .gift-hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+#app .gift-hero > .copy{padding:22px clamp(22px,3vw,48px)!important}
+#app .gift-hero h1{font-size:clamp(35px,3.5vw,53px)!important;margin:8px 0 10px!important}
+#app .gift-hero > .copy > p{margin-bottom:9px!important;line-height:1.45}
+#app .gift-hero .gift-options{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+#app .gift-hero .gift-option{min-width:0;padding:10px 12px}
+#app .gift-hero .gift-option-cta{grid-template-columns:20px minmax(0,1fr) 20px;gap:5px;min-height:54px;padding:8px 5px}
+#app .gift-hero .gift-option-cta .christmas-stars{max-width:20px;overflow:hidden}
+#app .gift-hero .gift-option-cta .gift-option-label{font-size:11px;letter-spacing:.045em}
+#app .gift-hero .gift-option-intro{font-size:14px;line-height:1.45;margin:8px 0}
+#app .gift-hero .gift-help summary{font-size:13px;line-height:1.35}
+#app .gift-hero .gift-card-preview{margin:10px 0!important}
+#app .gift-hero .gift-card-preview p{font-size:13px;line-height:1.45}
+#app .gift-hero .gift-card-preview > div{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+#app .gift-hero > .hero-img{height:clamp(300px,calc(100svh - 140px),690px)!important}
+}
