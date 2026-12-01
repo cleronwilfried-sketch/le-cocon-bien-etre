@@ -465,3 +465,10 @@ mask-image:none!important;
 -webkit-mask-image:none!important;
 }
 }
+
+/* Mobile: fill the first visible screen with the cover, with the gift button at its foot. */
+@media(max-width:767px){
+#app .hero-home.with-storefront{min-height:calc(100svh - 76px)!important;box-sizing:border-box;align-items:flex-end!important;padding-bottom:18px!important}
+#app .hero-home.with-storefront > .copy{margin-top:auto!important;margin-bottom:0!important;align-self:flex-end!important}
+#app .hero-home.with-storefront .actions{margin-bottom:0!important}
+}
