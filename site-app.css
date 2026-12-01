@@ -502,3 +502,18 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app .hero-home.with-storefront .hero-intro-panel::before{content:"";position:absolute;inset:-12px -18px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 48% 50%,rgba(18,24,25,.88) 0%,rgba(18,24,25,.78) 44%,rgba(18,24,25,.42) 75%,transparent 100%);filter:blur(8px)}
 #app .hero-home.with-storefront .hero-intro-panel .lead{color:#fff!important;text-shadow:0 1px 3px #000!important}
 @media(max-width:767px){#app .hero-home.with-storefront .hero-intro-panel{padding:10px 8px!important}#app .hero-home.with-storefront .hero-intro-panel::before{inset:-9px -10px;background:radial-gradient(ellipse at center,rgba(18,24,25,.94) 0%,rgba(18,24,25,.85) 55%,rgba(18,24,25,.45) 82%,transparent 100%)}}
+
+/* Gift page: keep the complete gift photograph visible at the top on desktop. */
+@media(min-width:1024px){
+#app .gift-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start;min-height:0}
+#app .gift-hero > .copy{padding:clamp(22px,3vw,44px) clamp(24px,4vw,60px)!important;min-width:0}
+#app .gift-hero h1{font-size:clamp(36px,4vw,62px)!important;line-height:1.04;margin:10px 0 12px!important}
+#app .gift-hero > .copy > p{font-size:14px;line-height:1.55;margin:0 0 12px!important}
+#app .gift-hero > .hero-img{position:sticky;top:0;align-self:start;min-height:0!important;height:clamp(320px,calc(100svh - 125px),720px)!important;margin:18px 22px 18px 0;background:#242d2f}
+#app .gift-hero > .hero-img img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center center!important;filter:none!important}
+#app .gift-hero > .hero-img::after{display:none!important}
+#app .gift-hero .gift-options{gap:12px}
+#app .gift-hero .gift-option{padding:12px 14px}
+#app .gift-hero .gift-option-cta{min-height:52px;padding:8px 12px}
+#app .gift-hero .gift-help{margin-top:8px;padding-top:7px}
+}
