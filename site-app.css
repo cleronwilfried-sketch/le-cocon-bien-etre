@@ -754,3 +754,34 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 
 /* Home catalogue uses the same service families and intact photos as Nos soins. */
 .home-catalogue-grid .card img{width:100%;height:auto;object-fit:contain}.home-catalogue-grid .card{display:flex;flex-direction:column}.home-catalogue-grid .card .body{flex:1}@media(min-width:1200px){.home-catalogue-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.home-catalogue-grid .card .body{padding:16px}.home-catalogue-grid .card h3{font-size:24px;line-height:1.2}}
+
+/* Homepage lower sections only: compact editorial layout and gallery preview. */
+.home-lower{--home-lower-width:1220px}
+.home-lower .testimonials{padding:30px 5%}
+.home-lower .testimonials-heading{margin:0 auto 15px}
+.home-lower .testimonials-heading h2{font-size:clamp(28px,3vw,40px);margin:5px 0}
+.home-lower .testimonial-card{padding:16px!important;min-height:0!important}
+.home-lower .testimonial-card blockquote{margin:8px 0;font-size:15px;line-height:1.55}
+.home-lower .review-feature{padding:12px 5%}
+.home-lower .review-feature-inner{max-width:1220px;margin:auto;padding:16px 22px;min-height:0}
+.home-lower .review-feature-copy h2{font-size:clamp(23px,2.4vw,32px);margin:5px 0}
+.home-lower .split{max-width:1220px;margin:22px auto;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;background:transparent;color:var(--text);border:1px solid rgba(223,185,142,.25);border-radius:6px;overflow:hidden}
+.home-lower .split img{display:block;width:100%;height:260px;min-height:0;object-fit:contain;background:#222b2d}
+.home-lower .split .copy{padding:18px 26px}
+.home-lower .split h2{font-size:clamp(28px,3vw,42px);line-height:1.15;margin:6px 0 12px}
+.home-lower .split p{color:var(--muted);margin:0 0 14px}
+.home-lower .split .eyebrow{color:var(--gold)}
+.home-lower .photo-section{padding:26px 5%}
+.home-lower .photo-heading{margin-bottom:14px}
+.home-lower .photo-heading h2{font-size:clamp(30px,3vw,42px);margin:0}
+.home-lower .salon-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:125px;gap:10px}
+.home-lower .salon-grid button{min-height:0;height:100%}
+.home-lower .salon-grid button:first-child{grid-column:span 2;grid-row:span 2}
+.home-lower .salon-grid img,.home-lower .salon-grid button:first-child img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.home-lower .salon-grid button:hover img{transform:none}
+.home-lower .photo-note{margin:10px 0}
+.home-lower .home-gallery-actions{justify-content:center;margin:10px 0 0}
+.home-lower .cta{padding:30px 5%}
+.home-lower .cta h2{font-size:clamp(30px,3vw,44px);margin:8px 0}
+.home-lower .cta p{margin:8px auto 16px}
+@media(max-width:767px){.home-lower .split{grid-template-columns:1fr;margin:18px}.home-lower .split img{height:220px}.home-lower .split .copy{padding:18px}.home-lower .salon-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:125px}.home-lower .salon-grid button:first-child{grid-column:span 2;grid-row:span 2}.home-lower .testimonial-grid{gap:9px}}
