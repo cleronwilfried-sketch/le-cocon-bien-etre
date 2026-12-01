@@ -748,3 +748,6 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 .catalogue-conditions p{font-size:14px;line-height:1.6}
 @media(max-width:1023px){.catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.catalogue-grid{grid-template-columns:1fr}.catalogue-body{padding:16px}.catalogue-nav{gap:6px}.catalogue-nav a{font-size:12px}}
+
+/* Four-column desktop treatment catalogue */
+@media(min-width:1200px){#app .planity-catalogue .catalogue-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#app .planity-catalogue .catalogue-photo{width:100%;height:auto;object-fit:contain}#app .planity-catalogue .catalogue-body{padding:14px}#app .planity-catalogue .catalogue-body h2{font-size:25px}#app .planity-catalogue .catalogue-formulas summary{gap:7px;overflow-wrap:anywhere}}
