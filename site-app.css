@@ -478,3 +478,9 @@ mask-image:none!important;
 
 /* Restore a gentle warm glow along the left vertical string without altering the photograph. */
 @media(min-width:768px){#app .hero-home.with-storefront > img.hero-facade-photo + span{background:radial-gradient(ellipse 20px 48% at 2% 55%,rgba(255,201,112,.09),transparent 100%),linear-gradient(to right,rgba(18,24,25,.25) 0%,rgba(18,24,25,.04) 2%,transparent 4%,transparent 94%,rgba(18,24,25,.20) 98%,rgba(18,24,25,.48) 100%)!important}}
+
+/* Blend the introductory text into the storefront instead of a visible rectangular panel. */
+#app .hero-home.with-storefront .hero-intro-panel{position:relative;isolation:isolate;background:none!important;border:0!important;border-radius:0!important;padding:8px 0!important;box-shadow:none!important}
+#app .hero-home.with-storefront .hero-intro-panel::before{content:"";position:absolute;inset:-9px -16px;z-index:-1;pointer-events:none;background:rgba(23,29,30,.76);mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.92) 68%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.92) 68%,transparent 100%)}
+#app .hero-home.with-storefront .hero-intro-panel .lead{color:#fff3e4!important;text-shadow:0 1px 3px #151b1c,0 1px 5px #151b1c!important;font-weight:400}
+@media(max-width:767px){#app .hero-home.with-storefront .hero-intro-panel{padding:10px 4px!important}#app .hero-home.with-storefront .hero-intro-panel::before{inset:-12px -12px;background:rgba(23,29,30,.86);mask-image:radial-gradient(ellipse at center,#000 55%,rgba(0,0,0,.95) 73%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,rgba(0,0,0,.95) 73%,transparent 100%)}}
