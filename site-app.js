@@ -183,8 +183,20 @@ window.addEventListener('resize',()=>{if(!productZoomPanel.hidden&&lightbox.clas
 zoomButtons[0].addEventListener('click',()=>setProductZoom(productZoom-.1));zoomButtons[1].addEventListener('click',()=>setProductZoom(1));zoomButtons[2].addEventListener('click',()=>setProductZoom(productZoom+.1));
 lightbox.addEventListener('wheel',event=>{if(productZoomPanel.hidden||!lightbox.classList.contains('open')||event.target.closest('.product-zoom-panel'))return;event.preventDefault();const delta=event.deltaMode===1?event.deltaY*16:event.deltaMode===2?event.deltaY*400:event.deltaY;setProductZoom(productZoom*Math.exp(-delta*.0015),event.clientX,event.clientY);},{passive:false});
 bigImage.addEventListener('dblclick',event=>{if(!productZoomPanel.hidden)setProductZoom(productZoom===1?1.5:1,event.clientX,event.clientY);});
-let drag=null;bigImage.addEventListener('pointerdown',event=>{if(productZoomPanel.hidden||productZoom<=1||event.pointerType!=='mouse'||event.button!==0)return;event.preventDefault();drag={x:event.clientX,y:event.clientY,left:lightbox.scrollLeft,top:lightbox.scrollTop};bigImage.setPointerCapture(event.pointerId);});bigImage.addEventListener('pointermove',event=>{if(!drag)return;lightbox.scrollLeft=drag.left+drag.x-event.clientX;lightbox.scrollTop=drag.top+drag.y-event.clientY;});for(const name of ['pointerup','pointercancel','lostpointercapture'])bigImage.addEventListener(name,()=>{drag=null;});
-const productZoomStyle=document.createElement('style');productZoomStyle.textContent='.lightbox.product-zoom-lightbox.open{display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:fixed;inset:0;padding:48px 12px 64px;background:rgba(10,15,16,.94);overflow:auto;gap:0}.lightbox.product-zoom-lightbox #big-image{flex:none;object-fit:contain;height:auto!important;padding:0;border:0;box-shadow:none;margin:0 auto;cursor:zoom-in}.lightbox.product-zoom-lightbox.product-enlarged{align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y pinch-zoom}.lightbox.product-enlarged #big-image{margin:auto;flex-shrink:0;cursor:grab}.lightbox.product-zoom-lightbox #close-lightbox{position:fixed;top:8px;right:12px;transform:none;z-index:3}.product-zoom-panel{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:8px;z-index:3;padding:4px;background:#263033;border-radius:10px}.product-zoom-panel[hidden]{display:none!important}.lightbox .product-zoom-panel button{position:static;transform:none;border:1px solid #dfb98e;border-radius:7px;background:#263033;color:#dfb98e;font-size:16px;min-width:44px;min-height:40px;padding:5px 10px}.lightbox .product-zoom-panel button:disabled{opacity:.4}';document.head.appendChild(productZoomStyle);
+let drag=null;
+bigImage.addEventListener('pointerdown',event=>{
+ if(productZoomPanel.hidden||productZoom<=1||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+ event.preventDefault();
+ drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:lightbox.scrollLeft,top:lightbox.scrollTop};
+ bigImage.setPointerCapture(event.pointerId);
+});
+bigImage.addEventListener('pointermove',event=>{
+ if(!drag||drag.id!==event.pointerId)return;
+ lightbox.scrollLeft=drag.left+drag.x-event.clientX;
+ lightbox.scrollTop=drag.top+drag.y-event.clientY;
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])bigImage.addEventListener(name,event=>{if(drag?.id===event.pointerId)drag=null;});
+const productZoomStyle=document.createElement('style');productZoomStyle.textContent='.lightbox.product-zoom-lightbox.open{display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:fixed;inset:0;padding:48px 12px 64px;background:rgba(10,15,16,.94);overflow:auto;gap:0}.lightbox.product-zoom-lightbox #big-image{flex:none;object-fit:contain;height:auto!important;padding:0;border:0;box-shadow:none;margin:0 auto;cursor:zoom-in}.lightbox.product-zoom-lightbox.product-enlarged{align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y pinch-zoom}.lightbox.product-enlarged #big-image{margin:auto;flex-shrink:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.lightbox.product-zoom-lightbox #close-lightbox{position:fixed;top:8px;right:12px;transform:none;z-index:3}.product-zoom-panel{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:8px;z-index:3;padding:4px;background:#263033;border-radius:10px}.product-zoom-panel[hidden]{display:none!important}.lightbox .product-zoom-panel button{position:static;transform:none;border:1px solid #dfb98e;border-radius:7px;background:#263033;color:#dfb98e;font-size:16px;min-width:44px;min-height:40px;padding:5px 10px}.lightbox .product-zoom-panel button:disabled{opacity:.4}';document.head.appendChild(productZoomStyle);
 const photoSelector='[data-photo],[data-photo-url]';
 const photoLabels={
  fr:['Photo précédente','Photo suivante','Fermer la photo'],
@@ -260,6 +272,7 @@ document.addEventListener('keydown',event=>{
  }
 });
 bigImage.addEventListener('touchstart',event=>{
+ if(!productZoomPanel.hidden){touchStart=null;return;}
  const touch=event.touches[0];
  touchStart=event.touches.length===1?{x:touch.clientX,y:touch.clientY}:null;
 },{passive:true});
