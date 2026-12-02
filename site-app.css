@@ -895,3 +895,7 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
 @keyframes avis-star-glow{0%{opacity:.55;filter:brightness(.95)}100%{opacity:1;filter:brightness(1.35)}}
 @media(max-width:767px){:is(.home-lower .review-feature,.avis-opening) .review-feature-button{padding-inline:30px!important}}
 @media(prefers-reduced-motion:reduce){:is(.home-lower .review-feature,.avis-opening) .review-feature-button::before{animation:none;display:none}:is(.home-lower .review-feature,.avis-opening) .review-feature-button::after,:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::before,:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::after{animation:none}}
+
+/* Subtle periodic bounce on the two Google review calls to action. */
+@keyframes avis-gentle-bounce{0%,8%,24%,100%{transform:translateY(0)}12%{transform:translateY(-5px)}18%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:no-preference){:is(.home-lower .review-feature,.avis-opening) .review-feature-button{animation:avis-gentle-bounce 3.8s ease-in-out infinite;animation-delay:.4s}:is(.home-lower .review-feature,.avis-opening) .review-feature-button:is(:hover,:focus-visible){animation-play-state:paused}}
