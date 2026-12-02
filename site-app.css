@@ -960,11 +960,13 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
   #app .planity-catalogue .catalogue-card { min-height:0; }
 }
 
-/* Drapeaux normands : agrandissement uniquement sur ordinateur. */
+/* Drapeaux normands : taille maximale disponible sur la deuxième ligne, sur ordinateur. */
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  #app .catalogue-actions .cocon-product-preview:has(img[src*="Flag_of_Normandie.svg"]) { container-type:inline-size; padding-inline:6px !important; }
   #app .catalogue-actions .cocon-product-preview img[src*="Flag_of_Normandie.svg"] {
-    height: 1.65em !important;
-    width: 2.475em !important;
-    vertical-align: -.4em !important;
+    width: clamp(1.65em, calc(100cqw - 20.5em), 3.5em) !important;
+    height: auto !important;
+    aspect-ratio: 3 / 2;
+    vertical-align: middle !important;
   }
 }
