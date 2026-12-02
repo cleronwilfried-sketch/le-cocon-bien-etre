@@ -899,3 +899,26 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
 /* Subtle periodic bounce on the two Google review calls to action. */
 @keyframes avis-gentle-bounce{0%,8%,24%,100%{transform:translateY(0)}12%{transform:translateY(-5px)}18%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:no-preference){:is(.home-lower .review-feature,.avis-opening) .review-feature-button{animation:avis-gentle-bounce 3.8s ease-in-out infinite;animation-delay:.4s}:is(.home-lower .review-feature,.avis-opening) .review-feature-button:is(:hover,:focus-visible){animation-play-state:paused}}
+
+/* Site-wide photo finish: soft corners, no visible backing panels. */
+#app { --cocon-photo-radius: 16px; }
+#app img:not(.hero-facade-photo):not([src*="logo"]):not([src*="qr"]):not([src*="QR"]):not([src*="icon"]):not([src*="badge"]) {
+  border-radius: var(--cocon-photo-radius) !important;
+  background: transparent !important;
+}
+#app .hero-img, #app .gift-card-preview figure,
+#app .salon-grid > button, #app .salon-grid > button:first-child {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+#app .hero-img { display:flex; align-items:center; justify-content:center; overflow:visible; }
+#app .hero-img::after { display:none !important; }
+#app .hero-img > img { width:auto !important; height:auto !important; max-width:100% !important; max-height:100% !important; object-fit:contain !important; }
+#app .salon-grid > button { border-radius:var(--cocon-photo-radius) !important; display:flex; align-items:center; justify-content:center; }
+#app .salon-grid > button:first-child > img,
+#app .home-lower .salon-grid > button > img {
+  width:auto !important; height:auto !important; max-width:100% !important; max-height:100%; object-fit:contain !important; clip-path:none !important;
+}
+#app .gift-card-preview figure img { width:auto !important; max-width:100% !important; margin-inline:auto; }
+#app .catalogue-photo { background:transparent !important; }
+.lightbox img { border-radius:16px !important; background:transparent !important; }
+@media(max-width:600px){ #app { --cocon-photo-radius:12px; } }
