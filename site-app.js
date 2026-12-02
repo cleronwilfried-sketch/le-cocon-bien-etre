@@ -195,7 +195,7 @@ function setProductZoom(value,x,y){const fit=fitProductImage();const old=bigImag
  }
  bigImage.style.removeProperty('transform');
  bigImage.style.width=fit?(fit.w*productZoom)+'px':'auto';bigImage.style.maxWidth=productZoom===1?'100%':'none';bigImage.style.maxHeight=productZoom===1?'calc(100dvh - 112px)':'none';zoomButtons[1].textContent=Math.round(productZoom*100)+' %';zoomButtons[0].disabled=productZoom===1;zoomButtons[2].disabled=productZoom===4;if(productZoom===1){lightbox.scrollTop=0;lightbox.scrollLeft=0;}else{const rect=bigImage.getBoundingClientRect();lightbox.scrollLeft+=rect.left+px*rect.width-x;lightbox.scrollTop+=rect.top+py*rect.height-y;}}
-function enableProductZoom(on){productZoomPanel.hidden=!on;lightbox.classList.toggle('product-zoom-lightbox',on);productPanX=productPanY=0;bigImage.style.removeProperty('transform');if(on){productZoom=1;bigImage.style.width='auto';bigImage.style.maxWidth='100%';bigImage.style.maxHeight='calc(100dvh - 112px)';}else{lightbox.classList.remove('product-enlarged');for(const p of ['width','max-width','max-height'])bigImage.style.removeProperty(p);}}
+function enableProductZoom(on){productZoomPanel.hidden=!on;lightbox.classList.toggle('product-zoom-lightbox',on);productPanX=productPanY=0;bigImage.style.removeProperty('transform');if(on){if(touchProductView())lockProductPage();productZoom=1;bigImage.style.width='auto';bigImage.style.maxWidth='100%';bigImage.style.maxHeight='calc(100dvh - 112px)';}else{unlockProductPage();productTouch=null;lightbox.classList.remove('product-enlarged');for(const p of ['width','max-width','max-height'])bigImage.style.removeProperty(p);}}
 bigImage.addEventListener('load',()=>{if(!productZoomPanel.hidden)setProductZoom(1);});
 window.addEventListener('resize',()=>{if(!productZoomPanel.hidden&&lightbox.classList.contains('open'))setProductZoom(productZoom);});
 zoomButtons[0].addEventListener('click',()=>setProductZoom(productZoom-.1));zoomButtons[1].addEventListener('click',()=>setProductZoom(1));zoomButtons[2].addEventListener('click',()=>setProductZoom(productZoom+.1));
@@ -203,7 +203,7 @@ lightbox.addEventListener('wheel',event=>{if(productZoomPanel.hidden||!lightbox.
 bigImage.addEventListener('dblclick',event=>{if(!productZoomPanel.hidden)setProductZoom(productZoom===1?1.5:1,event.clientX,event.clientY);});
 let drag=null;
 bigImage.addEventListener('pointerdown',event=>{
- if(productZoomPanel.hidden||productZoom<=1||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+ if(productZoomPanel.hidden||productZoom<=1||event.pointerType==='touch'||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
  event.preventDefault();
  drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:lightbox.scrollLeft,top:lightbox.scrollTop,panX:productPanX,panY:productPanY};
  bigImage.setPointerCapture(event.pointerId);
@@ -215,7 +215,33 @@ bigImage.addEventListener('pointermove',event=>{
  lightbox.scrollTop=drag.top+drag.y-event.clientY;
 });
 for(const name of ['pointerup','pointercancel','lostpointercapture'])bigImage.addEventListener(name,event=>{if(drag?.id===event.pointerId)drag=null;});
-const productZoomStyle=document.createElement('style');productZoomStyle.textContent='.lightbox.product-zoom-lightbox.open{display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:fixed;inset:0;padding:48px 12px 64px;background:rgba(10,15,16,.94);overflow:auto;gap:0}.lightbox.product-zoom-lightbox #big-image{flex:none;object-fit:contain;height:auto!important;padding:0;border:0;box-shadow:none;margin:0 auto;cursor:zoom-in}.lightbox.product-zoom-lightbox.product-enlarged{align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y pinch-zoom}.lightbox.product-enlarged #big-image{margin:auto;flex-shrink:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.lightbox.product-zoom-lightbox #close-lightbox{position:fixed;top:8px;right:12px;transform:none;z-index:3}.product-zoom-panel{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:8px;z-index:3;padding:4px;background:#263033;border-radius:10px}.product-zoom-panel[hidden]{display:none!important}.lightbox .product-zoom-panel button{position:static;transform:none;border:1px solid #dfb98e;border-radius:7px;background:#263033;color:#dfb98e;font-size:16px;min-width:44px;min-height:40px;padding:5px 10px}.lightbox .product-zoom-panel button:disabled{opacity:.4}@media (pointer:coarse),(max-width:760px){.lightbox.product-zoom-lightbox.open,.lightbox.product-zoom-lightbox.product-enlarged.open{overflow:hidden;align-items:center;justify-content:center;touch-action:none}.lightbox.product-zoom-lightbox #big-image{touch-action:none;transform-origin:center center;pointer-events:auto;margin:0 auto;max-width:100%;flex:none;-webkit-user-drag:none}}';document.head.appendChild(productZoomStyle);
+let productTouch=null,productPageLock=null;
+function lockProductPage(){
+ if(productPageLock)return;
+ const body=document.body,root=document.documentElement;
+ productPageLock={y:window.scrollY,body:body.style.cssText,root:root.style.cssText};
+ root.style.overflow='hidden';body.style.position='fixed';body.style.top=-productPageLock.y+'px';body.style.width='100%';body.style.overflow='hidden';
+}
+function unlockProductPage(){
+ if(!productPageLock)return;
+ const saved=productPageLock;productPageLock=null;
+ document.body.style.cssText=saved.body;document.documentElement.style.cssText=saved.root;window.scrollTo(0,saved.y);
+}
+lightbox.addEventListener('touchstart',event=>{
+ if(productZoomPanel.hidden||event.target.closest('button'))return;
+ if(event.cancelable)event.preventDefault();
+ const t=event.touches[0];if(!t)return;
+ productTouch={id:t.identifier,x:t.clientX,y:t.clientY,panX:productPanX,panY:productPanY};
+},{passive:false});
+lightbox.addEventListener('touchmove',event=>{
+ if(productZoomPanel.hidden)return;
+ if(event.cancelable)event.preventDefault();
+ if(!productTouch||productZoom<=1)return;
+ const t=Array.from(event.touches).find(t=>t.identifier===productTouch.id);if(!t)return;
+ applyProductPan(productTouch.panX+t.clientX-productTouch.x,productTouch.panY+t.clientY-productTouch.y);
+},{passive:false});
+for(const name of ['touchend','touchcancel'])lightbox.addEventListener(name,()=>{productTouch=null;});
+const productZoomStyle=document.createElement('style');productZoomStyle.textContent='.lightbox.product-zoom-lightbox.open{display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:fixed;inset:0;padding:48px 12px 64px;background:rgba(10,15,16,.94);overflow:auto;gap:0}.lightbox.product-zoom-lightbox #big-image{flex:none;object-fit:contain;height:auto!important;padding:0;border:0;box-shadow:none;margin:0 auto;cursor:zoom-in}.lightbox.product-zoom-lightbox.product-enlarged{align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y pinch-zoom}.lightbox.product-enlarged #big-image{margin:auto;flex-shrink:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.lightbox.product-zoom-lightbox #close-lightbox{position:fixed;top:8px;right:12px;transform:none;z-index:3}.product-zoom-panel{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:8px;z-index:3;padding:4px;background:#263033;border-radius:10px}.product-zoom-panel[hidden]{display:none!important}.lightbox .product-zoom-panel button{position:static;transform:none;border:1px solid #dfb98e;border-radius:7px;background:#263033;color:#dfb98e;font-size:16px;min-width:44px;min-height:40px;padding:5px 10px}.lightbox .product-zoom-panel button:disabled{opacity:.4}@media (pointer:coarse),(max-width:760px){.lightbox.product-zoom-lightbox.open,.lightbox.product-zoom-lightbox.product-enlarged.open{overflow:hidden!important;overscroll-behavior:none;align-items:center;justify-content:center;touch-action:none!important}.lightbox.product-zoom-lightbox #big-image{touch-action:none;transform-origin:center center;pointer-events:auto;margin:0 auto;max-width:100%;flex:none;-webkit-user-drag:none}}';document.head.appendChild(productZoomStyle);
 const photoSelector='[data-photo],[data-photo-url]';
 const photoLabels={
  fr:['Photo précédente','Photo suivante','Fermer la photo'],
