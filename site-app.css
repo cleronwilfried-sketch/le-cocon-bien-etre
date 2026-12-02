@@ -970,3 +970,9 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
     vertical-align: middle !important;
   }
 }
+
+/* Origine des produits : deux drapeaux de taille identique, sur une seule ligne. */
+#app .catalogue-actions .cocon-product-preview:has(.cocon-origin-flag){container-type:inline-size;padding-inline:4px!important;}
+#app .catalogue-actions .cocon-product-preview:has(.cocon-origin-flag)>span:last-child{font-size:clamp(8px,4cqw,10.5px)!important;white-space:nowrap;}
+#app .catalogue-actions .cocon-product-preview :is(.cocon-origin-flag,img[src*="Flag_of_Normandie.svg"]){display:inline-block!important;width:clamp(1em,calc((100cqw - 19.5em)/2),1.95em)!important;height:auto!important;aspect-ratio:3/2;vertical-align:middle!important;margin:0 .1em!important;}
+@media(min-width:1101px) and (hover:hover) and (pointer:fine){#app .catalogue-actions .cocon-product-preview :is(.cocon-origin-flag,img[src*="Flag_of_Normandie.svg"]){width:clamp(1em,calc((100cqw - 19.5em)/2),3.5em)!important;}}
