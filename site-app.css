@@ -883,3 +883,15 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
 #app .home-lower .review-feature{background:linear-gradient(110deg,#283234,#3c4849,#283234)!important;border-bottom:1px solid #b99869;padding:18px 5%!important}
 #app .home-lower .review-feature-inner{border:1px solid #b99869;border-radius:6px;padding:20px 24px!important}
 @media(max-width:767px){#app .home-lower .testimonial-grid{gap:14px!important}#app .home-lower .testimonial-card{min-height:0!important;padding:24px 22px!important}#app .home-lower .review-feature-inner{padding:18px!important}}
+
+/* Google review buttons: gold stars and animated mirror sheen, on home and reviews only. */
+:is(.home-lower .review-feature,.avis-opening) .review-feature-button{position:relative;isolation:isolate;overflow:hidden;padding-inline:44px!important}
+:is(.home-lower .review-feature,.avis-opening) .review-feature-button::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 40%,rgba(255,255,255,.85) 49%,rgba(255,255,255,.18) 57%,transparent 68%);transform:translateX(-130%);animation:avis-mirror 3s ease-in-out infinite;z-index:1}
+:is(.home-lower .review-feature,.avis-opening) .review-feature-button::after{content:"";position:absolute;inset:0;pointer-events:none;background: radial-gradient(circle at 8% 22%,#fff5cd 0 2px,transparent 4px),radial-gradient(circle at 94% 76%,#fff5cd 0 2px,transparent 4px);animation:avis-star-glow 1.4s ease-in-out infinite alternate}
+:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::before,:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::after{position:absolute;color:#fff4c4;text-shadow:0 0 3px #8e591a,0 0 8px #fff3c1;font:700 19px/1 Georgia,serif;pointer-events:none;z-index:2;animation:avis-star-glow 1.3s ease-in-out infinite alternate}
+:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::before{content:"✦";left:10px;top:9px}
+:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::after{content:"✧";right:10px;bottom:9px;animation-delay:-.65s}
+@keyframes avis-mirror{0%,15%{transform:translateX(-130%)}65%,100%{transform:translateX(130%)}}
+@keyframes avis-star-glow{0%{opacity:.55;filter:brightness(.95)}100%{opacity:1;filter:brightness(1.35)}}
+@media(max-width:767px){:is(.home-lower .review-feature,.avis-opening) .review-feature-button{padding-inline:30px!important}}
+@media(prefers-reduced-motion:reduce){:is(.home-lower .review-feature,.avis-opening) .review-feature-button::before{animation:none;display:none}:is(.home-lower .review-feature,.avis-opening) .review-feature-button::after,:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::before,:is(.home-lower .review-feature,.avis-opening) .review-feature-button .review-google-mark::after{animation:none}}
