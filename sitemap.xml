@@ -1,49 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.lecocon14.com/</loc>
+    <image:image><image:loc>https://www.lecocon14.com/Vitrine%20chaleureuse%20du%20Cocon%20Bien-%C3%AAtrev3.png</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/head-spa.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-bien-etre.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-pierres-chaudes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-palmaire.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-plantaire.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/naturopathie.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/Soin%20spa%20%C3%A0%20l%E2%80%99huile%20sublimatrice%282%29.png</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/photo%20couverture%20site.png</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/3.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/head-spa</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/head-spa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/massage-bien-etre</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-bien-etre.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/massage-pierres-chaudes</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-pierres-chaudes.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/reflexologie-plantaire</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-plantaire.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/reflexologie-palmaire</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-palmaire.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/naturopathie</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/naturopathie.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/massage-huiles</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-bien-etre.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/massages-en-entreprise</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-bien-etre.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-palmaire.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/soins</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/head-spa.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-bien-etre.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-pierres-chaudes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-palmaire.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-plantaire.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/naturopathie.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/Soin%20spa%20%C3%A0%20l%E2%80%99huile%20sublimatrice%282%29.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/bien-etre-a-deux</loc>
   </url>
   <url>
     <loc>https://www.lecocon14.com/le-lieu</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/lieu.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/cartes-cadeaux</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/cadeau.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/Le_Cocon_Recto_21x10cm.png</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/Le_Cocon_Verso_21x10cm%20%C2%AB%20Sp%C3%A9cimen%20%C2%BB.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/contact-et-acces</loc>
   </url>
   <url>
     <loc>https://www.lecocon14.com/galerie</loc>
+    <image:image><image:loc>https://www.lecocon14.com/photo%20couverture%20site.png</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/5.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/6.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/7.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/8.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/9.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/10.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/11.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/gallery-thumbnails/12.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/avis</loc>
