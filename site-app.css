@@ -1069,19 +1069,37 @@ html body :is(.home-catalogue-grid > .card > img,.catalogue-card > img.catalogue
 
 #app { --cocon-photo-radius:var(--cocon-ui-radius)!important; }
 
-/* Care photographs: no gold frame or dark backing. Premium pairs fill the complete square. */
-body #app .planity-catalogue .catalogue-card > .catalogue-photo {
-  border:0!important; background:transparent!important; box-shadow:none!important;
+
+/* Catalogue : retour aux photos sans liseré. Les deux rituels premium sont fondus horizontalement. */
+html body #app .planity-catalogue .catalogue-card {
+  border:0!important; box-shadow:none!important;
+  background:#303b3d!important; overflow:hidden!important;
 }
-body #app .planity-catalogue .catalogue-card > .premium-photo-grid {
-  display:grid!important;grid-template-rows:1fr 1fr;gap:3px;
-  overflow:hidden!important;aspect-ratio:1/1!important;
+html body #app .planity-catalogue .catalogue-card > .catalogue-photo {
+  border:0!important; outline:0!important; box-shadow:none!important;
+  padding:0!important; margin:0!important; border-radius:0!important;
+  clip-path:none!important; background:transparent!important;
+}
+html body #app .planity-catalogue .catalogue-card > .catalogue-body {
+  border:1px solid rgba(223,185,142,.22);
+  border-top:0;
+  border-radius:0 0 var(--cocon-ui-radius,16px) var(--cocon-ui-radius,16px);
+}
+html body #app .planity-catalogue .catalogue-card > .premium-photo-grid {
+  display:grid!important;grid-template-rows:1fr 1fr;gap:0!important;
+  width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;
+}
+html body #app .premium-photo-grid > .premium-photo-pair {
+  position:relative;display:block!important;min-height:0;overflow:hidden;
+}
+html body #app .premium-photo-grid .premium-photo-pair > img {
+  position:absolute;top:0;display:block;height:100%!important;width:68%!important;
+  max-width:none!important;min-width:0;min-height:0;object-fit:cover!important;
+  object-position:center;border:0!important;outline:0!important;box-shadow:none!important;
   border-radius:0!important;clip-path:none!important;
 }
-body #app .premium-photo-grid > .premium-photo-pair {
-  display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:0;overflow:hidden;
-}
-body #app .premium-photo-grid .premium-photo-pair > img {
-  display:block;width:100%!important;height:100%!important;min-height:0;min-width:0;
-  object-fit:cover!important;border:0!important;border-radius:0!important;clip-path:none!important;
+html body #app .premium-photo-grid .premium-photo-pair > img:first-child {left:0;}
+html body #app .premium-photo-grid .premium-photo-pair > img:last-child {
+  right:0;mask-image:linear-gradient(to right,transparent 0%,#000 50%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 50%);
 }
