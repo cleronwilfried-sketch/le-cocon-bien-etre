@@ -1020,12 +1020,15 @@ footer .foot strong:has(.cocon-footer-logo){display:block!important;width:100%!i
   object-position:center 55%!important;
 }
 
-/* Nos soins uniquement : photos des prestations à angles droits. */
-#app .planity-catalogue { --cocon-photo-radius:0px; }
+/* Nos soins: a single rounded outer edge, with no gaps between image and card. */
 #app .planity-catalogue .catalogue-card {
-  border-radius:0!important;
+  border-radius:var(--cocon-photo-radius,16px)!important;
+  overflow:hidden!important;
 }
 body #app .planity-catalogue .catalogue-card > img.catalogue-photo {
   border-radius:0!important;
   clip-path:none!important;
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
 }
