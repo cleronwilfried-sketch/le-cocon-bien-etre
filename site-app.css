@@ -997,7 +997,7 @@ body :is(button, input[type="button"], input[type="submit"], input[type="reset"]
 }
 
 /* Official logo in the common footer, preserving the divider. */
-footer .foot .cocon-footer-logo{display:block!important;display:block!important;width:110px!important;max-width:110px!important;height:auto!important;max-height:85px!important;object-fit:contain!important;margin:0 auto!important;float:none!important;}
+footer .foot .cocon-footer-logo{display:block!important;display:block!important;width:220px!important;max-width:100%!important;height:auto!important;max-height:170px!important;object-fit:contain!important;margin:0 auto!important;float:none!important;}
 
 footer .foot > div:first-child:has(.cocon-footer-logo){width:100%!important;text-align:center!important;}
 footer .foot strong:has(.cocon-footer-logo){display:block!important;width:100%!important;text-align:center!important;}
