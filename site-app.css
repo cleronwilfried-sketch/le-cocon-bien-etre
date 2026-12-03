@@ -1068,3 +1068,20 @@ html body :is(.home-catalogue-grid > .card > img,.catalogue-card > img.catalogue
 }
 
 #app { --cocon-photo-radius:var(--cocon-ui-radius)!important; }
+
+/* Care photographs: no gold frame or dark backing. Premium pairs fill the complete square. */
+body #app .planity-catalogue .catalogue-card > .catalogue-photo {
+  border:0!important; background:transparent!important; box-shadow:none!important;
+}
+body #app .planity-catalogue .catalogue-card > .premium-photo-grid {
+  display:grid!important;grid-template-rows:1fr 1fr;gap:3px;
+  overflow:hidden!important;aspect-ratio:1/1!important;
+  border-radius:0!important;clip-path:none!important;
+}
+body #app .premium-photo-grid > .premium-photo-pair {
+  display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:0;overflow:hidden;
+}
+body #app .premium-photo-grid .premium-photo-pair > img {
+  display:block;width:100%!important;height:100%!important;min-height:0;min-width:0;
+  object-fit:cover!important;border:0!important;border-radius:0!important;clip-path:none!important;
+}
