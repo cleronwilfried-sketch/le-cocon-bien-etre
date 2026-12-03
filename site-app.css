@@ -1045,3 +1045,26 @@ body #app .home-catalogue-grid > .card > img {
   width:100%!important;
   margin:0!important;
 }
+
+/* Identité visuelle commune : angles doux sur tous les éléments rectangulaires. */
+:root { --cocon-ui-radius:16px; }
+@media(max-width:600px){ :root { --cocon-ui-radius:12px; } }
+html body :is(button:not(.photo-step):not(.gift-help-toggle):not(.lightbox-close), input[type="button"],input[type="submit"],input[type="reset"],input:not([type]),input[type="text"],input[type="email"],input[type="tel"],input[type="search"],textarea,select,[role="button"],.btn,.hamb,.review-feature-button,.save-contact-btn,.contact-gold-link,.contact-international,.pagesjaunes-link,.legal-back,.cocon-product-preview,.gift-option-cta,.cocon-social-link,.mini-links a,.catalogue-nav a,.review-entry a,#cocon-mobile-book a,.cookie-banner button,.cookie-consent button,.gift-help-service button,.gift-help-planity-tab) {
+  border-radius:var(--cocon-ui-radius)!important;
+}
+html body :is(.card,.catalogue-card,.info-card,.testimonial-card,.legal-panel,.catalogue-conditions,.gift-option,.gift-help-planity,.gift-help-service,.contact-unified,.contact-column,.map-wrap,.map-wrap iframe,.detail-image,.review-feature-inner,.contact-access .review-feature,.review-entry,.hero-stamp,.hero-quote,.cookie-banner,.cookie-consent,.cookie-modal,.gift-card-preview figure,.product-preview,.product-modal,.modal-content,.lightbox-content,.photo-fallback) {
+  border-radius:var(--cocon-ui-radius)!important;
+}
+html body :is(.gallery button,.salon-grid button,.gallery button img,.salon-grid button img,.gift-help-photo img,.gift-card-preview figure img,.detail-image img,.hero-img img,.duo-experience > img,.home-lower .split img,.lightbox img):not([src*="logo"]):not([src*="qr"]):not([src*="QR"]) {
+  border-radius:var(--cocon-ui-radius)!important;
+  clip-path:none!important;
+}
+html body :is(.home-catalogue-grid > .card,.catalogue-card,.map-wrap) {
+  overflow:hidden!important;
+}
+html body :is(.home-catalogue-grid > .card > img,.catalogue-card > img.catalogue-photo) {
+  border-radius:0!important;
+  clip-path:none!important;
+}
+
+#app { --cocon-photo-radius:var(--cocon-ui-radius)!important; }
