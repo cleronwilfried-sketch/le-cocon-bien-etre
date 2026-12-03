@@ -1378,7 +1378,7 @@ html body #app > .contact-access .review-feature-button{min-height:36px!importan
 html body #app > .place-opening{max-width:1180px!important;gap:clamp(18px,3vw,40px)!important;padding:clamp(14px,2.4vh,24px) 4%!important;min-height:0!important}
 html body #app > .place-opening h1{font-size:clamp(27px,2.7vw,38px)!important;line-height:1.16!important;margin:10px 0 12px!important}
 html body #app > .place-opening .lead{font-size:14px!important;line-height:1.55!important;margin:0 0 12px!important}
-html body #app > .place-opening > .hero-img img{width:auto!important;height:auto!important;max-width:100%!important;max-height:clamp(260px,46vh,390px)!important;object-fit:contain!important}
+html body #app > .place-opening > .hero-img img{width:auto!important;height:auto!important;max-width:100%!important;max-height:clamp(340px,calc(100dvh - 270px),540px)!important;object-fit:contain!important}
 html body #app > .place-opening + .section{padding:10px 4% 18px!important}
 html body #app > .place-opening + .section .info-card{max-width:1000px!important;padding:16px 22px!important}
 html body #app > .place-opening + .section .info-card h2{font-size:clamp(23px,2.2vw,30px)!important;line-height:1.2!important;margin:0 0 8px!important}
@@ -1389,7 +1389,7 @@ html body #app > .place-cta p{font-size:14px!important;line-height:1.5!important
 @media(min-width:900px){html body #app > .place-cta .actions{display:flex!important;justify-content:center!important;flex-wrap:wrap;max-width:none!important;gap:10px!important}}
 @media(min-width:1024px) and (max-height:740px){
 html body #app > .place-opening{padding-top:10px!important;padding-bottom:10px!important}
-html body #app > .place-opening > .hero-img img{max-height:clamp(250px,43vh,310px)!important}
+html body #app > .place-opening > .hero-img img{max-height:clamp(260px,calc(100dvh - 245px),495px)!important}
 html body #app > .place-opening + .section{padding:6px 4% 10px!important}
 html body #app > .place-opening + .section .info-card{padding:12px 20px!important}
 html body #app > .place-cta{padding:12px 5%!important}
