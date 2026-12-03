@@ -1125,3 +1125,21 @@ html body #app .premium-photo-grid .premium-photo-pair::after {
  background:#303b3d;color:#f6e5d0;font:400 18px/1 Georgia,serif;
  box-shadow:0 1px 5px #0004;pointer-events:none;
 }
+
+/* Mix Premium : deux rituels légendés, angles extérieurs uniquement. */
+html body #app .premium-photo-grid > .premium-photo-pair,
+html body #app .premium-photo-grid > .premium-photo-pair > img {
+ border-radius:0!important;clip-path:none!important;
+}
+html body #app .premium-photo-grid > .premium-photo-pair {gap:0!important;isolation:isolate;}
+html body #app .premium-photo-grid > .premium-photo-pair::after {
+ content:"Rituel Harmonie";position:absolute;inset:auto 0 0;
+ transform:none;width:100%;height:auto;box-sizing:border-box;
+ display:block;text-align:center;padding:8px 3px 6px;
+ border:0;border-radius:0!important;box-shadow:none;
+ background:linear-gradient(transparent,rgba(20,17,14,.86));
+ color:#fff5e7;font:400 clamp(12px,1.15vw,19px)/1.2 Georgia,serif;
+ text-shadow:0 1px 3px #000;pointer-events:none;
+}
+html body #app .premium-photo-grid > .premium-photo-pair:nth-child(2)::after {content:"Rituel Sérénité Absolue";}
+html body #app .planity-catalogue .catalogue-card > .premium-photo-grid {gap:2px!important;}
