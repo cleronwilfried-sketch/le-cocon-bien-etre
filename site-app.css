@@ -1001,3 +1001,21 @@ footer .foot .cocon-footer-logo{display:block!important;display:block!important;
 
 footer .foot > div:first-child:has(.cocon-footer-logo){width:100%!important;text-align:center!important;}
 footer .foot strong:has(.cocon-footer-logo){display:block!important;width:100%!important;text-align:center!important;}
+
+
+/* ADORE: crop the portrait to the same square visible format as the other care photos. */
+#app .planity-catalogue #rituel-3 > .catalogue-photo {
+  width:75%!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:cover!important;
+  object-position:center 55%!important;
+  margin:0 auto!important;
+}
+#app .home-catalogue-grid .card img[src*="pexels-photo-19641807"] {
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:cover!important;
+  object-position:center 55%!important;
+}
