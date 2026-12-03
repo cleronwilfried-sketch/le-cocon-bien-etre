@@ -33,3 +33,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classLi
 document.addEventListener('click',function(e){if(!header.contains(e.target)){nav.classList.remove('open');hamb.setAttribute('aria-expanded','false')}});
 if(lang!=='fr'){const id=document.body.getAttribute('data-legacy-route');if(id)window.location.replace('/#/'+id)}
 })();
+/* Apply the shared festive gift CTA to action links, not navigation or footer links. */
+function coconDecorateGiftActions(){
+ document.querySelectorAll('a[href],a.gift-option-cta').forEach(a=>{
+  if(a.closest('header,footer,nav')||a.closest('.hero-home')||a.classList.contains('cocon-gift-animated'))return;
+  const href=a.getAttribute('href')||'';
+  const giftRoute=/^(?:(?:https?:\/\/www\.lecocon14\.com)?\/)(?:#\/)?(?:cartes-cadeaux|carte-cadeau|bons-cadeaux|bon-cadeau)(?:[\/#?]|$)/i.test(href);
+  const action=a.matches('.btn,.button,.book,.gift-option-cta,[role="button"],.mini-links a')||/offrir une carte cadeau/i.test(a.textContent);
+  if(!a.classList.contains('gift-option-cta')&&!(giftRoute&&action))return;
+  a.classList.add('cocon-gift-animated','christmas-gift-cta');
+  if(a.querySelector('.christmas-stars'))return;
+  const label=document.createElement('span');label.className='christmas-gift-label';
+  while(a.firstChild)label.appendChild(a.firstChild);
+  function stars(side,n){const span=document.createElement('span');span.className='christmas-stars christmas-stars-'+side;span.setAttribute('aria-hidden','true');for(let i=0;i<n;i++)span.appendChild(document.createElement('i'));return span;}
+  a.append(stars('left',4),label,stars('right',5));
+ });
+}
+
+coconDecorateGiftActions();
