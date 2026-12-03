@@ -1019,3 +1019,9 @@ footer .foot strong:has(.cocon-footer-logo){display:block!important;width:100%!i
 #app .home-catalogue-grid .card > img[src*="pexels-photo-19641807"] {
   object-position:center 55%!important;
 }
+
+/* Nos soins uniquement : photos des prestations à angles droits. */
+#app .planity-catalogue .catalogue-card > .catalogue-photo {
+  border-radius:0!important;
+  clip-path:none!important;
+}
