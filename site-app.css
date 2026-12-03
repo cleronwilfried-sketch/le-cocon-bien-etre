@@ -1180,3 +1180,125 @@ html body #app #rituel-6 .reflexology-pair figcaption {
 html body #app #rituel-6 .reflexology-pair > figure:last-child > img {
  object-position:center 38%!important;
 }
+
+/* Visuels de l'accueil : mêmes compositions et légendes que Nos soins. */
+
+html body #app .home-catalogue-grid > .card > .premium-photo-grid {
+  display:grid!important;grid-template-rows:1fr 1fr;gap:0!important;
+  width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;
+}
+
+html body #app .premium-photo-grid > .premium-photo-pair {
+  position:relative;display:block!important;min-height:0;overflow:hidden;
+}
+
+html body #app .premium-photo-grid .premium-photo-pair > img {
+  position:absolute;top:0;display:block;height:100%!important;width:68%!important;
+  max-width:none!important;min-width:0;min-height:0;object-fit:cover!important;
+  object-position:center;border:0!important;outline:0!important;box-shadow:none!important;
+  border-radius:0!important;clip-path:none!important;
+}
+
+html body #app .premium-photo-grid .premium-photo-pair > img:first-child {left:0;}
+
+html body #app .premium-photo-grid .premium-photo-pair > img:last-child {
+  right:0;mask-image:linear-gradient(to right,transparent 0%,#000 50%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 50%);
+}
+
+
+/* Mix Premium : diptyques éditoriaux, sans fusion des gestes. */
+html body #app .home-catalogue-grid > .card > .premium-photo-grid {
+ display:grid!important;grid-template-rows:1fr 1fr;gap:4px!important;
+ background:#303b3d!important;aspect-ratio:1/1!important;
+}
+
+html body #app .premium-photo-grid > .premium-photo-pair {
+ position:relative;display:grid!important;grid-template-columns:1fr 1fr;
+ gap:2px;min-height:0;overflow:hidden;
+}
+
+html body #app .premium-photo-grid .premium-photo-pair > img {
+ position:static!important;width:100%!important;height:100%!important;
+ min-width:0;min-height:0;object-fit:cover!important;object-position:center;
+ mask-image:none!important;-webkit-mask-image:none!important;
+ border:0!important;border-radius:0!important;clip-path:none!important;
+}
+
+html body #app .premium-photo-grid .premium-photo-pair::after {
+ content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+ background:#303b3d;color:#f6e5d0;font:400 18px/1 Georgia,serif;
+ box-shadow:0 1px 5px #0004;pointer-events:none;
+}
+
+
+/* Mix Premium : deux rituels légendés, angles extérieurs uniquement. */
+html body #app .premium-photo-grid > .premium-photo-pair,
+html body #app .premium-photo-grid > .premium-photo-pair > img {
+ border-radius:0!important;clip-path:none!important;
+}
+
+html body #app .premium-photo-grid > .premium-photo-pair {gap:0!important;isolation:isolate;}
+
+html body #app .premium-photo-grid > .premium-photo-pair::after {
+ content:"Rituel Harmonie";position:absolute;inset:auto 0 0;
+ transform:none;width:100%;height:auto;box-sizing:border-box;
+ display:block;text-align:center;padding:8px 3px 6px;
+ border:0;border-radius:0!important;box-shadow:none;
+ background:linear-gradient(transparent,rgba(20,17,14,.86));
+ color:#fff5e7;font:400 clamp(12px,1.15vw,19px)/1.2 Georgia,serif;
+ text-shadow:0 1px 3px #000;pointer-events:none;
+}
+
+html body #app .premium-photo-grid > .premium-photo-pair:nth-child(2)::after {content:"Rituel Sérénité Absolue";}
+
+html body #app .home-catalogue-grid > .card > .premium-photo-grid {gap:2px!important;}
+
+
+/* Réflexologie : mains et pieds dans un même visuel, sans cadre. */
+html body #app .home-catalogue-grid > .card[href="/soins#rituel-6"] > .reflexology-pair {
+ display:grid!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:1px!important;
+ width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;
+ padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+ background:transparent!important;
+}
+
+html body #app .home-catalogue-grid > .card[href="/soins#rituel-6"] .reflexology-pair > figure {
+ position:relative;margin:0!important;min-height:0;min-width:0;overflow:hidden;
+ border:0!important;border-radius:0!important;
+}
+
+html body #app .home-catalogue-grid > .card[href="/soins#rituel-6"] .reflexology-pair > figure > img {
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 50%;border:0!important;
+ border-radius:0!important;clip-path:none!important;box-shadow:none!important;
+}
+
+html body #app .home-catalogue-grid > .card[href="/soins#rituel-6"] .reflexology-pair figcaption {
+ position:absolute;bottom:0;left:0;right:0;margin:0;padding:9px 3px 4px;
+ background:linear-gradient(transparent,rgba(18,15,12,.78));color:#fff5e7;
+ font:400 clamp(10px,.85vw,14px)/1.2 Georgia,serif;text-align:center;
+ white-space:nowrap;letter-spacing:.02em;pointer-events:none;
+}
+
+
+/* Légendes uniformes sur les photos Premium et Réflexologie. */
+html body #app .home-catalogue-grid > .card[href="/soins#rituel-5"] .premium-photo-grid > .premium-photo-pair::after,
+html body #app .home-catalogue-grid > .card[href="/soins#rituel-6"] .reflexology-pair figcaption {
+ font:400 clamp(10px,.85vw,14px)/1.2 Georgia,serif!important;
+ letter-spacing:.02em!important;color:#fff5e7!important;
+ padding:9px 3px 4px!important;text-align:center!important;
+ background:linear-gradient(transparent,rgba(18,15,12,.78))!important;
+ text-shadow:0 1px 3px #000!important;white-space:nowrap!important;
+}
+
+/* Recadrage de la photo plantaire. */
+html body #app .home-catalogue-grid > .card[href="/soins#rituel-6"] .reflexology-pair > figure:last-child > img {
+ object-position:center 38%!important;
+}
+html body #app .home-catalogue-grid > .card > :is(.premium-photo-grid,.reflexology-pair) {
+ flex:none!important; width:100%!important; height:auto!important; aspect-ratio:1/1!important;
+ border:0!important; padding:0!important; margin:0!important; overflow:hidden!important;
+}
+html body #app .home-catalogue-grid > .card .reflexology-pair figure img {border-radius:0!important;clip-path:none!important;}
