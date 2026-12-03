@@ -147,7 +147,7 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
 @media(max-width:600px){footer:has(.foot),footer.cocon-common-footer{padding:32px 6% 25px!important}footer .foot{gap:16px!important}footer .footer-links,footer.cocon-common-footer .footer-links{gap:12px 17px!important}footer .footer-seo-links{gap:8px 13px!important}}
 
 /* Official logo in the common footer, preserving the divider. */
-footer .foot .cocon-footer-logo{display:block!important;display:block!important;width:110px!important;max-width:110px!important;height:auto!important;max-height:85px!important;object-fit:contain!important;margin:0 auto!important;float:none!important;}
+footer .foot .cocon-footer-logo{display:block!important;display:block!important;width:220px!important;max-width:100%!important;height:auto!important;max-height:170px!important;object-fit:contain!important;margin:0 auto!important;float:none!important;}
 
 footer .foot > div:first-child:has(.cocon-footer-logo){width:100%!important;text-align:center!important;}
 footer .foot strong:has(.cocon-footer-logo){display:block!important;width:100%!important;text-align:center!important;}
