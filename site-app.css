@@ -1103,3 +1103,25 @@ html body #app .premium-photo-grid .premium-photo-pair > img:last-child {
   right:0;mask-image:linear-gradient(to right,transparent 0%,#000 50%);
   -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 50%);
 }
+
+/* Mix Premium : diptyques éditoriaux, sans fusion des gestes. */
+html body #app .planity-catalogue .catalogue-card > .premium-photo-grid {
+ display:grid!important;grid-template-rows:1fr 1fr;gap:4px!important;
+ background:#303b3d!important;aspect-ratio:1/1!important;
+}
+html body #app .premium-photo-grid > .premium-photo-pair {
+ position:relative;display:grid!important;grid-template-columns:1fr 1fr;
+ gap:2px;min-height:0;overflow:hidden;
+}
+html body #app .premium-photo-grid .premium-photo-pair > img {
+ position:static!important;width:100%!important;height:100%!important;
+ min-width:0;min-height:0;object-fit:cover!important;object-position:center;
+ mask-image:none!important;-webkit-mask-image:none!important;
+ border:0!important;border-radius:0!important;clip-path:none!important;
+}
+html body #app .premium-photo-grid .premium-photo-pair::after {
+ content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+ background:#303b3d;color:#f6e5d0;font:400 18px/1 Georgia,serif;
+ box-shadow:0 1px 5px #0004;pointer-events:none;
+}
