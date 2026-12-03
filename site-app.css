@@ -1032,3 +1032,16 @@ body #app .planity-catalogue .catalogue-card > img.catalogue-photo {
   width:100%!important;
   margin:0!important;
 }
+
+/* Accueil : même contour commun que les cartes de Nos soins. */
+#app .home-catalogue-grid > .card {
+  border-radius:var(--cocon-photo-radius,16px)!important;
+  overflow:hidden!important;
+}
+body #app .home-catalogue-grid > .card > img {
+  border-radius:0!important;
+  clip-path:none!important;
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+}
