@@ -897,9 +897,11 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
 @media(max-width:767px){:is(.home-lower .review-feature,.avis-opening) .review-feature-button{padding-inline:30px!important}}
 @media(prefers-reduced-motion:reduce){.review-feature-button::before{animation:none;display:none}.review-feature-button::after,.review-feature-button .review-google-mark::before,.review-feature-button .review-google-mark::after{animation:none}}
 
-/* Subtle periodic bounce on the two Google review calls to action. */
+
+/* Same gentle bounce for every Google review action, including translated pages. */
 @keyframes avis-gentle-bounce{0%,8%,24%,100%{transform:translateY(0)}12%{transform:translateY(-5px)}18%{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:no-preference){:is(.home-lower .review-feature,.avis-opening) .review-feature-button{animation:avis-gentle-bounce 3.8s ease-in-out infinite;animation-delay:.4s}:is(.home-lower .review-feature,.avis-opening) .review-feature-button:is(:hover,:focus-visible){animation-play-state:paused}}
+@media(prefers-reduced-motion:no-preference){#footer-nav a[href="/avis"]{display:inline-block}:is(.review-feature-button,a[href*="search.google.com/local/writereview"],a[href*="g.page/"][href*="/review"],a.btn[href="/avis"],a.button[href="/avis"],#footer-nav a[href="/avis"]){animation:avis-gentle-bounce 3.8s ease-in-out infinite;animation-delay:.4s}:is(.review-feature-button,a[href*="search.google.com/local/writereview"],a[href*="g.page/"][href*="/review"],a.btn[href="/avis"],a.button[href="/avis"],#footer-nav a[href="/avis"]):is(:hover,:focus-visible){animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){:is(.review-feature-button,a[href*="search.google.com/local/writereview"],a[href*="g.page/"][href*="/review"],a.btn[href="/avis"],a.button[href="/avis"],#footer-nav a[href="/avis"]){animation:none!important}}
 
 /* Site-wide photo finish: soft corners, no visible backing panels. */
 #app { --cocon-photo-radius: 16px; }
