@@ -51,23 +51,48 @@
     hero.style.setProperty('--cocon-title-offset','0px');
     hr=hero.getBoundingClientRect();
     var tr=title.getBoundingClientRect(), w=hero.clientWidth, h=hero.clientHeight;
-    /* Calibrated from both desktop captures: upper edge of the gold lotus.
-       Reproject the reference point through the cover crop as the window changes. */
-    var target=0.218*w-76;
+    /* Photo landmarks calibrated from the 1366x608 reference capture.
+       Project the bottom of the wreath and top of the number 12 through the
+       actual cover crop; the slight rotation is included in the projection. */
+    var upper=hr.top+ h*.32, lower=hr.top+h*.54;
     if(photo.naturalWidth&&photo.naturalHeight){
-      var nw=photo.naturalWidth, nh=photo.naturalHeight;
-      function imageY(width,height,sourceY){
+      var nw=photo.naturalWidth, nh=photo.naturalHeight, angle=.7*Math.PI/180, zoom=1.025;
+      function geometry(width,height){
         var boxH=height+60, scale=Math.max(width/nw,boxH/nh);
-        return -40+(boxH-nh*scale)*0.08-14+sourceY*scale;
+        return {scale:scale,cx:width/2,cy:boxH/2,top:-40,ox:(width-nw*scale)/2,oy:(boxH-nh*scale)*.08-14};
       }
-      var refW=1366, refH=506, refScale=Math.max(refW/nw,(refH+60)/nh);
-      var sourceY=(222-imageY(refW,refH,0))/refScale;
-      target=imageY(w,h,sourceY);
+      var ref=geometry(1366,506), now=geometry(w,h);
+      function project(x,y){
+        var dx=x-ref.cx,dy=y-ref.top-ref.cy;
+        var ux=(dx*Math.cos(angle)+dy*Math.sin(angle))/zoom+ref.cx;
+        var uy=(-dx*Math.sin(angle)+dy*Math.cos(angle))/zoom+ref.cy;
+        var px=(ux-ref.ox)/ref.scale*now.scale+now.ox-now.cx;
+        var py=(uy-ref.oy)/ref.scale*now.scale+now.oy-now.cy;
+        return hr.top+now.top+now.cy+zoom*(px*Math.sin(angle)+py*Math.cos(angle));
+      }
+      upper=project(266,136); // lower edge of wreath
+      lower=project(100,274); // upper edge of number 12
     }
-    var desiredBottom=hr.top+target-Math.max(12,Math.min(22,w*.012));
-    var shift=Math.min(0,desiredBottom-tr.bottom);
-    shift=Math.max(shift,hr.top+12-tr.top);
-    hero.style.setProperty('--cocon-title-offset',Math.round(Math.min(0,shift))+'px');
+    var gap=Math.max(5,Math.min(10,w*.005));
+    var ceiling=Math.max(hr.top+gap,upper+gap);
+    var floor=Math.min(hr.bottom-gap,lower-gap);
+    var available=Math.max(0,floor-ceiling);
+    /* If necessary, compact only the heading, preserving readable minimums. */
+    title.style.removeProperty('font-size');title.style.removeProperty('line-height');
+    var sub=title.querySelector('span');
+    if(sub){sub.style.removeProperty('--cocon-fit-sub');}
+    var base=parseFloat(getComputedStyle(title).fontSize);
+    for(var k=0;k<8&&title.getBoundingClientRect().height>available&&base>28;k++){
+      base=Math.max(28,base-2);title.style.setProperty('font-size',base+'px','important');
+    }
+    tr=title.getBoundingClientRect();
+    var desiredTop=ceiling+Math.max(0,(available-tr.height)/2);
+    if(tr.height>available)desiredTop=Math.max(hr.top+gap,floor-tr.height);
+    /* Never push the heading down into the introduction or the anchored CTAs. */
+    var intro=hero.querySelector('.hero-intro-panel');
+    if(intro)desiredTop=Math.min(desiredTop,intro.getBoundingClientRect().top-gap-tr.height);
+    desiredTop=Math.max(hr.top+gap,desiredTop);
+    hero.style.setProperty('--cocon-title-offset',Math.round(desiredTop-tr.top)+'px');
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
   function start(){
