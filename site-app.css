@@ -1051,8 +1051,9 @@ body #app .home-catalogue-grid > .card > img {
 /* Identité visuelle commune : angles doux sur tous les éléments rectangulaires. */
 :root { --cocon-ui-radius:16px; }
 @media(max-width:600px){ :root { --cocon-ui-radius:12px; } }
-html body :is(button:not(.photo-step):not(.gift-help-toggle):not(.lightbox-close), input[type="button"],input[type="submit"],input[type="reset"],input:not([type]),input[type="text"],input[type="email"],input[type="tel"],input[type="search"],textarea,select,[role="button"],.btn,.hamb,.review-feature-button,.save-contact-btn,.contact-gold-link,.contact-international,.pagesjaunes-link,.legal-back,.cocon-product-preview,.gift-option-cta,.cocon-social-link,.mini-links a,.catalogue-nav a,.review-entry a,#cocon-mobile-book a,.cookie-banner button,.cookie-consent button,.gift-help-service button,.gift-help-planity-tab) {
-  border-radius:var(--cocon-ui-radius)!important;
+:root { --cocon-button-radius:5px; }
+html body :is(button:not(.photo-step):not(.gift-help-toggle):not(.lightbox-close), input[type="button"],input[type="submit"],input[type="reset"],input:not([type]),input[type="text"],input[type="email"],input[type="tel"],input[type="search"],textarea,select,[role="button"],.btn,.button,.book,.hamb,.review-feature-button,.save-contact-btn,.contact-gold-link,.contact-international,.pagesjaunes-link,.legal-back,.cocon-product-preview,.gift-option-cta,.cocon-social-link,.mini-links a,.catalogue-nav a,.review-entry a,#cocon-mobile-book a,.cookie-banner button,.cookie-consent button,.gift-help-service button,.gift-help-planity-tab) {
+  border-radius:var(--cocon-button-radius)!important;
 }
 html body :is(.card,.catalogue-card,.info-card,.testimonial-card,.legal-panel,.catalogue-conditions,.gift-option,.gift-help-planity,.gift-help-service,.contact-unified,.contact-column,.map-wrap,.map-wrap iframe,.detail-image,.review-feature-inner,.contact-access .review-feature,.review-entry,.hero-stamp,.hero-quote,.cookie-banner,.cookie-consent,.cookie-modal,.gift-card-preview figure,.product-preview,.product-modal,.modal-content,.lightbox-content,.photo-fallback) {
   border-radius:var(--cocon-ui-radius)!important;
@@ -1304,3 +1305,6 @@ html body #app .home-catalogue-grid > .card > :is(.premium-photo-grid,.reflexolo
  border:0!important; padding:0!important; margin:0!important; overflow:hidden!important;
 }
 html body #app .home-catalogue-grid > .card .reflexology-pair figure img {border-radius:0!important;clip-path:none!important;}
+
+/* Uniform discreet corners for rectangular action buttons, on every screen. */
+html body :is(a.btn,a.button,a.book,a.review-feature-button,a.save-contact-btn,a.contact-gold-link,a.contact-international,a.pagesjaunes-link,a.legal-back,a.gift-option-cta,a.cocon-social-link,#cocon-mobile-book a,.company-actions a,.company-opening a.button,.company-opening a.btn,.cookie-banner button,.cookie-consent button,.gift-help-service button,.gift-help-planity-tab):not(.card){border-radius:var(--cocon-button-radius)!important}
