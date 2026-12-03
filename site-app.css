@@ -988,3 +988,10 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
    padding-top:clamp(24px,12svh,80px)!important;
  }
 }
+
+
+/* Site-wide button labels: center content without changing dimensions or decoration. */
+body :is(button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], .btn, .review-feature-button, .save-contact-btn, .contact-gold-link, .contact-international, .pagesjaunes-link, .legal-back, .cocon-product-preview, .gift-option-cta, #cocon-mobile-book a) {
+  text-align: center !important;
+  justify-content: center !important;
+}
