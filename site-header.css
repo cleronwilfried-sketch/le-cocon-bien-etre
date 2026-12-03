@@ -145,3 +145,6 @@ footer .footer-seo-links a{font-size:11px!important;text-decoration:none!importa
 footer .footer-seo-links a:hover{text-decoration:underline!important}
 footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-height:1.6}
 @media(max-width:600px){footer:has(.foot),footer.cocon-common-footer{padding:32px 6% 25px!important}footer .foot{gap:16px!important}footer .footer-links,footer.cocon-common-footer .footer-links{gap:12px 17px!important}footer .footer-seo-links{gap:8px 13px!important}}
+
+/* Official logo in the common footer, preserving the divider. */
+footer .foot .cocon-footer-logo{display:block!important;width:min(180px,75vw)!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain;margin:0 auto!important;}
