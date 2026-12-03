@@ -976,3 +976,14 @@ footer #footer-note{font-size:11px;opacity:.72;margin:8px auto 0!important;line-
 #app .catalogue-actions .cocon-product-preview:has(.cocon-origin-flag)>span:last-child{font-size:clamp(8px,4cqw,10.5px)!important;white-space:nowrap;}
 #app .catalogue-actions .cocon-product-preview :is(.cocon-origin-flag,img[src*="Flag_of_Normandie.svg"]){display:inline-block!important;width:clamp(1em,calc((100cqw - 19.5em)/2),1.95em)!important;height:auto!important;aspect-ratio:3/2;vertical-align:middle!important;margin:0 .1em!important;}
 @media(min-width:1101px) and (hover:hover) and (pointer:fine){#app .catalogue-actions .cocon-product-preview :is(.cocon-origin-flag,img[src*="Flag_of_Normandie.svg"]){width:clamp(1em,calc((100cqw - 19.5em)/2),3.5em)!important;}}
+
+/* Mobile homepage: reserve room for the persistent Planity bar above the fold. */
+@media (max-width:760px){
+ body:has(#cocon-mobile-book:not([hidden])) #app .hero-home.with-storefront{
+   min-height:calc(100svh - 146px - env(safe-area-inset-bottom,0px))!important;
+   padding-bottom:18px!important;
+ }
+ body:has(#cocon-mobile-book:not([hidden])) #app .hero-home.with-storefront.cocon-seasonal{
+   padding-top:clamp(24px,12svh,80px)!important;
+ }
+}
