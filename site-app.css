@@ -1166,3 +1166,17 @@ html body #app #rituel-6 .reflexology-pair figcaption {
  font:400 clamp(10px,.85vw,14px)/1.2 Georgia,serif;text-align:center;
  white-space:nowrap;letter-spacing:.02em;pointer-events:none;
 }
+
+/* Légendes uniformes sur les photos Premium et Réflexologie. */
+html body #app #rituel-5 .premium-photo-grid > .premium-photo-pair::after,
+html body #app #rituel-6 .reflexology-pair figcaption {
+ font:400 clamp(10px,.85vw,14px)/1.2 Georgia,serif!important;
+ letter-spacing:.02em!important;color:#fff5e7!important;
+ padding:9px 3px 4px!important;text-align:center!important;
+ background:linear-gradient(transparent,rgba(18,15,12,.78))!important;
+ text-shadow:0 1px 3px #000!important;white-space:nowrap!important;
+}
+/* Recadrage de la photo plantaire. */
+html body #app #rituel-6 .reflexology-pair > figure:last-child > img {
+ object-position:center 38%!important;
+}
