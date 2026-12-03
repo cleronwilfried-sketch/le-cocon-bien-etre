@@ -91,4 +91,11 @@
   <url>
     <loc>https://www.lecocon14.com/avis</loc>
   </url>
+  <url>
+    <loc>https://www.lecocon14.com/rituels-premium</loc>
+    <image:image><image:loc>https://www.lecocon14.com/assets/head-spa.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-palmaire.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/massage-pierres-chaudes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.lecocon14.com/assets/reflexologie-plantaire.webp</image:loc></image:image>
+  </url>
 </urlset>
