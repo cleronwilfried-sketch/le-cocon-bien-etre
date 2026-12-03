@@ -1308,3 +1308,11 @@ html body #app .home-catalogue-grid > .card .reflexology-pair figure img {border
 
 /* Uniform discreet corners for rectangular action buttons, on every screen. */
 html body :is(a.btn,a.button,a.book,a.review-feature-button,a.save-contact-btn,a.contact-gold-link,a.contact-international,a.pagesjaunes-link,a.legal-back,a.gift-option-cta,a.cocon-social-link,#cocon-mobile-book a,.company-actions a,.company-opening a.button,.company-opening a.btn,.cookie-banner button,.cookie-consent button,.gift-help-service button,.gift-help-planity-tab):not(.card){border-radius:var(--cocon-button-radius)!important}
+
+/* Contact desktop: exact shared height, driven by the contact details. */
+@media(min-width:1024px){
+#app > .contact-access > .container > .contact-unified,#app > .contact-access > .container > .contact-map{align-self:stretch!important;min-height:0!important;margin:0!important;box-sizing:border-box}
+#app > .contact-access > .container > .contact-map{position:relative;display:flex;align-items:stretch}
+#app > .contact-access > .container > .contact-map > .map-wrap{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;box-sizing:border-box}
+#app > .contact-access > .container > .contact-map > .map-wrap iframe{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important}
+}
