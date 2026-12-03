@@ -1021,7 +1021,11 @@ footer .foot strong:has(.cocon-footer-logo){display:block!important;width:100%!i
 }
 
 /* Nos soins uniquement : photos des prestations à angles droits. */
-#app .planity-catalogue .catalogue-card > .catalogue-photo {
+#app .planity-catalogue { --cocon-photo-radius:0px; }
+#app .planity-catalogue .catalogue-card {
+  border-radius:0!important;
+}
+body #app .planity-catalogue .catalogue-card > img.catalogue-photo {
   border-radius:0!important;
   clip-path:none!important;
 }
