@@ -172,3 +172,8 @@ html body :is(.home-catalogue-grid > .card > img,.catalogue-card > img.catalogue
   border-radius:0!important;
   clip-path:none!important;
 }
+
+/* Same gentle bounce for every Google review action, including translated pages. */
+@keyframes avis-gentle-bounce{0%,8%,24%,100%{transform:translateY(0)}12%{transform:translateY(-5px)}18%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:no-preference){#footer-nav a[href="/avis"]{display:inline-block}:is(.review-feature-button,a[href*="search.google.com/local/writereview"],a[href*="g.page/"][href*="/review"],a.btn[href="/avis"],a.button[href="/avis"],#footer-nav a[href="/avis"]){animation:avis-gentle-bounce 3.8s ease-in-out infinite;animation-delay:.4s}:is(.review-feature-button,a[href*="search.google.com/local/writereview"],a[href*="g.page/"][href*="/review"],a.btn[href="/avis"],a.button[href="/avis"],#footer-nav a[href="/avis"]):is(:hover,:focus-visible){animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){:is(.review-feature-button,a[href*="search.google.com/local/writereview"],a[href*="g.page/"][href*="/review"],a.btn[href="/avis"],a.button[href="/avis"],#footer-nav a[href="/avis"]){animation:none!important}}
