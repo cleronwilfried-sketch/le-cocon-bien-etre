@@ -1143,3 +1143,26 @@ html body #app .premium-photo-grid > .premium-photo-pair::after {
 }
 html body #app .premium-photo-grid > .premium-photo-pair:nth-child(2)::after {content:"Rituel Sérénité Absolue";}
 html body #app .planity-catalogue .catalogue-card > .premium-photo-grid {gap:2px!important;}
+
+/* Réflexologie : mains et pieds dans un même visuel, sans cadre. */
+html body #app .planity-catalogue #rituel-6 > .reflexology-pair {
+ display:grid!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:1px!important;
+ width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;
+ padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+ background:transparent!important;
+}
+html body #app #rituel-6 .reflexology-pair > figure {
+ position:relative;margin:0!important;min-height:0;min-width:0;overflow:hidden;
+ border:0!important;border-radius:0!important;
+}
+html body #app #rituel-6 .reflexology-pair > figure > img {
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 50%;border:0!important;
+ border-radius:0!important;clip-path:none!important;box-shadow:none!important;
+}
+html body #app #rituel-6 .reflexology-pair figcaption {
+ position:absolute;bottom:0;left:0;right:0;margin:0;padding:9px 3px 4px;
+ background:linear-gradient(transparent,rgba(18,15,12,.78));color:#fff5e7;
+ font:400 clamp(10px,.85vw,14px)/1.2 Georgia,serif;text-align:center;
+ white-space:nowrap;letter-spacing:.02em;pointer-events:none;
+}
