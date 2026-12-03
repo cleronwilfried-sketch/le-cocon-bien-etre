@@ -1,0 +1,70 @@
+name: Optimisation des images du site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/optimize-images.yml'
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python -m pip install Pillow
+      - name: Convertir les images et adapter les liens
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          from urllib.parse import quote
+          import re
+          mapping = {
+            'Vitrine chaleureuse du Cocon Bien-êtrev3.png': ('facade-le-cocon-pont-leveque.webp', 1920, 85),
+            'photo couverture site.png': ('galerie-facade-le-cocon.webp', 1600, 85),
+            'photo couverture site sans les affiches.png': ('facade-sans-affiches.webp', 1920, 85),
+            'Soin spa à l’huile sublimatrice(2).png': ('modelage-huile-adore.webp', 1200, 85),
+            'Huile Corps Sublimatrice Naturelle.png': ('huile-corps-sublimatrice-adore.webp', 2000, 91),
+            'Affiche spa Réflexologie et Baume Multiskin.png': ('baume-multiskin-adore.webp', 2000, 91),
+            'Le_Cocon_Recto_21x10cm.png': ('carte-cadeau-recto.webp', 1800, 92),
+            'Le_Cocon_Verso_21x10cm « Spécimen ».png': ('carte-cadeau-verso-specimen.webp', 1800, 92),
+            'assets/lieu.jpg': ('salon-le-cocon.webp', 1600, 85),
+            'assets/vitrine-noel-2026.jpg': ('vitrine-noel-2026.webp', 1920, 85),
+            'assets/cadeau.jpg': ('carte-cadeau.webp', 1200, 88),
+          }
+          replacements = {}
+          for old, (name, limit, quality) in mapping.items():
+              src = Path(old)
+              if not src.is_file():
+                  continue
+              dst = Path('assets') / name
+              with Image.open(src) as raw:
+                  im = ImageOps.exif_transpose(raw)
+                  im.thumbnail((limit, limit), Image.Resampling.LANCZOS)
+                  im = im.convert('RGBA' if 'A' in im.getbands() else 'RGB')
+                  im.save(dst, 'WEBP', quality=quality, method=6)
+              if dst.stat().st_size >= src.stat().st_size:
+                  dst.unlink()
+                  continue
+              print(f'{src}: {src.stat().st_size:,} -> {dst.stat().st_size:,} bytes')
+              for form in {old, quote(old, safe='/'), quote(old, safe='/()')}:
+                  replacements[form] = dst.as_posix()
+          for p in list(Path('.').glob('*.html')) + list(Path('.').glob('site-*.js')) + list(Path('.').glob('site-*.css')) + [Path('sitemap.xml')]:
+              original = p.read_text(encoding='utf-8')
+              updated = original
+              for old, new in replacements.items():
+                  updated = updated.replace('/'+old, '/'+new)
+                  updated = updated.replace('./'+old, '/'+new)
+              if updated != original:
+                  p.write_text(updated, encoding='utf-8')
+          PY
+      - name: Enregistrer les fichiers optimisés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets *.html site-*.js site-*.css sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Optimize heavy site images as WebP"
+          git push origin main
