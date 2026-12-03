@@ -995,3 +995,6 @@ body :is(button, input[type="button"], input[type="submit"], input[type="reset"]
   text-align: center !important;
   justify-content: center !important;
 }
+
+/* Official logo in the common footer, preserving the divider. */
+footer .foot .cocon-footer-logo{display:block!important;width:min(180px,75vw)!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain;margin:0 auto!important;}
