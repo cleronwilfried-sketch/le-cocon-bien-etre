@@ -27,11 +27,11 @@ paintFooter();
 }
 paint();
 const consentScript=document.createElement('script');consentScript.src='/site-consent.js?v=20261203shimmer3';document.head.append(consentScript);
-select.addEventListener('change',function(){lang=this.value;try{localStorage.setItem('lecocon-lang',lang)}catch(e){}paint();if(lang!=='fr'){const id=document.body.getAttribute('data-legacy-route');if(id!=='conditions-generales')window.location.assign('/#/'+id);}else{document.documentElement.lang='fr'}});
+select.addEventListener('change',function(){lang=this.value;try{localStorage.setItem('lecocon-lang',lang)}catch(e){}paint();if(lang!=='fr'){const id=document.body.getAttribute('data-legacy-route');if(id&&['head-spa','massage-bien-etre','massage-pierres-chaudes','massage-huiles','reflexologie-plantaire','reflexologie-palmaire','naturopathie','entreprises','massages-en-entreprise','mentions-legales','politique-confidentialite','cookies'].includes(id))window.location.assign('/#/'+id);}else{document.documentElement.lang='fr'}});
 hamb.addEventListener('click',function(){const expanded=nav.classList.toggle('open');hamb.setAttribute('aria-expanded',String(expanded))});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');hamb.setAttribute('aria-expanded','false');hamb.focus()}});
 document.addEventListener('click',function(e){if(!header.contains(e.target)){nav.classList.remove('open');hamb.setAttribute('aria-expanded','false')}});
-if(lang!=='fr'){const id=document.body.getAttribute('data-legacy-route');if(id&&id!=='conditions-generales')window.location.replace('/#/'+id)}
+if(lang!=='fr'){const id=document.body.getAttribute('data-legacy-route');if(id&&['head-spa','massage-bien-etre','massage-pierres-chaudes','massage-huiles','reflexologie-plantaire','reflexologie-palmaire','naturopathie','entreprises','massages-en-entreprise','mentions-legales','politique-confidentialite','cookies'].includes(id))window.location.replace('/#/'+id)}
 })();
 /* Apply the shared festive gift CTA to action links, not navigation or footer links. */
 function coconDecorateGiftActions(){
