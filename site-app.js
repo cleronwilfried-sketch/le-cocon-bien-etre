@@ -164,7 +164,51 @@ function updatePageMetadata(id){
  const ogUrl=document.querySelector('meta[property="og:url"]');
  if(ogUrl)ogUrl.content='https://www.lecocon14.com/'+(canonicalId||'');
 }
-function render(){if(/^#\/?contact\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/contact-et-acces');if(/^#\/?experience\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/le-lieu');if(/^#\/?bons-cadeaux\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/cartes-cadeaux');nav();const route=decodeURIComponent(location.hash.replace(/^#\/?/,'')),id=/^rituel-(?:[1-7]|amande)$/.test(route)?'soins':location.hash?route.replace(/^\//,''):(document.body.dataset.appRoute||'');let html= id===''?home():id==='soins'?list():id==='le-lieu'?place():id==='galerie'?galleryPage():id==='cartes-cadeaux'?gifts():id==='bien-etre-a-deux'?duoPage():(id==='entreprises'||id==='massages-en-entreprise')?companyPage():id==='contact-et-acces'?contact():['mentions-legales','politique-confidentialite','cookies'].includes(id)?legal(id):SERVICES.find(s=>s.id===id)?details(SERVICES.find(s=>s.id===id)):home();document.getElementById('app').innerHTML=html;coconDecorateGiftActions();localizeCareVisuals();updatePageMetadata(id);document.getElementById('links').classList.remove('open');document.getElementById('hamb').setAttribute('aria-expanded','false');document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===link(id)));if(/^rituel-(?:[1-7]|amande)$/.test(route)){requestAnimationFrame(()=>document.getElementById(route)?.scrollIntoView({block:'start'}));}else window.scrollTo(0,0);}
+
+/* Keep the booking buttons aligned within each catalogue row, even if the
+   links underneath wrap differently or a card has multiple detail links. */
+let catalogueBookingObserver=null,catalogueBookingFrame=0;
+function alignCatalogueBooking(){
+ const grids=document.querySelectorAll('#app .planity-catalogue .catalogue-grid');
+ for(const grid of grids){
+  const rows=new Map();
+  for(const card of grid.querySelectorAll(':scope > .catalogue-card')){
+   const actions=card.querySelector('.catalogue-actions');
+   const book=actions?.querySelector('a.btn[href*="planity.com"]');
+   if(!actions||!book)continue;
+   const extra=parseFloat(getComputedStyle(actions).paddingBottom)||0;
+   const tail=actions.getBoundingClientRect().bottom-book.getBoundingClientRect().top-extra;
+   const row=card.offsetTop;
+   if(!rows.has(row))rows.set(row,[]);
+   rows.get(row).push({actions,tail});
+  }
+  for(const group of rows.values()){
+   const max=Math.max(...group.map(item=>item.tail));
+   for(const item of group){
+    const value=Math.max(0,max-item.tail).toFixed(2)+'px';
+    if(item.actions.style.getPropertyValue('--catalogue-booking-extra')!==value)
+     item.actions.style.setProperty('--catalogue-booking-extra',value);
+   }
+  }
+ }
+}
+function observeCatalogueBooking(){
+ if(catalogueBookingObserver)catalogueBookingObserver.disconnect();
+ cancelAnimationFrame(catalogueBookingFrame);
+ const grid=document.querySelector('#app .planity-catalogue .catalogue-grid');
+ if(!grid)return;
+ const schedule=()=>{cancelAnimationFrame(catalogueBookingFrame);catalogueBookingFrame=requestAnimationFrame(alignCatalogueBooking);};
+ alignCatalogueBooking();
+ if(typeof ResizeObserver!=='undefined'){
+  catalogueBookingObserver=new ResizeObserver(schedule);
+  catalogueBookingObserver.observe(grid);
+  grid.querySelectorAll('.catalogue-card,.catalogue-actions,.catalogue-actions > *').forEach(el=>catalogueBookingObserver.observe(el));
+ }
+ document.fonts?.ready.then(schedule);
+}
+window.addEventListener('resize',()=>{cancelAnimationFrame(catalogueBookingFrame);catalogueBookingFrame=requestAnimationFrame(alignCatalogueBooking);});
+
+function render(){if(/^#\/?contact\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/contact-et-acces');if(/^#\/?experience\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/le-lieu');if(/^#\/?bons-cadeaux\/?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#/cartes-cadeaux');nav();const route=decodeURIComponent(location.hash.replace(/^#\/?/,'')),id=/^rituel-(?:[1-7]|amande)$/.test(route)?'soins':location.hash?route.replace(/^\//,''):(document.body.dataset.appRoute||'');let html= id===''?home():id==='soins'?list():id==='le-lieu'?place():id==='galerie'?galleryPage():id==='cartes-cadeaux'?gifts():id==='bien-etre-a-deux'?duoPage():(id==='entreprises'||id==='massages-en-entreprise')?companyPage():id==='contact-et-acces'?contact():['mentions-legales','politique-confidentialite','cookies'].includes(id)?legal(id):SERVICES.find(s=>s.id===id)?details(SERVICES.find(s=>s.id===id)):home();document.getElementById('app').innerHTML=html;coconDecorateGiftActions();localizeCareVisuals();observeCatalogueBooking();updatePageMetadata(id);document.getElementById('links').classList.remove('open');document.getElementById('hamb').setAttribute('aria-expanded','false');document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===link(id)));if(/^rituel-(?:[1-7]|amande)$/.test(route)){requestAnimationFrame(()=>document.getElementById(route)?.scrollIntoView({block:'start'}));}else window.scrollTo(0,0);}
 document.getElementById('brand-logo').src=HEADER_ORIGINAL_LOTUS;document.getElementById('language').value=lang;document.getElementById('language').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('lecocon-lang',lang)}catch(e){}render()});document.getElementById('hamb').addEventListener('click',()=>{let links=document.getElementById('links'),on=links.classList.toggle('open');document.getElementById('hamb').setAttribute('aria-expanded',String(on))});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const links=document.getElementById('links');if(links.classList.contains('open')){links.classList.remove('open');document.getElementById('hamb').setAttribute('aria-expanded','false');document.getElementById('hamb').focus()}}});window.addEventListener('hashchange',render);
 const lightbox=document.getElementById('lightbox');
 const giftPreviewStyle=document.createElement('style');

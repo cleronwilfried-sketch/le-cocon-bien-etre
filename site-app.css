@@ -1451,3 +1451,6 @@ html body #app .planity-catalogue .catalogue-card:focus-within{
 @media(prefers-reduced-motion:reduce){
  html body #app :is(.planity-catalogue .catalogue-card,.home-catalogue-grid > .card){transition:none!important;transform:none!important}
 }
+
+/* Booking alignment uses the natural height of each row's longest footer. */
+#app .planity-catalogue .catalogue-actions{padding-bottom:var(--catalogue-booking-extra,0px);}
