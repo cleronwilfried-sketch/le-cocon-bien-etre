@@ -1402,12 +1402,32 @@ html body #app > .place-cta .actions .btn{min-height:36px!important;padding:9px 
 #app .planity-catalogue .catalogue-card{min-height:0;}
 #app .planity-catalogue .catalogue-body h2{overflow-wrap:anywhere;}
 
-/* Catalogue: full-width treatment name, duration and price on the line below.
-   Standard for all present and future care cards, in every language.
-   Keep titles legible; allow natural wrapping only when width requires it. */
-#app .planity-catalogue .catalogue-formulas{min-width:0;container-type:inline-size}
-#app .planity-catalogue .catalogue-formulas summary{display:grid;grid-template-columns:10px minmax(0,1fr);grid-template-rows:auto auto;column-gap:4px;row-gap:3px;align-items:baseline;padding:10px 0;line-height:1.35;overflow-wrap:normal;font-size:13px}
+/* Catalogue: accessible treatment names, duration and price underneath.
+   Permanent standard for present and future care cards in every language.
+   Use comfortable type, balanced wrapping and equal card heights per row. */
+#app .planity-catalogue .catalogue-formulas{min-width:0}
+#app .planity-catalogue .catalogue-formulas summary{
+ display:grid;grid-template-columns:12px minmax(0,1fr);grid-template-rows:auto auto;
+ column-gap:5px;row-gap:4px;align-items:baseline;padding:11px 0;
+ font-size:1rem;line-height:1.4;overflow-wrap:normal
+}
 #app .planity-catalogue .catalogue-formulas summary::before{grid-column:1;grid-row:1;align-self:start}
-#app .planity-catalogue .catalogue-formulas summary>span:first-child{grid-column:2;grid-row:1;min-width:0;font-size:clamp(11.5px,4.8cqi,14px);line-height:1.35;white-space:normal;overflow-wrap:break-word;word-break:normal}
-#app .planity-catalogue .catalogue-formulas summary>.catalogue-duration{grid-column:2;grid-row:2;justify-self:end;text-align:right;font-size:12px;line-height:1.25;font-weight:500;white-space:nowrap;margin:0}
-@media(max-width:600px){#app .planity-catalogue .catalogue-formulas summary>span:first-child{font-size:14px}}
+#app .planity-catalogue .catalogue-formulas summary>span:first-child{
+ grid-column:2;grid-row:1;min-width:0;font-size:1rem;font-weight:600;line-height:1.4;
+ white-space:normal;overflow-wrap:break-word;word-break:normal;text-wrap:balance
+}
+#app .planity-catalogue .catalogue-formulas summary>.catalogue-duration{
+ grid-column:2;grid-row:2;justify-self:end;text-align:right;font-size:.9375rem;
+ line-height:1.35;font-weight:500;white-space:nowrap;margin:0
+}
+@media(min-width:1200px){
+ #app .planity-catalogue>.container{max-width:1480px;padding-inline:24px}
+ #app .planity-catalogue .catalogue-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ #app .planity-catalogue .catalogue-body{padding:12px}
+}
+@media(min-width:641px) and (max-width:1199px){
+ #app .planity-catalogue .catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ #app .planity-catalogue .catalogue-grid{grid-template-columns:minmax(0,1fr)}
+}
