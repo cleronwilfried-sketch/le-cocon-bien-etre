@@ -1431,3 +1431,23 @@ html body #app > .place-cta .actions .btn{min-height:36px!important;padding:9px 
 @media(max-width:640px){
  #app .planity-catalogue .catalogue-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Catalogue hover: shared interaction for the homepage and Nos soins, including future cards. */
+html body #app :is(.planity-catalogue .catalogue-card,.home-catalogue-grid > .card){
+ transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ html body #app :is(.planity-catalogue .catalogue-card,.home-catalogue-grid > .card):hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 0 1px rgba(223,185,142,.75),0 7px 20px rgba(223,185,142,.22)!important;
+  border-color:var(--gold);
+  position:relative;z-index:1;
+ }
+}
+html body #app .home-catalogue-grid > .card:focus-visible,
+html body #app .planity-catalogue .catalogue-card:focus-within{
+ box-shadow:0 0 0 1px rgba(223,185,142,.75),0 5px 15px rgba(223,185,142,.18)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body #app :is(.planity-catalogue .catalogue-card,.home-catalogue-grid > .card){transition:none!important;transform:none!important}
+}
