@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +59,7 @@ jobs:
           ];
           const engines={Chromium:chromium,Firefox:firefox,WebKit:webkit};
           const report={errors:[],warnings:[],checks:[],accessibility:[],externalLinks:[]};
-          const seenLinks=new Set();
+          const seenLinks=new Set(), internalLinks=new Set();
           const out='audit-results/';
           function record(kind,profile,route,detail){report[kind].push({profile,route,detail});}
           async function inspect(page,profile,route,axe=false){
@@ -94,7 +94,7 @@ jobs:
                 if(b.bottom>data.vh+2)record('warnings',profile,route,{buttonBelowFold:b.label});
                 if(b.height<44)record('warnings',profile,route,{smallButton:b.label,height:b.height});
               }
-              for(const href of data.links)if(/^https?:/.test(href))seenLinks.add(href);
+              for(const href of data.links){if(/^https?:/.test(href))seenLinks.add(href);else if(href.startsWith('/')&&!href.startsWith('//'))internalLinks.add(href.split('#')[0].split('?')[0]);}
               report.checks.push({profile,route,title:data.title,loadMs:data.loadMs,overflow:data.overflow});
               if(axe){
                 try{const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();report.accessibility.push({profile,route,violations:a.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,targets:v.nodes.map(n=>n.target)}))});}
@@ -132,6 +132,15 @@ jobs:
               await browser.close();
             }
             report.externalLinks=[...seenLinks].sort();
+            for(const href of internalLinks){
+              try{const r=await fetch(origin+href,{signal:AbortSignal.timeout(8000)});if(!r.ok)record('errors','links',href,'HTTP '+r.status);}
+              catch(e){record('errors','links',href,e.message);}
+            }
+            report.live=[];
+            for(const url of ['http://lecocon14.com/','https://www.lecocon14.com/','https://www.lecocon14.com/robots.txt','https://www.lecocon14.com/sitemap.xml']){
+              try{const t=Date.now();const r=await fetch(url,{signal:AbortSignal.timeout(12000)});report.live.push({url,finalUrl:r.url,status:r.status,elapsedMs:Date.now()-t,headers:Object.fromEntries(['strict-transport-security','x-content-type-options','referrer-policy','content-security-policy','cache-control'].map(k=>[k,r.headers.get(k)]))});await r.body?.cancel();if(!r.ok||!r.url.startsWith('https:'))record('warnings','live',url,'HTTP '+r.status+' '+r.url);}
+              catch(e){record('warnings','live',url,e.message);}
+            }
           })().catch(e=>record('errors','audit','/',e.stack||e.message)).finally(()=>{
             fs.writeFileSync(out+'rapport.json',JSON.stringify(report,null,2));
             console.log(JSON.stringify({checks:report.checks.length,errors:report.errors.length,warnings:report.warnings.length,accessibility:report.accessibility.length},null,2));
