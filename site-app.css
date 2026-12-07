@@ -1474,17 +1474,27 @@ html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-card-preview f
   margin-top:6px!important;
 }
 
-/* Matching final booking actions; the salon action only appears when its own guide is expanded. */
-html body #app .gift-hero .gift-option > .gift-guide-end-cta {display:none!important;order:4;flex:none;}
+/* Gift guide actions use the same direct-child layout in both purchase cards. */
+html body #app .gift-hero .gift-option > .gift-guide-end-cta {
+ display:none!important;order:4;flex:none;width:100%;min-width:0;box-sizing:border-box;margin-top:12px!important;
+}
 html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-guide-end-cta {display:grid!important;}
-html body #app .gift-hero .gift-option .gift-guide-end-cta {margin-top:12px!important;width:100%;min-width:0;box-sizing:border-box;}
-/* When both guides are open on desktop, align their final actions at the bottom of equal-height cards. */
+/* Equal-height cards with the last action pinned to the same bottom edge. */
 @media(min-width:1024px){
- html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) {align-items:stretch!important;}
- html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option {display:flex;flex-direction:column;min-width:0;}
- html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:first-child > .gift-help[open] {flex:1;display:flex;flex-direction:column;}
- html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:first-child > .gift-help[open] > .gift-help-panel {flex:1;display:flex;flex-direction:column;}
- html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:first-child .gift-help-panel > .gift-guide-end-cta {margin-top:auto!important;}
- html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:nth-child(2) > .gift-card-preview {margin-bottom:12px!important;}
- html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:nth-child(2) > .gift-guide-end-cta {margin-top:auto!important;}
+ html body #app .gift-hero .gift-options:has(> .gift-option:first-child > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) {
+  align-items:stretch!important;
+ }
+ html body #app .gift-hero .gift-options:has(> .gift-option:first-child > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option {
+  display:flex!important;flex-direction:column!important;min-width:0;align-self:stretch!important;
+ }
+ html body #app .gift-hero .gift-options:has(> .gift-option:first-child > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option > .gift-help[open] {
+  flex:0 0 auto;min-height:0;
+ }
+ html body #app .gift-hero .gift-options:has(> .gift-option:first-child > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option > .gift-guide-end-cta {
+  margin-top:auto!important;flex:none;order:4;
+ }
+ html body #app .gift-hero .gift-options:has(> .gift-option:first-child > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:first-child > .gift-help[open],
+ html body #app .gift-hero .gift-options:has(> .gift-option:first-child > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:nth-child(2) > .gift-card-preview {
+  margin-bottom:12px!important;
+ }
 }
