@@ -57,8 +57,8 @@ coconDecorateGiftActions();
  const route=location.pathname.replace(/\/$/,'').replace(/\.html$/,'');
  const selections={
  '/head-spa':[['rituel-1',[0,1,2,3]],['rituel-5',[1]]],
- '/massage-huiles':[['rituel-amande',[0,1]],['rituel-2',[0,1]],['rituel-3',[0,1]]],
- '/massage-bien-etre':[['rituel-amande',[0,1]],['rituel-2',[0,1]],['rituel-3',[0,1]],['rituel-4',[0,1]],['rituel-5',[0]]],
+ '/massage-huiles':[['rituel-amande',[0,1]],['rituel-2',[0,1]],['rituel-fleur-oranger',[0,1]],['rituel-moorea',[0,1]],['rituel-3',[0,1]]],
+ '/massage-bien-etre':[['rituel-amande',[0,1]],['rituel-2',[0,1]],['rituel-fleur-oranger',[0,1]],['rituel-moorea',[0,1]],['rituel-3',[0,1]],['rituel-4',[0,1]],['rituel-5',[0]]],
  '/massage-pierres-chaudes':[['rituel-4',[0,1]],['rituel-5',[0]]],
  '/reflexologie-plantaire':[['rituel-6',[0,1]]],
  '/reflexologie-palmaire':[['rituel-6',[0,2]],['rituel-5',[1]]],
