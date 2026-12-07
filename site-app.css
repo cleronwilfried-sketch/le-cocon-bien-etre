@@ -1473,3 +1473,18 @@ html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-card-preview f
 html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-card-preview figcaption {
   margin-top:6px!important;
 }
+
+/* Matching final booking actions; the salon action only appears when its own guide is expanded. */
+html body #app .gift-hero .gift-option > .gift-guide-end-cta {display:none!important;order:4;flex:none;}
+html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-guide-end-cta {display:grid!important;}
+html body #app .gift-hero .gift-option .gift-guide-end-cta {margin-top:12px!important;width:100%;min-width:0;box-sizing:border-box;}
+/* When both guides are open on desktop, align their final actions at the bottom of equal-height cards. */
+@media(min-width:1024px){
+ html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) {align-items:stretch!important;}
+ html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option {display:flex;flex-direction:column;min-width:0;}
+ html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:first-child > .gift-help[open] {flex:1;display:flex;flex-direction:column;}
+ html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:first-child > .gift-help[open] > .gift-help-panel {flex:1;display:flex;flex-direction:column;}
+ html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:first-child .gift-help-panel > .gift-guide-end-cta {margin-top:auto!important;}
+ html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:nth-child(2) > .gift-card-preview {margin-bottom:12px!important;}
+ html body #app .gift-hero .gift-options:has(> .gift-option:nth-child(1) > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option:nth-child(2) > .gift-guide-end-cta {margin-top:auto!important;}
+}
