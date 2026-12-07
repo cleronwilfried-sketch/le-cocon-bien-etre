@@ -1500,3 +1500,75 @@ html body #app .gift-hero .gift-options > .gift-option:has(> .gift-help[open]) >
 html body #app .gift-hero .gift-options:has(> .gift-option:first-child > .gift-help[open]):has(> .gift-option:nth-child(2) > .gift-help[open]) > .gift-option > .gift-guide-end-cta {
  min-height:48px!important;
 }
+
+/* Distinct, coordinated palettes for the two gift purchase paths. */
+html body #app .gift-hero .gift-options > .gift-option:first-child {
+ --gift-accent:#b9d8bb;
+ --gift-accent-border:#80a88b;
+ --gift-number-bg:#b9d8bb;
+ --gift-number-text:#20382b;
+ --gift-button-bg:linear-gradient(115deg,#385746 0%,#284338 52%,#3b5848 100%);
+ --gift-button-hover:linear-gradient(115deg,#466b55,#365445 52%,#486953);
+ --gift-glow:rgba(160,207,169,.20);
+ --gift-note-bg:rgba(154,200,163,.10);
+ --gift-divider:rgba(185,216,187,.30);
+ background:linear-gradient(145deg,#2c4038,#283733)!important;
+ border-color:#80a88b!important;
+}
+html body #app .gift-hero .gift-options > .gift-option:nth-child(2) {
+ --gift-accent:#f0d2a7;
+ --gift-accent-border:#b89a72;
+ --gift-number-bg:#e7c395;
+ --gift-number-text:#3c2c20;
+ --gift-button-bg:linear-gradient(115deg,#664c37 0%,#48382e 52%,#68503b 100%);
+ --gift-button-hover:linear-gradient(115deg,#795d45,#5b4435 52%,#795b43);
+ --gift-glow:rgba(224,180,120,.20);
+ --gift-note-bg:rgba(231,195,149,.10);
+ --gift-divider:rgba(231,195,149,.30);
+ background:linear-gradient(145deg,#423931,#343431)!important;
+ border-color:#b89a72!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-option-cta {
+ background:var(--gift-button-bg)!important;
+ border-color:var(--gift-accent-border)!important;
+ color:var(--gift-accent)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 20px var(--gift-glow),0 7px 18px rgba(0,0,0,.20);
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-option-cta:hover {
+ background:var(--gift-button-hover)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-option-cta :is(.gift-option-label,.christmas-gift-label) {
+ color:var(--gift-accent)!important;
+ text-shadow:0 0 7px var(--gift-glow);
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-option-cta .christmas-stars i {
+ background:var(--gift-accent)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-help {
+ border-color:var(--gift-divider)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-help summary {
+ color:var(--gift-accent)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-help-toggle {
+ border-color:var(--gift-accent-border)!important;
+ color:var(--gift-accent)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-help[open] .gift-help-toggle,
+html body #app .gift-hero .gift-options > .gift-option .gift-help-number {
+ background:var(--gift-number-bg)!important;
+ color:var(--gift-number-text)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-help-note {
+ background:var(--gift-note-bg)!important;
+ border-left-color:var(--gift-accent-border)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-help-planity-tab.is-target {
+ outline-color:var(--gift-accent-border)!important;
+}
+html body #app .gift-hero .gift-options > .gift-option :is(.gift-option-intro,.gift-help-step,.gift-help-note,.gift-help-photo p,.gift-card-preview p) {
+ color:#e4e6e2!important;
+}
+html body #app .gift-hero .gift-options > .gift-option .gift-card-preview figcaption {
+ color:var(--gift-accent)!important;
+}
