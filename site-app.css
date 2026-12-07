@@ -44,7 +44,7 @@ main{min-height:65vh}.hero{display:grid;grid-template-columns:1fr 1fr;min-height
 /* Identité harmonisée, galerie de vrais clichés et pages juridiques */
 .photo-section{padding:78px 5%;background:linear-gradient(145deg,#242d30,#303a3e)}
 .photo-heading{max-width:1160px;margin:0 auto 30px;text-align:center}
-.photo-heading h2{font:400 clamp(38px,5vw,62px)/1.05 Georgia,serif;margin:12px 0}
+.photo-heading :is(h1,h2){font:400 clamp(38px,5vw,62px)/1.05 Georgia,serif;margin:12px 0}
 .photo-heading p{color:#ced6d6;line-height:1.8}
 .salon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:1220px;margin:0 auto}
 .salon-grid button{position:relative;padding:0;border:1px solid rgba(218,185,141,.32);background:#293235;cursor:zoom-in;overflow:hidden;min-height:190px}
@@ -538,7 +538,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 #app > .section:first-child .card p{line-height:1.55;margin:6px 0}
 :is(#app > .photo-section:first-child,#app > .duo-experience + .photo-section){padding:30px 5% 60px}
 :is(#app > .photo-section:first-child,#app > .duo-experience + .photo-section) .photo-heading{margin-bottom:20px}
-:is(#app > .photo-section:first-child,#app > .duo-experience + .photo-section) .photo-heading h2{font-size:clamp(38px,4vw,58px);margin:6px 0 10px}
+:is(#app > .photo-section:first-child,#app > .duo-experience + .photo-section) .photo-heading :is(h1,h2){font-size:clamp(38px,4vw,58px);margin:6px 0 10px}
 
 
 
@@ -773,7 +773,7 @@ mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 55%,transparent
 .home-lower .split .eyebrow{color:var(--gold)}
 .home-lower .photo-section{padding:26px 5%}
 .home-lower .photo-heading{margin-bottom:14px}
-.home-lower .photo-heading h2{font-size:clamp(30px,3vw,42px);margin:0}
+.home-lower .photo-heading :is(h1,h2){font-size:clamp(30px,3vw,42px);margin:0}
 .home-lower .salon-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:16px;align-items:center}
 .home-lower .salon-grid button{min-height:0;height:auto;border:0;border-radius:6px;background:transparent}
 .home-lower .salon-grid button:first-child{grid-column:auto;grid-row:auto}
