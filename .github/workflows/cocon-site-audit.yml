@@ -76,17 +76,17 @@ jobs:
               if(await reject.isVisible())await reject.click();
               const data=await page.evaluate(()=>{
                 const vw=document.documentElement.clientWidth;
-                const h1=document.querySelector('main h1');
+                const h1=document.querySelector('h1');
                 const heading=h1||document.querySelector('main h2');
                 const hero=document.querySelector('#app > .hero-home');
                 const links=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
                 const buttons=hero?[...hero.querySelectorAll('.actions > a')].filter(a=>a.getClientRects().length).map(a=>{const r=a.getBoundingClientRect();return {label:a.textContent.trim(),top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};}):[];
                 const nav=performance.getEntriesByType('navigation')[0];
-                return {title:document.title,lang:document.documentElement.lang,heading:heading?.textContent.trim(),h1Count:document.querySelectorAll('main h1').length,description:!!document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth-vw,vw,vh:innerHeight,buttons,links,missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.loading!=='lazy'&&i.getClientRects().length&&new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>i.getAttribute('src')),loadMs:nav?Math.round(nav.loadEventEnd):null};
+                return {title:document.title,lang:document.documentElement.lang,heading:heading?.textContent.trim(),h1Count:document.querySelectorAll('h1').length,description:!!document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth-vw,vw,vh:innerHeight,buttons,links,missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.loading!=='lazy'&&i.getClientRects().length&&new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>i.getAttribute('src')),loadMs:nav?Math.round(nav.loadEventEnd):null};
               });
               if(data.overflow>2)record('errors',profile,route,'Debordement horizontal: '+data.overflow+' px');
               if(!data.title||!data.heading)record('errors',profile,route,'Titre de page ou titre de contenu manquant');
-              if(data.h1Count!==1)record('warnings',profile,route,'Nombre de titres H1 dans main: '+data.h1Count);
+              if(data.h1Count!==1)record('warnings',profile,route,'Nombre de titres H1 dans la page: '+data.h1Count);
               if(!data.description||!data.canonical)record('warnings',profile,route,'Meta description ou canonical manquante');
               if(data.missingAlt.length)record('warnings',profile,route,{missingAlt:data.missingAlt});
               if(data.broken.length)record('errors',profile,route,{images:data.broken});
@@ -153,6 +153,7 @@ jobs:
             const axeSummary={};
             for(const row of report.accessibility)for(const v of row.violations){const item=axeSummary[v.id]??={impact:v.impact,occurrences:0,routes:[]};item.occurrences++;if(!item.routes.includes(row.route))item.routes.push(row.route);}
             console.log('ACCESSIBILITY_SUMMARY',JSON.stringify(axeSummary));
+            for(const row of report.accessibility.filter(r=>r.profile==='Chromium-portable'))for(const v of row.violations)console.log('ACCESSIBILITY_TARGETS',JSON.stringify({route:row.route,id:v.id,targets:v.targets}));
             console.log('LIVE_SUMMARY',JSON.stringify(report.live||[]));
             if(report.errors.length)process.exitCode=1;
           });
