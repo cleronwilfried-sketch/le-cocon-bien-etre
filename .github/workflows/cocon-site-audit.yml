@@ -1,0 +1,149 @@
+name: Controle technique Le Cocon
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test browsers
+        run: |
+          mkdir -p "$RUNNER_TEMP/cocon-audit" audit-results
+          npm install --prefix "$RUNNER_TEMP/cocon-audit" --no-save --no-package-lock playwright@1.56.1 @axe-core/playwright@4
+          "$RUNNER_TEMP/cocon-audit/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+      - name: Serve the checked-out site and run checks
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/cocon-server.py" <<'PY'
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          class Handler(SimpleHTTPRequestHandler):
+              def do_GET(self):
+                  path = urlsplit(self.path).path
+                  if path != '/' and '.' not in Path(path).name and Path('.' + path + '.html').is_file():
+                      self.path = path + '.html'
+                  super().do_GET()
+          ThreadingHTTPServer(('127.0.0.1', 8765), Handler).serve_forever()
+          PY
+          python "$RUNNER_TEMP/cocon-server.py" > audit-results/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          cat > "$RUNNER_TEMP/cocon-audit/check.cjs" <<'JS'
+          const {chromium, firefox, webkit} = require('playwright');
+          const {AxeBuilder} = require('@axe-core/playwright');
+          const fs = require('node:fs');
+          const origin = 'http://127.0.0.1:8765';
+          const routes = ['/', '/soins', '/bien-etre-a-deux', '/le-lieu', '/galerie', '/cartes-cadeaux', '/massages-en-entreprise', '/contact-et-acces', '/avis', '/mentions-legales', '/politique-confidentialite', '/cookies', '/conditions-generales', '/head-spa', '/massage-bien-etre', '/massage-huiles', '/massage-pierres-chaudes', '/reflexologie-plantaire', '/reflexologie-palmaire', '/naturopathie', '/rituels-premium'];
+          const main = routes.slice(0, 9);
+          const profiles = [
+            ['Chromium','mobile-compact',320,568,true], ['Chromium','Android',390,844,true],
+            ['Chromium','tablette-portrait',800,1280,true], ['Chromium','tablette-paysage',1280,800,true],
+            ['Chromium','tablette-compacte',960,600,true], ['Chromium','pliable',600,800,true],
+            ['Chromium','PC-compact',1024,600,false], ['Chromium','portable',1366,768,false],
+            ['Chromium','bureau',1920,1080,false], ['Chromium','ultralarge',2560,1080,false],
+            ['Firefox','portable',1366,768,false], ['Firefox','bureau',1920,1080,false],
+            ['WebKit','iPhone',390,844,true], ['WebKit','iPad-portrait',820,1180,true],
+            ['WebKit','iPad-paysage',1180,820,true], ['WebKit','Mac',1440,900,false]
+          ];
+          const engines={Chromium:chromium,Firefox:firefox,WebKit:webkit};
+          const report={errors:[],warnings:[],checks:[],accessibility:[],externalLinks:[]};
+          const seenLinks=new Set();
+          const out='audit-results/';
+          function record(kind,profile,route,detail){report[kind].push({profile,route,detail});}
+          async function inspect(page,profile,route,axe=false){
+            const initial=report.errors.length;
+            const onError=e=>record('errors',profile,route,'JavaScript: '+e.message);
+            const onResponse=r=>{if(r.url().startsWith(origin+'/')&&r.status()>=400)record('errors',profile,route,'HTTP '+r.status()+' '+r.url());};
+            page.on('pageerror',onError); page.on('response',onResponse);
+            try{
+              const res=await page.goto(origin+route,{waitUntil:'load',timeout:20000});
+              if(!res||!res.ok())throw Error('Page HTTP '+res?.status());
+              await page.locator('#app h1').first().waitFor({state:'visible',timeout:5000});
+              await page.evaluate(()=>document.fonts.ready);
+              const reject=page.locator('#cocon-consent [data-action="no"]');
+              if(await reject.isVisible())await reject.click();
+              const data=await page.evaluate(()=>{
+                const vw=document.documentElement.clientWidth;
+                const h1=document.querySelector('#app h1');
+                const hero=document.querySelector('#app > .hero-home');
+                const links=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
+                const buttons=hero?[...hero.querySelectorAll('.actions > a')].filter(a=>a.getClientRects().length).map(a=>{const r=a.getBoundingClientRect();return {label:a.textContent.trim(),top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};}):[];
+                const nav=performance.getEntriesByType('navigation')[0];
+                return {title:document.title,lang:document.documentElement.lang,heading:h1?.textContent.trim(),description:!!document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth-vw,vw,vh:innerHeight,buttons,links,missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.loading!=='lazy'&&i.getClientRects().length).map(i=>i.getAttribute('src')),loadMs:nav?Math.round(nav.loadEventEnd):null};
+              });
+              if(data.overflow>2)record('errors',profile,route,'Debordement horizontal: '+data.overflow+' px');
+              if(!data.title||!data.heading)record('errors',profile,route,'Titre manquant');
+              if(!data.description||!data.canonical)record('warnings',profile,route,'Meta description ou canonical manquante');
+              if(data.missingAlt.length)record('warnings',profile,route,{missingAlt:data.missingAlt});
+              if(data.broken.length)record('errors',profile,route,{images:data.broken});
+              if(route==='/'&&data.buttons.length<2)record('errors',profile,route,'Boutons principaux manquants');
+              for(const b of data.buttons){
+                if(b.left< -2||b.right>data.vw+2)record('errors',profile,route,{buttonOutside:b});
+                if(b.bottom>data.vh+2)record('warnings',profile,route,{buttonBelowFold:b.label});
+                if(b.height<44)record('warnings',profile,route,{smallButton:b.label,height:b.height});
+              }
+              for(const href of data.links)if(/^https?:/.test(href))seenLinks.add(href);
+              report.checks.push({profile,route,title:data.title,loadMs:data.loadMs,overflow:data.overflow});
+              if(axe){
+                try{const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();report.accessibility.push({profile,route,violations:a.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,targets:v.nodes.map(n=>n.target)}))});}
+                catch(e){record('warnings',profile,route,'Analyse axe: '+e.message);}
+              }
+            }catch(e){record('errors',profile,route,e.message);}
+            finally{
+              if(route==='/'||report.errors.length>initial)await page.screenshot({path:out+profile+'-'+(route==='/'?'accueil':route.replace(/[^a-z0-9]+/gi,'_'))+'.png',animations:'disabled',timeout:5000}).catch(()=>{});
+              page.off('pageerror',onError);page.off('response',onResponse);
+            }
+          }
+          (async()=>{
+            for(const [engine,label,width,height,touch] of profiles){
+              const browser=await engines[engine].launch();
+              const profile=engine+'-'+label;
+              const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&engine!=='Firefox',deviceScaleFactor:touch?2:1,reducedMotion:'reduce'});
+              const page=await context.newPage();
+              // No third-party tracking, live booking or external service interaction in local tests.
+              await context.route('**/*',r=>r.request().url().startsWith(origin+'/')||!/^https?:/.test(r.request().url())?r.continue():r.abort());
+              for(const route of (label==='portable'&&engine==='Chromium'?routes:main))await inspect(page,profile,route,route==='/'||route==='/soins'||route==='/contact-et-acces');
+              if((engine==='Chromium'&&label==='Android')||(engine==='WebKit'&&label==='iPad-paysage')){
+                for(const lang of ['en','es','de','it','nl','ru','zh','ja']){
+                  await page.goto(origin+'/',{waitUntil:'load'});
+                  const select=page.locator('#language');
+                  if(await select.count()){
+                    await select.selectOption(lang);
+                    await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:5000}).catch(()=>{});
+                    const actual=await page.evaluate(()=>document.documentElement.lang);
+                    if(actual!==lang)record('errors',profile,'/','Langue non appliquee: '+lang);
+                    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+                    if(overflow>2)record('errors',profile,'/','Debordement '+lang+': '+overflow+' px');
+                  }else record('errors',profile,'/','Selecteur de langue absent');
+                }
+              }
+              await browser.close();
+            }
+            report.externalLinks=[...seenLinks].sort();
+          })().catch(e=>record('errors','audit','/',e.stack||e.message)).finally(()=>{
+            fs.writeFileSync(out+'rapport.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify({checks:report.checks.length,errors:report.errors.length,warnings:report.warnings.length,accessibility:report.accessibility.length},null,2));
+            for(const item of report.errors)console.log(item);
+            if(report.errors.length)process.exitCode=1;
+          });
+          JS
+          node "$RUNNER_TEMP/cocon-audit/check.cjs"
+      - name: Save audit report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cocon-audit-results
+          path: audit-results/
+          retention-days: 14
