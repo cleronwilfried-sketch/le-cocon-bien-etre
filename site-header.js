@@ -21,7 +21,7 @@ const companyStack={"fr":["Massages","en entreprise"],"en":["Workplace","massage
 function paint(){
 const words=langNames[lang]||langNames.fr;
 nav.innerHTML=keys.map((route,i)=>'<a href="'+(route==='entreprises'?'/massages-en-entreprise':route?'/'+route+'':'/')+'"'+(route==='entreprises'&&document.body.dataset.legacyRoute==='entreprises'?' class="active" aria-current="page"':'')+'>'+menuStack(route,route==='entreprises'?companyNames[lang]:route==='bien-etre-a-deux'?duoNames[lang]:words[i-(i>2?1:0)-(i>6?1:0)])+'</a>').join('')+'<a href="'+planity+'" target="_blank" rel="noopener">'+words[6]+'</a>';
-const treatments=header.querySelector('.header-treatments');const services=headerNames[lang]||headerNames.fr;treatments.replaceChildren(...services.map(label=>{const span=document.createElement('span');span.textContent=label;return span}));treatments.setAttribute('aria-label',services.join(', '));
+const treatments=header.querySelector('.header-treatments');const services=headerNames[lang]||headerNames.fr;treatments.replaceChildren(...services.map(label=>{const span=document.createElement('span');span.textContent=label;return span}));treatments.setAttribute('aria-label',services.join(', '));const brand=treatments.closest('a.brand');if(brand)brand.setAttribute('aria-label',[logo?.alt || 'Le Cocon Bien-être',services.join(' '),words[0]].join(' '));
 select.value=lang;
 paintFooter();
 }
