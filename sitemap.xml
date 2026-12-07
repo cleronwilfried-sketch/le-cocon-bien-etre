@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.lecocon14.com/</loc>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.lecocon14.com/massage-amande-douce.webp</image:loc></image:image>
     <image:image><image:loc>https://www.lecocon14.com/assets/facade-le-cocon-pont-leveque.webp</image:loc></image:image>
     <image:image><image:loc>https://www.lecocon14.com/assets/head-spa.webp</image:loc></image:image>
@@ -17,14 +18,17 @@
   </url>
   <url>
     <loc>https://www.lecocon14.com/head-spa</loc>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.lecocon14.com/assets/head-spa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/massage-bien-etre</loc>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.lecocon14.com/assets/massage-bien-etre.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.lecocon14.com/massage-pierres-chaudes</loc>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.lecocon14.com/assets/massage-pierres-chaudes.webp</image:loc></image:image>
   </url>
   <url>
@@ -41,6 +45,7 @@
   </url>
   <url>
     <loc>https://www.lecocon14.com/massage-huiles</loc>
+    <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://www.lecocon14.com/massage-amande-douce.webp</image:loc></image:image>
     <image:image><image:loc>https://www.lecocon14.com/assets/massage-bien-etre.webp</image:loc></image:image>
   </url>
