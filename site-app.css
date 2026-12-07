@@ -1454,3 +1454,22 @@ html body #app .planity-catalogue .catalogue-card:focus-within{
 
 /* Booking alignment uses the natural height of each row's longest footer. */
 #app .planity-catalogue .catalogue-actions{padding-bottom:var(--catalogue-booking-extra,0px);}
+
+/* Gift card specimens: compact side by side, full width when the salon guide is open. */
+html body #app .gift-hero .gift-option > .gift-card-preview > div {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-card-preview > div {
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+}
+html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-card-preview figure img {
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
+}
+html body #app .gift-hero .gift-option > .gift-help[open] ~ .gift-card-preview figcaption {
+  margin-top:6px!important;
+}
