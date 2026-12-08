@@ -1572,3 +1572,13 @@ html body #app .gift-hero .gift-options > .gift-option :is(.gift-option-intro,.g
 html body #app .gift-hero .gift-options > .gift-option .gift-card-preview figcaption {
  color:var(--gift-accent)!important;
 }
+
+
+/* Duo : fond graphite uniforme sur toutes les tailles d’écran. */
+#app > .duo-experience {
+  background: var(--bg) !important;
+  color: var(--text);
+}
+#app > .duo-experience > .copy > p {
+  color: var(--muted);
+}
