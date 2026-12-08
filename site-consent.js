@@ -28,11 +28,24 @@ mobileBookingStyle.textContent='#cocon-mobile-book{display:none}@media(max-width
 // A moving warm-white reflection, matching the gift card, without stars.
 mobileBookingStyle.textContent+='@media(max-width:760px){#cocon-mobile-book a{position:relative;overflow:hidden;isolation:isolate;background:#dfb98e;transform:translateZ(0);-webkit-tap-highlight-color:transparent}#cocon-mobile-book a::after{content:"";position:absolute;top:-50%;bottom:-50%;left:0;width:42%;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.92) 50%,transparent 100%);pointer-events:none;will-change:transform;transform:translate3d(-160%,0,0) skewX(-22deg);animation:cocon-mobile-book-shimmer 2.8s linear infinite;animation-play-state:running!important}#cocon-mobile-book a:is(:hover,:active,:focus)::after{animation-play-state:running!important}}@keyframes cocon-mobile-book-shimmer{0%{transform:translate3d(-160%,0,0) skewX(-22deg)}68%,100%{transform:translate3d(350%,0,0) skewX(-22deg)}}@media(prefers-reduced-motion:reduce){#cocon-mobile-book a::after{animation:none;display:none}}';
 document.head.append(mobileBookingStyle);
+let observedBookingLink=null;
+const bookingVisibility=window.IntersectionObserver && new IntersectionObserver(entries=>{
+ const entry=entries.find(item=>item.target===observedBookingLink);
+ if(entry) document.getElementById('cocon-mobile-book')?.toggleAttribute('data-home-link-visible',entry.isIntersecting);
+},{threshold:0});
+mobileBookingStyle.textContent+='#cocon-mobile-book[data-home-link-visible]{display:none!important}';
 function refreshMobileBooking(){
  let box=document.getElementById('cocon-mobile-book');
  if(!box){box=document.createElement('div');box.id='cocon-mobile-book';const a=document.createElement('a');a.href='https://www.planity.com/le-cocon-head-spa-modelage-14130-pont-leveque';a.target='_blank';a.rel='noopener noreferrer';box.append(a);document.body.append(box);}
  const route=location.hash.startsWith('#/')?location.hash.slice(2).split('?')[0]:location.pathname.replace(/^\//,'').replace(/\.html$/,'');
  const hide=/^(mentions-legales|politique-confidentialite|cookies)$/.test(route);if(box.hidden!==hide)box.hidden=hide;
+ const homeLink=document.querySelector('.hero-home .actions a[href*="planity.com"]');
+ if(homeLink!==observedBookingLink){
+  bookingVisibility?.disconnect();
+  box.removeAttribute('data-home-link-visible');
+  observedBookingLink=homeLink;
+  if(homeLink)bookingVisibility?.observe(homeLink);
+ }
  const label=mobileBookingLabels[document.documentElement.lang]||mobileBookingLabels.fr;
  if(box.firstElementChild.textContent!==label)box.firstElementChild.textContent=label;
 }
