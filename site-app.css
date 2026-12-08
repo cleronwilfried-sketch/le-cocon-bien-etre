@@ -1582,3 +1582,91 @@ html body #app .gift-hero .gift-options > .gift-option .gift-card-preview figcap
 #app > .duo-experience > .copy > p {
   color: var(--muted);
 }
+
+
+/* Proposition direction artistique – luxe intimiste normand – 08/12/2026.
+   Couche réversible : aucun remplacement d'images, aucun changement de contenu,
+   de liens, de tarifs, de scripts, de données SEO ou de fonctionnalités. */
+:root {
+  --bg:#292724;--bg2:#39332d;--dark:#201e1b;--gold:#d8b98e;
+  --text:#f8f1e7;--muted:#d6cbbd;--line:rgba(216,185,142,.23);--pale:#f0e7da;
+  --cocon-display:"Cormorant Garamond","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --cocon-body:Jost,Aptos,"Segoe UI",Arial,sans-serif;
+}
+body {font-family:var(--cocon-body);background:var(--bg);color:var(--text)}
+html body :is(h1,h2,h3,.brand span,.foot strong){font-family:var(--cocon-display)!important;font-weight:400;letter-spacing:-.025em}
+html body :is(.eyebrow,.more,.btn,.nav .links a){font-family:var(--cocon-body)!important}
+html body :is(.eyebrow,.more){letter-spacing:.14em}
+html body header.nav{background:rgba(32,30,27,.98)!important;border-bottom:1px solid var(--line);box-shadow:none!important}
+html body header.nav .navinner .links a+a{border-left-color:transparent!important}
+html body header.nav .navinner .links a{font-weight:500;letter-spacing:.045em}
+html body header.nav .navinner .links a:is(:hover,.active){color:var(--gold)}
+html body #app :is(.section,.photo-section,.testimonials,.legal-page,.contact-access){background:var(--bg)}
+html body #app :is(.band,.home-treatment-band){background:#383129!important;border-color:var(--line);color:var(--text)}
+html body #app :is(.cta,.review-feature){background:linear-gradient(135deg,#3b3027,#24211e)!important}
+html body #app .split{background:var(--pale);color:#302923}
+html body #app .split p{color:#554b40}
+html body #app .split .eyebrow{color:#795938}
+html body #app .btn:not(.btn-ghost):not(.christmas-gift-cta):not(.gift-option-cta){
+  background:#d8b98e!important;color:#251f19!important;border-color:#d8b98e!important;
+  box-shadow:none!important;border-radius:3px;font-weight:600;letter-spacing:.075em;
+}
+html body #app .btn.btn-ghost:not(.christmas-gift-cta):not(.gift-option-cta){
+  background:transparent!important;color:var(--text)!important;border:1px solid #a78c68!important;
+  box-shadow:none!important;border-radius:3px;font-weight:500;letter-spacing:.075em;
+}
+html body #app .btn:not(.btn-ghost):not(.christmas-gift-cta):not(.gift-option-cta):hover{background:#ead1ac!important;transform:none}
+html body #app .btn.btn-ghost:not(.christmas-gift-cta):not(.gift-option-cta):hover{background:rgba(216,185,142,.12)!important;transform:none}
+html body #app .split .btn.btn-ghost:not(.christmas-gift-cta){color:#302923!important}
+html body #app .hero-home.with-storefront > .copy > h1{font-weight:400!important;letter-spacing:-.045em}
+html body #app .hero-home.with-storefront > .copy > h1 em{color:#f0d6b1}
+html body #app .hero-home.with-storefront .actions > .btn:not(.christmas-gift-cta){text-shadow:none!important}
+html body #app :is(.home-catalogue-grid > .card,.planity-catalogue .catalogue-card,.info-card,.legal-panel,.catalogue-conditions,.contact-unified){
+  background:var(--bg2)!important;border-color:var(--line)!important;box-shadow:none!important;
+}
+html body #app :is(.home-catalogue-grid > .card,.planity-catalogue .catalogue-card){border-radius:6px!important}
+html body #app .home-catalogue-grid > .card .body{padding:clamp(18px,2vw,27px)!important;display:flex;flex-direction:column}
+html body #app .home-catalogue-grid > .card .body h3{font-size:clamp(23px,2.2vw,32px)!important;line-height:1.12;margin:0 0 9px}
+html body #app .home-catalogue-grid > .card .body > p:not(.adore-normandy-origin){
+  color:var(--muted);font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+html body #app .home-catalogue-grid > .card .more{margin-top:auto;padding-top:12px;color:var(--gold);font-weight:500}
+html body #app .planity-catalogue .catalogue-body h2{font-size:clamp(24px,2.1vw,31px)!important;line-height:1.14}
+html body #app .planity-catalogue .catalogue-body{padding:clamp(15px,1.8vw,24px)!important}
+html body #app .planity-catalogue .catalogue-formulas summary{line-height:1.45}
+html body #app .planity-catalogue .catalogue-actions .btn{min-height:44px;justify-content:center}
+@media(min-width:1200px){
+  html body #app .home-catalogue-grid,html body #app .planity-catalogue .catalogue-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important}
+  html body #app .section:has(.home-catalogue-grid){padding-block:clamp(45px,6vw,88px)!important}
+}
+@media(min-width:768px){
+  html body #app .section:has(.home-catalogue-grid) .sectiontop{margin-bottom:32px!important}
+  html body #app .home-lower .split{gap:clamp(28px,5vw,68px)!important}
+  html body #app .home-lower .split > img{max-height:430px!important}
+}
+@media(max-width:767px){
+  html body #app .home-catalogue-grid > .card .body{padding:20px!important}
+  html body #app .home-catalogue-grid > .card .body > p:not(.adore-normandy-origin){-webkit-line-clamp:4}
+}
+html body #app .home-lower .testimonial-card{
+  background:#f1e7d8!important;color:#3b3026!important;border:1px solid #dac5a6!important;box-shadow:none!important;
+}
+html body #app .home-lower .testimonial-card::before{display:none!important}
+html body #app .home-lower .testimonial-card blockquote{
+  font-family:var(--cocon-display)!important;font-size:clamp(17px,1.7vw,22px)!important;color:#3b3026!important;
+}
+html body #app .home-lower .testimonial-card .testimonial-source{color:#6c5540!important}
+html body #app .home-lower .testimonial-card .testimonial-stars{color:#8b6232!important}
+html body #app .gift-hero .gift-option{box-shadow:none!important}
+html body #app .salon-grid button{border-color:var(--line)}
+html body footer{background:var(--dark)!important;border-top-color:var(--line);color:var(--muted)}
+html body footer .foot strong{color:var(--text)}
+html body :is(a,button,summary,select):focus-visible{outline:2px solid #d8b98e;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  html body #app :is(.planity-catalogue .catalogue-card,.home-catalogue-grid > .card):hover{
+    transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.16)!important;border-color:#a88b65!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #app :is(.planity-catalogue .catalogue-card,.home-catalogue-grid > .card,.btn){transition:none!important;transform:none!important}
+}
