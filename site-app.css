@@ -1837,3 +1837,18 @@ html body #app .catalogue-formulas summary > *{min-width:0}
  html body #app > .gift-hero .gift-option {padding:8px!important}
  html body #app > .gift-hero .gift-option-intro {font-size:14px!important;line-height:1.35!important;margin:6px 0!important}
 }
+
+@font-face{font-family:"Cormorant Garamond";src:url("/assets/fonts/CormorantGaramond.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:Jost;src:url("/assets/fonts/Jost.ttf") format("truetype");font-weight:100 900;font-display:swap}
+html body #app .grid.home-catalogue-grid.home-catalogue-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.home-catalogue-grid .care-family{grid-column:span 2;display:block;text-decoration:none;color:inherit}
+.home-catalogue-grid .care-family:nth-child(-n+2){grid-column:span 3}
+.home-catalogue-grid .care-family img{width:100%;aspect-ratio:2.05;object-fit:cover;display:block;border-radius:12px}
+html body #app .care-family h3{margin:10px 0 18px;font-size:clamp(26px,3vw,42px);line-height:1.05}
+@media(max-width:640px){
+ html body #app .grid.home-catalogue-grid.home-catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .home-catalogue-grid .care-family:nth-child(n){grid-column:span 1}
+ .home-catalogue-grid .care-family:last-child{grid-column:span 2}
+ .home-catalogue-grid .care-family img{aspect-ratio:1.5}
+ .home-catalogue-grid .care-family:last-child img{aspect-ratio:3}
+}
