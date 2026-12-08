@@ -64,7 +64,7 @@ function homeCataloguePreview(){
   };
   const categories = [
     ['/soins#rituel-1','head-spa'],
-    ['/massage-bien-etre','massage-bien-etre'],
+    ['/soins#rituel-amande','massage-bien-etre'],
     ['/soins#rituel-5','massage-pierres-chaudes'],
     ['/soins#rituel-6','reflexologie-palmaire'],
     ['/soins#rituel-7','naturopathie']
