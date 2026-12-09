@@ -27,7 +27,7 @@ select.value=lang;
 paintFooter();
 }
 paint();
-const consentScript=document.createElement('script');consentScript.src='/site-consent.js?v=20261203shimmer3';document.head.append(consentScript);
+const consentScript=document.createElement('script');consentScript.src='/site-consent.js?v=20261210meta1';document.head.append(consentScript);
 select.addEventListener('change',function(){lang=this.value;try{localStorage.setItem('lecocon-lang',lang)}catch(e){}paint();if(lang!=='fr'){const id=document.body.getAttribute('data-legacy-route');if(id==='rituels-premium'){window.location.replace('/soins#rituel-5');return;}if(id&&['head-spa','massage-bien-etre','massage-pierres-chaudes','massage-huiles','reflexologie-plantaire','reflexologie-palmaire','naturopathie','entreprises','massages-en-entreprise','mentions-legales','politique-confidentialite','cookies'].includes(id))window.location.assign('/#/'+id);}else{document.documentElement.lang='fr'}});
 hamb.addEventListener('click',function(){const expanded=nav.classList.toggle('open');hamb.setAttribute('aria-expanded',String(expanded))});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');hamb.setAttribute('aria-expanded','false');hamb.focus()}});
