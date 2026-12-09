@@ -1600,7 +1600,18 @@ html body #app .gift-hero .gift-options > .gift-option .gift-card-preview figcap
   background: rgba(223, 185, 142, .035);
   color: inherit;
   text-decoration: none;
-  transition: border-color .2s ease, box-shadow .2s ease;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-care-families > a:hover {
+    outline: 2px solid #e6bf7d;
+    outline-offset: 2px;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-care-families > a:hover {
+    transform: scale(1.015);
+  }
 }
 .home-care-families > a:nth-child(-n+2) { grid-column: span 3; }
 .home-care-families img {
