@@ -31,7 +31,7 @@ jobs:
                   with urllib.request.urlopen(req,timeout=20) as res:
                       return json.load(res)
               except urllib.error.HTTPError as e:
-                  print("HTTP", e.code, "pour", path.split("/")[-1])
+                  print("HTTP", e.code, "pour", path.split("/")[-1]); details=json.load(e); print("Codes Cloudflare :", [x.get("code") for x in details.get("errors",[])])
                   return {}
           verified=api("/user/tokens/verify")
           print("Jeton valide :", verified.get("success") is True and verified.get("result",{}).get("status")=="active")
@@ -42,7 +42,7 @@ jobs:
           for a in accounts:
               aid=a.get("id","")
               if not aid: continue
-              projects=api("/accounts/"+aid+"/pages/projects?per_page=100").get("result") or []
+              projects=api("/accounts/"+aid+"/pages/projects").get("result") or []
               for p in projects:
                   domains=p.get("domains") or []
                   source=p.get("source") or {}
