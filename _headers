@@ -20,3 +20,12 @@
 
 /site-header.css
   Cache-Control: no-cache
+
+/site-common.js
+  Cache-Control: no-cache
+
+/site-common.css
+  Cache-Control: no-cache
+
+/seasonal-gift-buttons.js
+  Cache-Control: no-cache

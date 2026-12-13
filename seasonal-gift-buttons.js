@@ -52,7 +52,7 @@ export function paintGiftButtons(lang) {
     }
     const reserve = actions.querySelector('a[href*="planity.com"]');
     if (reserve) {
-      reserve.textContent = booking.textContent;
+      reserve.textContent = booking.getAttribute('aria-label') || booking.textContent;
       reserve.style.setProperty('color', '#242424', 'important');
       reserve.style.setProperty('-webkit-text-fill-color', '#242424', 'important');
       reserve.style.setProperty('background', '#dfb98e', 'important');
