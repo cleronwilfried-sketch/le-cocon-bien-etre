@@ -1,0 +1,72 @@
+name: Diagnostic Cloudflare Le Cocon
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cocon-cloudflare-diagnostic.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cocon-cloudflare-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Vérifier les accès sans divulguer les secrets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          token = os.environ.get("CF_TOKEN", "")
+          if not token:
+              raise SystemExit("Secret GitHub absent")
+          def api(path):
+              req=urllib.request.Request("https://api.cloudflare.com/client/v4"+path, headers={"Authorization":"Bearer "+token, "Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(req,timeout=20) as res:
+                      return json.load(res)
+              except urllib.error.HTTPError as e:
+                  print("HTTP", e.code, "pour", path.split("/")[-1])
+                  return {}
+          verified=api("/user/tokens/verify")
+          print("Jeton valide :", verified.get("success") is True and verified.get("result",{}).get("status")=="active")
+          if not verified.get("success"): raise SystemExit("Authentification impossible")
+          accounts=api("/accounts?per_page=50").get("result") or []
+          print("Comptes accessibles :", len(accounts))
+          matches=[]
+          for a in accounts:
+              aid=a.get("id","")
+              if not aid: continue
+              projects=api("/accounts/"+aid+"/pages/projects?per_page=100").get("result") or []
+              for p in projects:
+                  domains=p.get("domains") or []
+                  source=p.get("source") or {}
+                  config=source.get("config") or {}
+                  if "www.lecocon14.com" in domains or "lecocon14.com" in domains or (config.get("owner","").lower()=="cleronwilfried-sketch" and config.get("repo_name")=="le-cocon-bien-etre"):
+                      matches.append((aid,p))
+          print("Projets Pages correspondant au Cocon :", len(matches))
+          if len(matches)!=1: raise SystemExit("Projet non identifié de façon unique")
+          aid,p=matches[0]
+          print("Projet :", p.get("name"))
+          print("Domaine principal confirmé :", "www.lecocon14.com" in (p.get("domains") or []))
+          prod=(p.get("deployment_configs") or {}).get("production") or {}
+          env=prod.get("env_vars") or {}
+          for key in ["CONTACT_ENABLED","CONTACT_ACCOUNT_ID","CONTACT_EMAIL_TOKEN","CONTACT_FROM","CONTACT_TURNSTILE_SITE_KEY","CONTACT_TURNSTILE_SECRET"]:
+              print(key, "présent" if key in env else "absent")
+          widgets=api("/accounts/"+aid+"/challenges/widgets").get("result")
+          if isinstance(widgets,list):
+              print("Widgets Turnstile sur le domaine :", sum(1 for w in widgets if "lecocon14.com" in (w.get("domains") or []) or "www.lecocon14.com" in (w.get("domains") or [])))
+          else: print("Lecture Turnstile non confirmée")
+          addresses=api("/accounts/"+aid+"/email/routing/addresses")
+          if addresses.get("success"):
+              target=[x for x in (addresses.get("result") or []) if x.get("email","").lower()=="salon@lecocon14.com"]
+              print("Adresse destinataire enregistrée :", bool(target))
+              print("Adresse destinataire vérifiée :", any(bool(x.get("verified")) for x in target))
+          else: print("Statut de vérification destinataire inaccessible")
+          print("Diagnostic terminé. Aucun réglage modifié, aucun e-mail envoyé.")
+          PY
