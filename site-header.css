@@ -207,3 +207,14 @@ html body a.cocon-gift-animated:not(.hero-home a) .christmas-stars-right i:nth-c
 @keyframes christmas-shimmer{0%,48%,100%{left:-65%;opacity:0}54%{opacity:.9}84%{left:125%;opacity:.55}}
 @media(max-width:480px){html body a.cocon-gift-animated:not(.hero-home a){grid-template-columns:30px minmax(0,1fr) 30px!important;gap:5px!important;padding:8px 9px!important}html body a.cocon-gift-animated:not(.hero-home a) .christmas-stars{transform:scale(.88)}}
 @media(prefers-reduced-motion:reduce){html body a.cocon-gift-animated:not(.hero-home a)::after,html body a.cocon-gift-animated:not(.hero-home a) .christmas-stars i{animation:none!important}}
+
+/* Accessible contrast for filled gold action buttons; preserve outlined and festive variants. */
+html body footer [data-footer-booking] > a[href*="planity.com"],
+html body #cocon-mobile-book a,
+html body a.care-catalogue-cta,
+html body #app a.btn:not(.btn-ghost):not(.cocon-gift-animated):not(.christmas-gift-cta):not(.gift-option-cta):not(.btn-outline):not(.btn-secondary):not(.btn-light) {
+ color:#242424!important;
+ -webkit-text-fill-color:#242424!important;
+ text-shadow:none!important;
+}
+html body footer [data-footer-booking] > a[href*="planity.com"] {background:#dfb98e!important;opacity:1!important;}
