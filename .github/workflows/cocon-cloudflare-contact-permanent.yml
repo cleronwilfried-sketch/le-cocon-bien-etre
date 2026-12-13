@@ -1,0 +1,63 @@
+name: Configuration permanente du formulaire Le Cocon
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cocon-cloudflare-contact-permanent.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cocon-cloudflare-contact-setup
+  cancel-in-progress: false
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF_ADMIN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL_TOKEN }}
+    steps:
+      - name: Tester la clé permanente et installer le secret
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          admin=os.environ.get("CF_ADMIN","")
+          email=os.environ.get("CF_EMAIL","")
+          if not admin or not email or admin==email: raise SystemExit("Deux clés distinctes requises")
+          aid="a6b0556c1e5c6668030c7e52417aac97"
+          account="/accounts/"+aid
+          project=account+"/pages/projects/le-cocon-bien-etre"
+          target="salon@lecocon14.com"
+          def api(path, method="GET", data=None, key=admin):
+              req=urllib.request.Request("https://api.cloudflare.com/client/v4"+path, headers={"Authorization":"Bearer "+key, "Accept":"application/json","Content-Type":"application/json"},method=method,data=None if data is None else json.dumps(data).encode())
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as res: return json.load(res)
+              except urllib.error.HTTPError as e:
+                  try: codes=[x.get("code") for x in json.load(e).get("errors",[])]
+                  except Exception: codes=[]
+                  print("HTTP", e.code, "opération",method,path.split("/")[-1],"codes",codes)
+                  return {}
+          p=api(project)
+          if not p.get("success") or "www.lecocon14.com" not in p.get("result",{}).get("domains",[]): raise SystemExit("Projet non confirmé")
+          production=(p["result"].get("deployment_configs") or {}).get("production") or {}
+          prior=production.get("env_vars") or {}
+          required={"CONTACT_ACCOUNT_ID","CONTACT_TURNSTILE_SITE_KEY","CONTACT_TURNSTILE_SECRET"}
+          if not required.issubset(prior): raise SystemExit("Configuration Turnstile incomplète")
+          if (prior.get("CONTACT_ENABLED") or {}).get("value")=="true": raise SystemExit("Formulaire déjà actif : aucune modification")
+          sent=api(account+"/email/sending/send","POST",{"from":target,"to":target,"subject":"Le Cocon - Test de la clé permanente","text":"Test technique de l'envoi permanent des demandes de renseignements du site lecocon14.com. Aucune action nécessaire."},key=email)
+          result=sent.get("result") or {}
+          accepted=target in (result.get("delivered") or []) or target in (result.get("queued") or [])
+          print("Clé permanente : envoi accepté",sent.get("success") is True and accepted)
+          if not sent.get("success") or not accepted: raise SystemExit("Envoi non confirmé, aucune modification")
+          changes={"CONTACT_EMAIL_TOKEN":{"type":"secret_text","value":email},"CONTACT_FROM":{"type":"plain_text","value":target},"CONTACT_ENABLED":{"type":"plain_text","value":"false"}}
+          result=api(project,"PATCH",{"deployment_configs":{"production":{"env_vars":changes}}})
+          if not result.get("success"): raise SystemExit("Configuration Pages refusée")
+          check=api(project)
+          current=((check.get("result",{}).get("deployment_configs") or {}).get("production") or {}).get("env_vars") or {}
+          if not set(changes).union(required).issubset(current): raise SystemExit("Configuration non confirmée")
+          if set(prior)-set(current): raise SystemExit("Des variables précédentes ne figurent plus dans la réponse")
+          if (current.get("CONTACT_EMAIL_TOKEN") or {}).get("type")!="secret_text": raise SystemExit("Type de secret non confirmé")
+          print("Clé permanente stockée dans les secrets Cloudflare ; formulaire désactivé jusqu'à confirmation de réception")
+          PY
