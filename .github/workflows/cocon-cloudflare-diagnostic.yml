@@ -36,7 +36,7 @@ jobs:
           verified=api("/user/tokens/verify")
           print("Jeton valide :", verified.get("success") is True and verified.get("result",{}).get("status")=="active")
           if not verified.get("success"): raise SystemExit("Authentification impossible")
-          accounts=api("/accounts?per_page=50").get("result") or []
+          accounts=[{"id":"a6b0556c1e5c6668030c7e52417aac97"}]
           print("Comptes accessibles :", len(accounts))
           matches=[]
           for a in accounts:
