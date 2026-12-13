@@ -1647,3 +1647,14 @@ html body #app .gift-hero .gift-options > .gift-option .gift-card-preview figcap
   .home-care-families > a, .home-care-families > a:nth-child(-n+2) { grid-column: span 1; }
   .home-care-families > a:last-child { grid-column: 1 / -1; }
 }
+
+/* Accessible contrast for filled gold action buttons; preserve outlined and festive variants. */
+html body footer [data-footer-booking] > a[href*="planity.com"],
+html body #cocon-mobile-book a,
+html body a.care-catalogue-cta,
+html body #app a.btn:not(.btn-ghost):not(.cocon-gift-animated):not(.christmas-gift-cta):not(.gift-option-cta):not(.btn-outline):not(.btn-secondary):not(.btn-light) {
+ color:#242424!important;
+ -webkit-text-fill-color:#242424!important;
+ text-shadow:none!important;
+}
+html body footer [data-footer-booking] > a[href*="planity.com"] {background:#dfb98e!important;opacity:1!important;}
