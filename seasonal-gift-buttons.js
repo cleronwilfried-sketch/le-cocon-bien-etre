@@ -32,7 +32,13 @@ function addGiftButton(parent, lang) {
   }
   const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const christmas = date >= '2026-11-27' && date < '2027-01-05';
-  link.querySelector('.christmas-gift-label').textContent = (giftLabels[lang] || giftLabels.fr)[Number(christmas)];
+  const label = link.querySelector('.christmas-gift-label');
+  const text = (giftLabels[lang] || giftLabels.fr)[Number(christmas)];
+  if (christmas && lang === 'fr' && parent.hasAttribute('data-footer-booking')) {
+    label.replaceChildren(document.createTextNode('Acheter une carte cadeau'), document.createElement('br'), document.createTextNode('pour Noël'));
+  } else {
+    label.textContent = text;
+  }
 }
 
 export function paintGiftButtons(lang) {
