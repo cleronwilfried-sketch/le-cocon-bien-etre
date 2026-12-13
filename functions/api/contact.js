@@ -4,7 +4,7 @@ function validate(data){
  if(!data||typeof data!=="object"||Array.isArray(data))return null;
  const fields={firstName:80,lastName:80,city:100,postcode:16,phone:40,email:254,topic:24,method:10,message:1200,website:200,token:2048,language:4};const clean={};
  for(const [k,max] of Object.entries(fields)){const v=data[k]??"";if(typeof v!=="string"||v.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v))return null;clean[k]=v.trim()}
- if(clean.website||!clean.firstName||!TOPICS.includes(clean.topic)||!["phone","email","either"].includes(clean.method)||!clean.token||!["fr","en","es","de","it","nl","ru","zh","ja"].includes(clean.language))return null;
+ if(clean.website||!clean.firstName||!clean.lastName||!clean.city||!clean.postcode||!TOPICS.includes(clean.topic)||!["phone","email","either"].includes(clean.method)||!clean.token||!["fr","en","es","de","it","nl","ru","zh","ja"].includes(clean.language))return null;
  if(clean.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email))return null;
  if(clean.phone&&(!/^[+0-9().\s-]+$/.test(clean.phone)||clean.phone.replace(/\D/g,"").length<6||clean.phone.replace(/\D/g,"").length>20))return null;
  if(!clean.phone&&!clean.email||clean.method==="phone"&&!clean.phone||clean.method==="email"&&!clean.email)return null;
