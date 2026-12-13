@@ -29,3 +29,6 @@
 
 /seasonal-gift-buttons.js
   Cache-Control: no-cache
+
+/site-catalogue.js
+  Cache-Control: no-cache
