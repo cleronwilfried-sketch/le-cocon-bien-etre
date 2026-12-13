@@ -59,7 +59,7 @@ export function paintGiftButtons(lang) {
       reserve.style.setProperty('opacity', '1', 'important');
       reserve.style.setProperty('text-shadow', 'none', 'important');
       reserve.style.setProperty('font-weight', '700', 'important');
-      for (const [key,value] of Object.entries({'box-sizing':'border-box','width':'100%','max-width':'22rem','min-height':'44px','display':'flex','align-items':'center','justify-content':'center','padding':'12px 16px','font-size':'14px','line-height':'1.4','letter-spacing':'.08em','border-radius':'5px','text-transform':'uppercase','text-align':'center'})) reserve.style.setProperty(key,value,'important');
+      for (const [key,value] of Object.entries({'box-sizing':'border-box','width':'auto','max-width':'100%','min-height':'36px','display':'flex','align-items':'center','justify-content':'center','padding':'8px 16px','font-size':'12px','line-height':'1.4','letter-spacing':'.08em','border-radius':'5px','text-transform':'uppercase','text-align':'center'})) reserve.style.setProperty(key,value,'important');
       actions.style.setProperty('width','100%','important');
       actions.style.setProperty('max-width','22rem','important');
     }
