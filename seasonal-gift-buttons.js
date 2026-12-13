@@ -18,7 +18,7 @@ function stars(side, count) {
   return group;
 }
 
-function addGiftButton(parent, lang) {
+export function addGiftButton(parent, lang) {
   let link = parent.querySelector('[data-seasonal-gift]');
   if (!link) {
     link = document.createElement('a');
@@ -34,7 +34,7 @@ function addGiftButton(parent, lang) {
   const christmas = date >= '2026-11-27' && date < '2027-01-05';
   const label = link.querySelector('.christmas-gift-label');
   const text = (giftLabels[lang] || giftLabels.fr)[Number(christmas)];
-  if (christmas && lang === 'fr' && parent.hasAttribute('data-footer-booking')) {
+  if (christmas && lang === 'fr' && (parent.hasAttribute('data-footer-booking') || parent.classList.contains('wellness-hero-actions'))) {
     label.replaceChildren(document.createTextNode('Acheter une carte cadeau'), document.createElement('br'), document.createTextNode('pour Noël'));
   } else {
     label.textContent = text;
