@@ -50,6 +50,16 @@ export function paintGiftButtons(lang) {
       actions.append(reserve);
       footer.after(actions);
     }
+    const reserve = actions.querySelector('a[href*="planity.com"]');
+    if (reserve) {
+      reserve.textContent = booking.textContent;
+      reserve.style.setProperty('color', '#242424', 'important');
+      reserve.style.setProperty('-webkit-text-fill-color', '#242424', 'important');
+      reserve.style.setProperty('background', '#dfb98e', 'important');
+      reserve.style.setProperty('opacity', '1', 'important');
+      reserve.style.setProperty('text-shadow', 'none', 'important');
+      reserve.style.setProperty('font-weight', '700', 'important');
+    }
     addGiftButton(actions, lang);
   }
   const route = location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname;
