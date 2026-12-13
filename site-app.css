@@ -1648,13 +1648,50 @@ html body #app .gift-hero .gift-options > .gift-option .gift-card-preview figcap
   .home-care-families > a:last-child { grid-column: 1 / -1; }
 }
 
-/* Accessible contrast for filled gold action buttons; preserve outlined and festive variants. */
+/* Shared action contrast: pair foreground and background by button variant.
+   Never force dark text onto transparent, outline or seasonal buttons. */
+html body :is(.btn,.button,.book,.review-feature-button,.contact-gold-link,.save-contact-btn,.cocon-social-link,.pagesjaunes-link,.care-catalogue-cta,.cocon-product-preview,.gift-option-cta,.gift-help-toggle,#cocon-mobile-book a,footer [data-footer-booking] > a,button,input[type="button"],input[type="submit"],input[type="reset"]) {
+ -webkit-text-fill-color:currentColor!important;
+}
+html body #app a.btn:not(:where(.btn-ghost,.cocon-gift-animated,.christmas-gift-cta,.gift-option-cta,.btn-outline,.btn-secondary,.btn-light,.contact-visit .btn,.duo-experience .btn)),
 html body footer [data-footer-booking] > a[href*="planity.com"],
 html body #cocon-mobile-book a,
-html body a.care-catalogue-cta,
-html body #app a.btn:not(.btn-ghost):not(.cocon-gift-animated):not(.christmas-gift-cta):not(.gift-option-cta):not(.btn-outline):not(.btn-secondary):not(.btn-light) {
- color:#242424!important;
- -webkit-text-fill-color:#242424!important;
- text-shadow:none!important;
+html body a.care-catalogue-cta {
+ background:#dfb98e!important;color:#242424!important;text-shadow:none!important;
 }
-html body footer [data-footer-booking] > a[href*="planity.com"] {background:#dfb98e!important;opacity:1!important;}
+html body #app a.btn:not(:where(.btn-ghost,.cocon-gift-animated,.christmas-gift-cta,.gift-option-cta,.btn-outline,.btn-secondary,.btn-light,.contact-visit .btn,.duo-experience .btn)):is(:hover,:focus-visible,:active),
+html body footer [data-footer-booking] > a[href*="planity.com"]:is(:hover,:focus-visible,:active),
+html body #cocon-mobile-book a:is(:hover,:focus-visible,:active),
+html body a.care-catalogue-cta:is(:hover,:focus-visible,:active) {
+ background:#f3d4aa!important;color:#242424!important;
+}
+html body footer [data-footer-booking] > a[href*="planity.com"] {opacity:1!important;}
+/* Outline actions on dark surfaces, including Maps and the duo page. */
+html body #app .contact-access :is(.contact-visit .btn,.contact-gold-link),
+html body #app > .duo-experience .actions .btn {
+ background:transparent!important;color:#f0d2a7!important;text-shadow:none!important;
+}
+html body #app .contact-access :is(.contact-visit .btn,.contact-gold-link):is(:hover,:focus-visible,:active),
+html body #app > .duo-experience .actions .btn:is(:hover,:focus-visible,:active) {
+ background:#dfb98e!important;color:#242424!important;
+}
+/* Ordinary secondary actions: a stable background on the storefront photo. */
+html body #app .hero-home .actions .btn-ghost:not(:where(.christmas-gift-cta,.cocon-gift-animated,.gift-option-cta)) {
+ background:#303b3d!important;color:#fbf7f1!important;
+}
+html body #app .hero-home .actions .btn-ghost:not(:where(.christmas-gift-cta,.cocon-gift-animated,.gift-option-cta)):is(:hover,:focus-visible,:active) {
+ background:#4a5658!important;color:#fbf7f1!important;
+}
+html body #app .split:not(.home-lower .split) .btn-ghost:not(:where(.christmas-gift-cta,.cocon-gift-animated,.gift-option-cta)) {
+ color:#242424!important;border-color:#795b3e!important;
+}
+html body #app .split:not(.home-lower .split) .btn-ghost:not(:where(.christmas-gift-cta,.cocon-gift-animated,.gift-option-cta)):is(:hover,:focus-visible,:active) {
+ background:#dfb98e!important;color:#242424!important;
+}
+/* Open help badge uses its filled-state foreground, not the outline foreground. */
+html body #app .gift-hero .gift-options > .gift-option .gift-help[open] .gift-help-toggle {
+ background:var(--gift-number-bg,var(--gold))!important;color:var(--gift-number-text,#242424)!important;
+}
+html body :is(.btn,.button,.book,.contact-gold-link,.save-contact-btn,.review-feature-button,.cocon-social-link,.care-catalogue-cta,.gift-option-cta,.cocon-product-preview,.catalogue-nav a,.cookie-banner button,.cookie-consent button,#cocon-consent button,#cocon-mobile-book a,footer [data-footer-booking] > a):focus-visible {
+ outline:2px solid #fff4dc;outline-offset:3px;box-shadow:0 0 0 5px #242424;
+}
