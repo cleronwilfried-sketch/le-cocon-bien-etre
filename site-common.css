@@ -174,3 +174,13 @@ html body #app .contact-access .cocon-inquiry .inquiry-field :is(input,textarea)
 html body #app .contact-access .cocon-inquiry select option{background:#f5eee4;color:#242424}
 html body :is(a,button):focus-visible{outline-offset:3px}
 @media(forced-colors:active){html body :is(.btn,.button,.care-catalogue-cta,.contact-gold-link,.contact-quick-links a,.inquiry-send,#cocon-mobile-book a){forced-color-adjust:auto}}
+
+/* Contenir les libellés traduits sans masquer le contenu. */
+@media(max-width:768px){
+  html:not(:lang(fr)) body footer.cocon-common-footer [data-footer-booking] {grid-template-columns:minmax(0,1fr)}
+  html:not(:lang(fr)) body footer.cocon-common-footer [data-footer-booking] > a[data-seasonal-gift],
+  html:not(:lang(fr)) body footer.cocon-common-footer .christmas-gift-label {min-width:0!important;overflow-wrap:anywhere;box-sizing:border-box}
+  html:not(:lang(fr)) body footer .footer-seo-links {flex-wrap:wrap!important;overflow-wrap:anywhere}
+  html:not(:lang(fr)) body #app .hero .copy {min-width:0;overflow-wrap:anywhere}
+  html:not(:lang(fr)) body #app :is(.hero .copy h1,.info-card h2,.legal-page h1,.legal-panel h2,.avis-opening h1,.testimonials-heading h2) {overflow-wrap:anywhere;hyphens:auto}
+}
