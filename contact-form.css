@@ -171,3 +171,12 @@ html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot{ga
 html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot>div:first-child>strong{max-width:150px!important;margin:0 auto!important}
 html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .footer-links{padding-top:12px!important;gap:7px 12px!important}
 }
+
+/* Formulaire désactivé sur demande du propriétaire : coordonnées et carte seules. */
+html body #app > .contact-access > .container{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;grid-template-areas:"heading heading" "details map" "local local" "review review";grid-template-rows:auto auto auto auto}
+html body #app > .contact-access > .container > .contact-unified{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;align-self:stretch!important}
+html body #app > .contact-access > .container > .contact-map{align-self:stretch!important;min-height:250px!important}
+html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:250px!important}
+html body #app .cocon-inquiry,html body #app .contact-quick-links{display:none!important}
+@media(max-width:999px){html body #app > .contact-access > .container{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"heading" "details" "map" "local" "review";grid-template-rows:auto}}
+@media(max-width:600px){html body #app > .contact-access > .container > .contact-unified{grid-template-columns:minmax(0,1fr)!important}}
