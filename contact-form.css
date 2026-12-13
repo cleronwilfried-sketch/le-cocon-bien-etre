@@ -87,7 +87,7 @@ html body #app > .contact-access + .cta > h2{grid-area:heading;font-size:clamp(2
 html body #app > .contact-access + .cta > p{grid-area:description;font-size:13px!important;line-height:1.4!important;margin:0!important;max-width:none!important}
 html body #app > .contact-access + .cta > .btn{grid-area:booking;justify-self:end;min-height:38px!important;padding:8px 16px!important;margin:0!important;white-space:nowrap}
 .contact-quick-links{display:none!important}
-@media(min-width:1440px) and (max-height:900px){
+@media(min-width:1200px){
  html body #app > .contact-access > .container{
   grid-template-columns:minmax(285px,.92fr) minmax(280px,1fr) minmax(400px,1.32fr)!important;
   grid-template-areas:"heading heading heading" "details map inquiry" "local local local" "review review review";
@@ -98,7 +98,7 @@ html body #app > .contact-access + .cta > .btn{grid-area:booking;justify-self:en
  html body #app > .contact-access > .container > .contact-map{align-self:stretch!important;min-height:300px!important}
  html body #app > .contact-access > .container > .contact-map > .map-wrap{height:100%!important;min-height:300px!important}
 }
-@media(min-width:1000px) and (max-width:1439px) and (max-height:760px){
+@media(min-width:1000px) and (max-width:1199px) and (max-height:760px){
  html body #app > .contact-access > .container{gap:7px 12px!important}
  html body #app > .contact-access > .container > .contact-map,
  html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:155px!important}
@@ -187,7 +187,7 @@ html body #app .cocon-inquiry .inquiry-challenge:not(:empty){overflow:visible}
 @media(min-width:1000px) and (max-height:900px){
  html body #app > .contact-access > .container > .contact-map,html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:155px!important}
 }
-@media(min-width:1440px) and (max-height:900px){
+@media(min-width:1200px){
  html body #app > .contact-access > .container > .contact-map,html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:260px!important}
 }
 @media(max-width:999px){
@@ -209,7 +209,7 @@ html body #app > .contact-access .contact-integrated-title{
  font-weight:normal;line-height:1.2!important;margin:0 0 6px!important;padding:0!important;
  color:inherit;text-align:left!important;letter-spacing:normal!important;
 }
-@media(min-width:1440px) and (max-height:900px){
+@media(min-width:1200px){
  html body #app > .contact-access > .container{
   grid-template-areas:"details map inquiry" "local local local" "review review review";
   grid-template-rows:auto auto auto;
@@ -234,3 +234,30 @@ html body #app .contact-access .cocon-inquiry .inquiry-field :is(input,textarea)
 html body #app .contact-access .cocon-inquiry select option{background:#f5eee4;color:#242424}
 html body :is(a,button):focus-visible{outline-offset:3px}
 @media(forced-colors:active){html body :is(.btn,.button,.care-catalogue-cta,.contact-gold-link,.contact-quick-links a,.inquiry-send,#cocon-mobile-book a){forced-color-adjust:auto}}
+
+/* Three columns on desktop, independent of screen height. The common footer is untouched. */
+@media(min-width:1200px){
+ html body #app > .contact-access > .container{
+  grid-template-columns:minmax(0, .92fr) minmax(0,1fr) minmax(0,1.32fr)!important;
+  grid-template-areas:"details map inquiry" "local local local" "review review review";
+  grid-template-rows:auto auto auto;align-items:stretch!important;
+ }
+ html body #app > .contact-access > .container > .contact-unified{
+  grid-template-columns:minmax(0,1fr)!important;align-self:stretch!important;min-width:0!important;
+ }
+ html body #app > .contact-access .contact-visit{border-left:0!important;border-top:1px solid rgba(223,185,142,.22)}
+ html body #app > .contact-access > .container > .contact-map,
+ html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:300px!important;align-self:stretch!important;min-width:0!important}
+ html body #app > .contact-access .contact-practical{gap:4px!important}
+ html body #app > .contact-access .contact-practical p{font-size:clamp(12px,.88vw,14px)!important;line-height:1.35!important}
+ html body #app > .contact-access .contact-actions{flex-wrap:wrap!important}
+}
+@media(min-width:1200px) and (max-width:1439px){
+ html body #app > .contact-access > .container{gap:8px 10px!important;width:calc(100% - 32px)!important}
+ html body #app > .contact-access .contact-column:not(.cocon-inquiry){padding:9px 10px!important}
+ html body #app > .contact-access .contact-details{gap:6px!important}
+ html body #app > .contact-access .contact-column .contact-actions{gap:5px!important}
+ html body #app > .contact-access .contact-column .contact-actions a{font-size:12px!important;padding:6px 9px!important;min-height:34px!important}
+ html body #app > .contact-access .contact-column .cocon-social-links{flex-wrap:wrap!important;gap:4px!important}
+ html body #app > .contact-access .contact-column .cocon-social-link{font-size:11px!important;padding:5px 6px!important}
+}
