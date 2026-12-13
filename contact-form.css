@@ -61,3 +61,74 @@ html body #app .cocon-inquiry .inquiry-status{font-size:12px!important;line-heig
  html body #app .cocon-inquiry .inquiry-field textarea{height:80px!important;font-size:16px!important}
  html body #app .cocon-inquiry .inquiry-send{width:100%!important;min-height:44px!important}
 }
+
+/* Adaptation à la surface réellement disponible : largeur ET hauteur du navigateur.
+   Les éléments restent dans le flux, sans masquer le contenu ni réduire la page par zoom. */
+html body #app > .contact-access{padding:clamp(8px,1.3vh,16px) 0!important}
+html body #app > .contact-access > .container{
+ width:calc(100% - clamp(24px,4vw,64px))!important;max-width:1680px!important;
+ gap:clamp(8px,1.3vh,14px) clamp(10px,1.2vw,20px)!important;
+}
+html body #app > .contact-access > .container > .contact-map,
+html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:clamp(158px,25vh,320px)!important}
+html body #app > .contact-access > .container > .contact-unified{align-self:start!important}
+html body #app > .contact-access .contact-local{font-size:12px!important;line-height:1.45!important}
+html body #app > .contact-access .review-feature-inner{padding:9px 16px!important;min-height:0!important}
+html body #app > .contact-access .review-feature-copy h2{font-size:clamp(19px,1.6vw,25px)!important;line-height:1.2!important;margin:2px 0!important}
+html body #app > .contact-access .review-feature-button{min-height:38px!important;padding:7px 12px!important}
+html body #app > .contact-access + .cta{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading booking" "description booking";
+ align-items:center!important;text-align:left!important;column-gap:20px;row-gap:4px;
+ box-sizing:border-box;min-height:0!important;height:auto!important;padding:12px clamp(18px,4vw,64px)!important;
+ border-top:1px solid rgba(223,185,142,.2);
+}
+html body #app > .contact-access + .cta > .eyebrow{display:none!important}
+html body #app > .contact-access + .cta > h2{grid-area:heading;font-size:clamp(21px,2vw,29px)!important;line-height:1.15!important;margin:0!important;max-width:none!important}
+html body #app > .contact-access + .cta > p{grid-area:description;font-size:13px!important;line-height:1.4!important;margin:0!important;max-width:none!important}
+html body #app > .contact-access + .cta > .btn{grid-area:booking;justify-self:end;min-height:38px!important;padding:8px 16px!important;margin:0!important;white-space:nowrap}
+.contact-quick-links{display:none!important}
+@media(min-width:1440px) and (max-height:900px){
+ html body #app > .contact-access > .container{
+  grid-template-columns:minmax(285px,.92fr) minmax(280px,1fr) minmax(400px,1.32fr)!important;
+  grid-template-areas:"heading heading heading" "details map inquiry" "local local local" "review review";
+  grid-template-rows:auto auto auto auto;align-items:start!important;
+ }
+ html body #app > .contact-access > .container > .contact-unified{grid-template-columns:minmax(0,1fr)!important}
+ html body #app > .contact-access .contact-visit{border-left:0!important;border-top:1px solid rgba(223,185,142,.22)}
+ html body #app > .contact-access > .container > .contact-map{align-self:stretch!important;min-height:300px!important}
+ html body #app > .contact-access > .container > .contact-map > .map-wrap{height:100%!important;min-height:300px!important}
+}
+@media(min-width:1000px) and (max-width:1439px) and (max-height:760px){
+ html body #app > .contact-access > .container{gap:7px 12px!important}
+ html body #app > .contact-access > .container > .contact-map,
+ html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:155px!important}
+ html body #app > .contact-access .contact-column:not(.cocon-inquiry){padding:9px 12px!important}
+ html body #app > .contact-access .contact-practical{gap:4px!important}
+ html body #app > .contact-access .contact-practical p{font-size:12px!important;line-height:1.35!important}
+ html body #app > .contact-access .contact-local h2{font-size:19px!important;margin:2px 0 4px!important}
+ html body #app > .contact-access .review-feature-inner{padding:7px 12px!important}
+ html body #app > .contact-access + .cta{padding:9px clamp(18px,3vw,48px)!important}
+}
+@media(max-width:999px){
+ html body #app > .contact-access > .container{
+  grid-template-areas:"heading" "quick" "details" "map" "inquiry" "local" "review";
+  width:calc(100% - 24px)!important;gap:12px!important;
+ }
+ html body #app > .contact-access > .container > .contact-map,
+ html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:230px!important}
+ html body #app .contact-quick-links{grid-area:quick;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ html body #app .contact-quick-links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:7px 5px;color:#f5eee4;background:#344043;border:1px solid rgba(223,185,142,.55);border-radius:5px;font:600 12px/1.3 Arial,sans-serif;text-decoration:none}
+ html body #app #cocon-inquiry,html body #app #cocon-contact-map{scroll-margin-top:100px}
+ html body #app > .contact-access + .cta{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "description" "booking";text-align:center!important;row-gap:8px;padding:14px 16px!important}
+ html body #app > .contact-access + .cta > .btn{justify-self:center;min-height:44px!important}
+}
+@media(min-width:360px) and (max-width:600px){
+ html body #app .cocon-inquiry .inquiry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ html body #app .cocon-inquiry .inquiry-field:has(select){grid-column:1/-1}
+ html body #app .cocon-inquiry .inquiry-field>span{font-size:12px;line-height:1.35}
+}
+@media(max-width:600px){
+ html body #app > .contact-access > .container > .cocon-inquiry{padding:14px 12px!important}
+ html body #app .cocon-inquiry .inquiry-field :is(input,select){min-height:44px!important;height:44px!important}
+ html body #app .cocon-inquiry .inquiry-privacy{font-size:12px!important}
+}
