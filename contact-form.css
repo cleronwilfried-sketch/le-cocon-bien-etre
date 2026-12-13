@@ -215,3 +215,26 @@ html body #app .cocon-inquiry .inquiry-challenge:not(:empty){overflow:visible}
  html body #app > .contact-access > .container > .sectiontop h1{font-size:24px!important}
  html body #app > .contact-access > .container > .sectiontop > .eyebrow{font-size:9px!important}
 }
+
+/* Titre de page intégré à la colonne des coordonnées, sans bandeau redondant. */
+html body #app > .contact-access > .container{
+ grid-template-areas:"details inquiry" "map inquiry" "local local" "review review";
+ grid-template-rows:auto 1fr auto auto;
+}
+html body #app > .contact-access .contact-integrated-title{
+ font-family:inherit;font-size:clamp(20px,1.5vw,24px)!important;
+ font-weight:normal;line-height:1.2!important;margin:0 0 6px!important;padding:0!important;
+ color:inherit;text-align:left!important;letter-spacing:normal!important;
+}
+@media(min-width:1440px) and (max-height:900px){
+ html body #app > .contact-access > .container{
+  grid-template-areas:"details map inquiry" "local local local" "review review review";
+  grid-template-rows:auto auto auto;
+ }
+}
+@media(max-width:999px){
+ html body #app > .contact-access > .container{
+  grid-template-areas:"quick" "details" "map" "inquiry" "local" "review";
+  grid-template-rows:auto;
+ }
+}
