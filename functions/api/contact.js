@@ -10,9 +10,7 @@ function validate(data){
  if(!clean.phone&&!clean.email||clean.method==="phone"&&!clean.phone||clean.method==="email"&&!clean.email)return null;
  return clean;
 }
-// Désactivé sur demande du propriétaire le 13 décembre 2026. Ne réactiver que sur demande explicite.
-const CONTACT_FORM_OWNER_ENABLED=false;
-function configured(env){return CONTACT_FORM_OWNER_ENABLED&&env.CONTACT_ENABLED==="true"&&/^[a-f0-9]{32}$/i.test(env.CONTACT_ACCOUNT_ID||"")&&!!env.CONTACT_EMAIL_TOKEN&&!!env.CONTACT_FROM&&!!env.CONTACT_TURNSTILE_SITE_KEY&&!!env.CONTACT_TURNSTILE_SECRET}
+function configured(env){return env.CONTACT_ENABLED==="true"&&/^[a-f0-9]{32}$/i.test(env.CONTACT_ACCOUNT_ID||"")&&!!env.CONTACT_EMAIL_TOKEN&&!!env.CONTACT_FROM&&!!env.CONTACT_TURNSTILE_SITE_KEY&&!!env.CONTACT_TURNSTILE_SECRET}
 function json(value,status=200){return new Response(JSON.stringify(value),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}})}
 async function boundedJSON(request){const reader=request.body?.getReader();if(!reader)throw Error("body");const chunks=[];let total=0;try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>12000){await reader.cancel();throw Error("size")}chunks.push(value)}const bytes=new Uint8Array(total);let n=0;for(const c of chunks){bytes.set(c,n);n+=c.length}return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))}finally{reader.releaseLock()}}
 export async function onRequest({request,env}){
