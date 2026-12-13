@@ -133,20 +133,8 @@ html body #app > .contact-access + .cta > .btn{grid-area:booking;justify-self:en
  html body #app .cocon-inquiry .inquiry-privacy{font-size:12px!important}
 }
 
-/* Contact : pied compact, mêmes éléments et liens que le pied commun. */
+/* Ajustements de hauteur du contenu de Contact ; pied commun inchangé. */
 @media(min-width:1000px){
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer{padding:10px 4% 9px!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot{max-width:1680px!important;gap:6px!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot>div:first-child:has(.cocon-footer-logo){display:grid!important;grid-template-columns:110px minmax(145px,1fr) minmax(265px,1.55fr) minmax(130px,1fr);grid-template-areas:"logo address actions social" "logo note note note";align-items:center;gap:0 12px;text-align:left!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot>div:first-child>strong{grid-area:logo}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot>div:first-child>strong::after{display:none!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .footer-address{grid-area:address;margin:0!important;font-size:12px!important;line-height:1.55!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer [data-footer-booking]{grid-area:actions;margin:0 auto!important;gap:5px!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .footer-social-links{grid-area:social;margin:0!important;gap:3px 8px!important;flex-wrap:wrap!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .footer-social-link{min-height:26px!important;font-size:11px!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer #footer-note{grid-area:note;margin:2px 0!important;font-size:10px!important;line-height:1.3!important;text-align:center}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .footer-links{max-width:none!important;margin:0!important;padding:7px 0 0!important;gap:5px 12px!important;line-height:1.3!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .footer-seo-links{max-width:none!important;margin:5px auto 0!important;gap:4px 12px!important;line-height:1.3!important}
 html body #app > .contact-access .contact-local{padding:0!important}
 html body #app > .contact-access .contact-local h2{font-size:20px!important;margin:0 0 3px!important}
 html body #app > .contact-access .contact-local p{margin:2px 0!important}
@@ -165,12 +153,7 @@ html body #app .cocon-inquiry .inquiry-intro{margin:0 auto 6px!important}
 html body #app .cocon-inquiry .inquiry-send{margin:6px auto 0!important}
 html body #app .cocon-inquiry .inquiry-privacy,html body #app .cocon-inquiry .inquiry-status{margin:4px auto 0!important}
 }
-@media(max-width:999px){
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer{padding:20px 4% 16px!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot{gap:10px!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .foot>div:first-child>strong{max-width:150px!important;margin:0 auto!important}
-html body[data-app-route="contact-et-acces"] footer.cocon-common-footer .footer-links{padding-top:12px!important;gap:7px 12px!important}
-}
+
 
 /* Contact : en-tête sur une ligne, priorité au formulaire et à la carte.
    La page reste défilable si la fenêtre ou une traduction nécessite plus de place. */
