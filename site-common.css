@@ -160,3 +160,17 @@ html body footer.cocon-common-footer [data-footer-booking] > a[data-seasonal-gif
   text-align:center;
 }
 @media(max-width:480px){html body footer.cocon-common-footer [data-footer-booking] > a[data-seasonal-gift] {font-size:10px!important;letter-spacing:.09em!important;}}
+
+/* Contrastes par famille de boutons, identiques à toutes les largeurs.
+   Ne pas appliquer une couleur de texte seule à un fond non défini. */
+html body :is(.btn,.button,.book,.care-catalogue-cta,.contact-gold-link,.review-feature-button,.cocon-social-link,.pagesjaunes-link,.save-contact-btn,.contact-quick-links a,.cocon-map-choice,#cocon-consent button,#cocon-mobile-book a,footer [data-footer-booking] > a,.inquiry-send,.gift-help-toggle,.cocon-product-preview){-webkit-text-fill-color:currentColor!important}
+html body :is(#cocon-mobile-book a,footer [data-footer-booking] > a[href*="planity.com"],.review-feature-button,.cocon-inquiry .inquiry-send){color:#242424!important;background:#dfb98e!important;text-shadow:none!important;-webkit-text-fill-color:#242424!important}
+html body :is(#cocon-mobile-book a,footer [data-footer-booking] > a[href*="planity.com"],.review-feature-button,.cocon-inquiry .inquiry-send):is(:hover,:focus-visible,:active){background:#f3d4aa!important;color:#242424!important;-webkit-text-fill-color:#242424!important}
+html body #app .contact-access :is(.contact-gold-link,.contact-visit .btn,.contact-quick-links a,.cocon-social-link,.pagesjaunes-link,.cocon-map-choice),html body #cocon-consent button,html body .cocon-map-choice{background:#344043!important;color:#f5eee4!important;-webkit-text-fill-color:#f5eee4!important;border-color:#bda17c!important;text-shadow:none!important}
+html body #app .contact-access :is(.contact-gold-link,.contact-visit .btn,.contact-quick-links a,.cocon-social-link,.pagesjaunes-link,.cocon-map-choice):is(:hover,:focus-visible,:active),html body #cocon-consent button:is(:hover,:focus-visible,:active),html body .cocon-map-choice:is(:hover,:focus-visible,:active){background:#dfb98e!important;color:#242424!important;-webkit-text-fill-color:#242424!important}
+html body #app .contact-access .cocon-inquiry .inquiry-send:disabled{background:#82776a!important;color:#211e1a!important;-webkit-text-fill-color:#211e1a!important;opacity:1!important;cursor:not-allowed}
+html body #app .contact-access .cocon-inquiry .inquiry-field :is(input,select,textarea){background:#f5eee4!important;color:#242424!important;-webkit-text-fill-color:#242424!important}
+html body #app .contact-access .cocon-inquiry .inquiry-field :is(input,textarea)::placeholder{color:#655f57!important}
+html body #app .contact-access .cocon-inquiry select option{background:#f5eee4;color:#242424}
+html body :is(a,button):focus-visible{outline-offset:3px}
+@media(forced-colors:active){html body :is(.btn,.button,.care-catalogue-cta,.contact-gold-link,.contact-quick-links a,.inquiry-send,#cocon-mobile-book a){forced-color-adjust:auto}}

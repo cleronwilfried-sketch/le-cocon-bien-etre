@@ -212,7 +212,7 @@ html body a.cocon-gift-animated:not(.hero-home a) .christmas-stars-right i:nth-c
 html body footer [data-footer-booking] > a[href*="planity.com"],
 html body #cocon-mobile-book a,
 html body a.care-catalogue-cta,
-html body #app a.btn:not(.btn-ghost):not(.cocon-gift-animated):not(.christmas-gift-cta):not(.gift-option-cta):not(.btn-outline):not(.btn-secondary):not(.btn-light) {
+html body #app a.btn:not(:where(.btn-ghost,.cocon-gift-animated,.christmas-gift-cta,.gift-option-cta,.btn-outline,.btn-secondary,.btn-light,.contact-visit .btn,.duo-experience .btn)) {
  color:#242424!important;
  -webkit-text-fill-color:#242424!important;
  text-shadow:none!important;

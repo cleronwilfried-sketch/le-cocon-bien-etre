@@ -1683,7 +1683,7 @@ html body #app .hero-home .actions .btn-ghost:not(:where(.christmas-gift-cta,.co
  background:#4a5658!important;color:#fbf7f1!important;
 }
 html body #app .split:not(.home-lower .split) .btn-ghost:not(:where(.christmas-gift-cta,.cocon-gift-animated,.gift-option-cta)) {
- color:#242424!important;border-color:#795b3e!important;
+ background:#dfb98e!important;color:#242424!important;border-color:#795b3e!important;
 }
 html body #app .split:not(.home-lower .split) .btn-ghost:not(:where(.christmas-gift-cta,.cocon-gift-animated,.gift-option-cta)):is(:hover,:focus-visible,:active) {
  background:#dfb98e!important;color:#242424!important;
