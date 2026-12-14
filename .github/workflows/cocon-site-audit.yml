@@ -31,6 +31,15 @@ jobs:
           class Handler(SimpleHTTPRequestHandler):
               def do_GET(self):
                   path = urlsplit(self.path).path
+                  # The static test server has no Cloudflare Worker. Test the live GET separately.
+                  if path == '/api/contact':
+                      data = b'{"enabled":false}'
+                      self.send_response(200)
+                      self.send_header('Content-Type', 'application/json')
+                      self.send_header('Content-Length', str(len(data)))
+                      self.end_headers()
+                      self.wfile.write(data)
+                      return
                   if path != '/' and '.' not in Path(path).name and Path('.' + path + '.html').is_file():
                       self.path = path + '.html'
                   super().do_GET()
@@ -141,6 +150,14 @@ jobs:
               catch(e){record('errors','links',href,e.message);}
             }
             report.live=[];
+            const contactUrl='https://www.lecocon14.com/api/contact';
+            try {
+              const r=await fetch(contactUrl,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(12000)});
+              const config=r.ok?await r.json():null;
+              const enabled=config?.enabled===true && typeof config.siteKey==='string' && !!config.siteKey;
+              report.live.push({url:contactUrl,status:r.status,enabled});
+              if(!enabled)record('errors','live',contactUrl,'Contact configuration unavailable, HTTP '+r.status);
+            } catch(e){record('errors','live',contactUrl,e.message);}
             for(const url of ['http://lecocon14.com/','https://www.lecocon14.com/','https://www.lecocon14.com/robots.txt','https://www.lecocon14.com/sitemap.xml']){
               try{const t=Date.now();const r=await fetch(url,{signal:AbortSignal.timeout(12000)});report.live.push({url,finalUrl:r.url,status:r.status,elapsedMs:Date.now()-t,headers:Object.fromEntries(['strict-transport-security','x-content-type-options','referrer-policy','content-security-policy','cache-control'].map(k=>[k,r.headers.get(k)]))});await r.body?.cancel();if(!r.ok||!r.url.startsWith('https:'))record('warnings','live',url,'HTTP '+r.status+' '+r.url);}
               catch(e){record('warnings','live',url,e.message);}
