@@ -184,3 +184,12 @@ html body :is(a,button):focus-visible{outline-offset:3px}
   html:not(:lang(fr)) body #app .hero .copy {min-width:0;overflow-wrap:anywhere}
   html:not(:lang(fr)) body #app :is(.hero .copy h1,.info-card h2,.legal-page h1,.legal-panel h2,.avis-opening h1,.testimonials-heading h2) {overflow-wrap:anywhere;hyphens:auto}
 }
+
+/* Le lien Nos cures conserve un menu PC compact ; réservation conservée sur mobile. */
+@media (min-width:1101px){html body header.nav #links a.cocon-booking,html body header.nav #links a[href*="planity.com"]{display:none!important}html body header.nav #links a[href="/contact-et-acces"]{font-weight:600} }
+.cures-home-promo{padding:0 4.5% 32px}
+.cures-home-promo-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px clamp(18px,4vw,48px);max-width:1180px;margin:0 auto;border:1px solid rgba(223,185,142,.35);background:#253234;border-radius:var(--cocon-ui-radius,16px)}
+.cures-home-promo h2{color:#f5eee4;font:400 clamp(24px,3vw,34px)/1.2 Georgia,serif;margin:6px 0 8px}
+.cures-home-promo p{color:#d4cbbe;font-size:15px;line-height:1.55;margin:0}
+.cures-home-promo a.btn{flex-shrink:0;text-align:center;white-space:normal}
+@media(max-width:700px){.cures-home-promo-inner{display:grid;grid-template-columns:1fr;text-align:center;gap:16px}.cures-home-promo{padding-bottom:24px}.cures-home-promo a.btn{justify-self:center;max-width:100%}}
