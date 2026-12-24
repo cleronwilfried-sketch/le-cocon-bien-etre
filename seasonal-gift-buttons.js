@@ -18,7 +18,7 @@ export function giftSeasonActive(now = new Date()) {
   const day = parisDate(now);
   return day >= GIFT_CHRISTMAS_START && day < GIFT_CHRISTMAS_END;
 }
-const oldGenericGiftLabels = ["Acheter une carte cadeau","Buy a gift card","Comprar una tarjeta regalo","Einen Gutschein kaufen","Acquista una carta regalo","Koop een cadeaubon","Купить подарочный сертификат","购买礼品卡","ギフトカードを購入","Acheter une carte cadeau pour Noël","Acheter une carte cadeaupour Noël"];
+const oldGenericGiftLabels = ["Offrir une carte cadeaupour Noël","Gutschein verschenken","Подарить сертификат","Acheter une carte cadeau","Buy a gift card","Comprar una tarjeta regalo","Einen Gutschein kaufen","Acquista una carta regalo","Koop een cadeaubon","Купить подарочный сертификат","购买礼品卡","ギフトカードを購入","Acheter une carte cadeau pour Noël","Acheter une carte cadeaupour Noël"];
 const normalizeGift = value => String(value || '').normalize('NFC').replace(/\s+/g,' ').trim().toLocaleLowerCase();
 const genericGiftLabels = new Set([...Object.values(giftLabels).flat(),...oldGenericGiftLabels].map(normalizeGift));
 let currentGiftLang = 'fr', giftTimer, giftWatching = false;
@@ -30,9 +30,10 @@ function isGenericGiftLink(link) {
   const text = normalizeGift(label.textContent);
   return link.hasAttribute('data-seasonal-gift') || link.hasAttribute('data-gift-synced') || genericGiftLabels.has(text);
 }
-function syncGenericGiftButtons(lang) {
+export function giftLabel(lang, now = new Date()) {return (giftLabels[lang] || giftLabels.fr)[Number(giftSeasonActive(now))];}
+export function syncGenericGiftButtons(lang) {
   const festive = giftSeasonActive();
-  const text = (giftLabels[lang] || giftLabels.fr)[Number(festive)];
+  const text = giftLabel(lang);
   for (const link of document.querySelectorAll('a[href]')) {
     if (!isGenericGiftLink(link)) continue;
     link.setAttribute('data-gift-synced','');
@@ -83,7 +84,7 @@ export function addGiftButton(parent, lang) {
   }
   const christmas = giftSeasonActive();
   const label = link.querySelector('.christmas-gift-label');
-  const text = (giftLabels[lang] || giftLabels.fr)[Number(christmas)];
+  const text = giftLabel(lang);
   if (christmas && lang === 'fr' && (parent.hasAttribute('data-footer-booking') || parent.classList.contains('wellness-hero-actions'))) {
     label.replaceChildren(document.createTextNode('Offrir une carte cadeau'), document.createElement('br'), document.createTextNode('pour Noël'));
   } else {
