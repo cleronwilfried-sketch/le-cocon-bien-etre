@@ -218,3 +218,17 @@ html body #app a.btn:not(:where(.btn-ghost,.cocon-gift-animated,.christmas-gift-
  text-shadow:none!important;
 }
 html body footer [data-footer-booking] > a[href*="planity.com"] {background:#dfb98e!important;opacity:1!important;}
+
+/* Les fiches de soins et les pages à photos s'étendent sur grand écran, sans toucher
+   les pages juridiques, les pages d'avis ni les spécimens des cartes cadeaux. */
+@media(min-width:1101px){
+ html body:is([data-legacy-route="head-spa"],[data-legacy-route="massage-bien-etre"],[data-legacy-route="massage-pierres-chaudes"],[data-legacy-route="massage-huiles"],[data-legacy-route="reflexologie-plantaire"],[data-legacy-route="reflexologie-palmaire"],[data-legacy-route="naturopathie"],[data-legacy-route="entreprises"]) > .hero,
+ html body > .hero:has(.wellness-hero-actions){max-width:clamp(1280px,95vw,1740px)!important}
+ html body:is([data-legacy-route="head-spa"],[data-legacy-route="massage-bien-etre"],[data-legacy-route="massage-pierres-chaudes"],[data-legacy-route="massage-huiles"],[data-legacy-route="reflexologie-plantaire"],[data-legacy-route="reflexologie-palmaire"],[data-legacy-route="naturopathie"],[data-legacy-route="entreprises"]) > .hero .hero-photo,
+ html body > .hero:has(.wellness-hero-actions) .hero-photo{height:clamp(240px,calc(100dvh - 230px),600px)!important;max-height:100%!important;width:100%!important;object-fit:contain!important}
+ html body[data-legacy-route="entreprises"]>main.company-content{max-width:clamp(1180px,94vw,1640px)!important}
+ html body[data-legacy-route="entreprises"] .company-grid img{max-height:clamp(340px,36vh,500px)!important;max-width:100%;height:auto;object-fit:contain}
+}
+@media(min-width:1440px) and (min-height:800px){
+ html body[data-legacy-route="rituels-premium"] .premium-visual figure img{height:clamp(235px,26vh,300px)!important;object-fit:cover}
+}

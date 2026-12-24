@@ -1695,3 +1695,23 @@ html body #app .gift-hero .gift-options > .gift-option .gift-help[open] .gift-he
 html body :is(.btn,.button,.book,.contact-gold-link,.save-contact-btn,.review-feature-button,.cocon-social-link,.care-catalogue-cta,.gift-option-cta,.cocon-product-preview,.catalogue-nav a,.cookie-banner button,.cookie-consent button,#cocon-consent button,#cocon-mobile-book a,footer [data-footer-booking] > a):focus-visible {
  outline:2px solid #fff4dc;outline-offset:3px;box-shadow:0 0 0 5px #242424;
 }
+
+/* Adaptation continue des compositions photographiques : utilise l'espace réellement disponible,
+   préserve le cadrage d'origine et ne change ni les CTA ni les textes. */
+@media(min-width:1101px){
+ html body #app .section>.container:has(>.home-care-families){max-width:clamp(1240px,96vw,1800px)!important;padding-inline:clamp(18px,2vw,32px)}
+ html body #app .planity-catalogue>.container{max-width:clamp(1480px,96vw,1800px)!important}
+ html body :is(#app > .photo-section:first-child,#app > .duo-experience + .photo-section) .salon-grid{max-width:clamp(1220px,94vw,1800px)!important;grid-auto-rows:clamp(245px,18vw,340px)!important}
+ html body #app > .duo-intro,html body #app > .duo-experience{max-width:clamp(1240px,95vw,1700px)!important}
+ html body #app > .duo-intro .hero-img img,html body #app > .duo-experience > img{max-height:clamp(340px,60vh,620px)!important}
+ html body #app > .place-opening{max-width:clamp(1180px,95vw,1700px)!important;padding-inline:clamp(18px,2.4vw,36px)!important}
+ html body #app > .place-opening > .hero-img img{max-height:clamp(340px,calc(100dvh - 270px),640px)!important}
+ html body #app .home-lower{--home-lower-width:clamp(1220px,94vw,1700px)}
+ html body #app .home-lower .salon-grid{max-width:clamp(1220px,94vw,1700px)!important}
+ html body #app .home-lower .salon-grid > button > img,html body #app .home-lower .salon-grid > button:first-child > img{max-height:clamp(325px,26vw,450px)!important}
+ html body #app .home-lower .split{max-width:clamp(1120px,92vw,1580px)!important}
+ html body #app .home-lower .split > img{max-height:clamp(360px,35vh,560px)!important}
+}
+@media(min-width:1600px){
+ html body #app > .contact-access > .container{max-width:clamp(1540px,94vw,1740px)!important}
+}
