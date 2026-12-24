@@ -1,0 +1,47 @@
+/* Nos soins : catalogue visuel épuré validé le 24 décembre. Les descriptifs et tarifs détaillés restent les contenus d'origine. */
+#app .planity-catalogue .container{width:min(calc(100% - clamp(24px,5vw,70px)),1800px)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+#app .planity-catalogue{padding-top:16px!important;padding-bottom:24px!important}
+#app .cocon-catalogue-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+#app .cocon-catalogue-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+#app .cocon-catalogue-title h1{font:400 clamp(30px,2.7vw,39px)/1.1 Georgia,serif;margin:0;color:#fbf6ed}
+#app .cocon-catalogue-count{font-size:13px;font-weight:bold;color:#dfb98e;white-space:nowrap}
+#app .cocon-catalogue-filters{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;margin:0}
+html body #app .cocon-care-filter{padding:6px 12px;background:#303b3d;color:#f4eee6;border:1px solid #6c716a;border-radius:var(--cocon-button-radius,5px)!important;cursor:pointer;font:400 12px/1.4 Arial,sans-serif;white-space:normal}
+html body #app .cocon-care-filter[aria-pressed=true]{background:#dfb98e;color:#242d2f;border-color:#dfb98e;font-weight:bold}
+#app .cocon-catalogue-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+html body #app .cocon-care-tile{background:#303b3d;color:#fbf6ed;border:1px solid #5b635e;border-radius:var(--cocon-button-radius,5px)!important;padding:0;overflow:hidden;text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s;isolation:isolate;width:100%;box-sizing:border-box;font:400 15px/1.48 Arial,sans-serif}
+html body #app .cocon-care-tile[hidden],#app .cocon-care-overlay[hidden]{display:none!important}
+@media(hover:hover) and (pointer:fine){html body #app .cocon-care-tile:hover{border-color:#dfb98e;box-shadow:0 0 0 1px #dfb98e,0 6px 16px #dfb98e26;transform:translateY(-3px)}}
+#app .cocon-care-tile:focus-visible,#app .cocon-care-filter:focus-visible,#app .cocon-care-close:focus-visible{outline:2px solid #ffe3ad;outline-offset:3px}
+#app .cocon-care-photo{display:block;width:100%;height:clamp(106px,10.5vw,220px);overflow:hidden;background:#263032;border-radius:5px 5px 0 0}
+html body #app .cocon-care-photo>img{display:block;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 43%!important;border-radius:0!important}
+html body #app .cocon-care-photo> .premium-photo-grid,html body #app .cocon-care-photo> .reflexology-pair{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;gap:2px!important;overflow:hidden}
+html body #app .cocon-care-photo .premium-photo-pair{display:grid!important;grid-template-columns:1fr 1fr!important;height:100%;min-width:0}
+html body #app .cocon-care-photo .premium-photo-pair>img{height:100%!important;width:100%!important;object-fit:cover!important}
+html body #app .cocon-care-photo .reflexology-pair figure{margin:0!important;height:100%;min-width:0;overflow:hidden}
+html body #app .cocon-care-photo .reflexology-pair figure>img{height:100%!important;width:100%!important;object-fit:cover!important}
+html body #app .cocon-care-photo figcaption,html body #app .cocon-care-photo .premium-photo-pair::after{display:none!important}
+#app .cocon-care-tile-copy{padding:9px 11px 8px;display:flex;flex-direction:column;flex:1;width:100%;min-width:0}
+#app .cocon-care-tile-title{display:block;margin:0;font:400 clamp(18px,1.52vw,28px)/1.07 Georgia,serif;overflow-wrap:anywhere;color:#fbf6ed}
+#app .cocon-care-benefit{margin:4px 0 7px;font-size:11px;color:#d0d5d3;line-height:1.3}
+#app .cocon-care-tariff{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:12px;gap:3px;color:#fbf6ed}
+#app .cocon-care-tariff strong{font:700 clamp(14px,1.3vw,21px)/1.2 Arial,sans-serif;color:#dfb98e;white-space:nowrap}
+#app .cocon-care-more{border-top:1px solid #535d59;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;margin-top:5px;padding-top:5px;color:#d0d5d3;font-size:11px}
+#app .cocon-care-more span:last-child{color:#dfb98e;font-weight:bold}
+#app .cocon-catalogue-note{margin-top:15px;color:#d0d5d3}#app .cocon-catalogue-note p{font-size:13px!important;line-height:1.5;margin:6px 0!important}
+body.cocon-care-open{overflow:hidden}
+html body #app .cocon-care-overlay{position:fixed;inset:0;z-index:90;background:#121919cc;backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:clamp(12px,4vh,36px) 12px}
+html body #app .cocon-care-panel{position:relative;width:min(1020px,100%);background:#303b3d;border:1px solid #dfb98e;border-radius:5px;box-shadow:0 20px 70px #000b;padding:25px;margin:auto 0;min-width:0}
+html body #app .cocon-care-panel>.catalogue-card{display:grid!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;gap:18px;align-items:start;min-width:0;transform:none!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+html body #app .cocon-care-panel>.catalogue-card>.catalogue-photo{height:auto!important;max-height:65vh!important;object-fit:contain!important;aspect-ratio:auto!important;border-radius:5px!important;align-self:start}
+html body #app .cocon-care-panel>.catalogue-card>:is(.premium-photo-grid,.reflexology-pair){aspect-ratio:1/1!important;max-height:none!important}
+html body #app .cocon-care-panel>.catalogue-card>.catalogue-body{padding:0 9px!important;border:0!important;display:flex;flex-direction:column}
+#app .cocon-care-panel .catalogue-body h2{font-size:clamp(24px,3vw,38px);line-height:1.13;overflow-wrap:anywhere}
+#app .cocon-care-panel .catalogue-body>p{font-size:15px;line-height:1.5}
+#app .cocon-care-panel .catalogue-actions{margin-top:10px!important;padding-bottom:0!important}
+html body #app .cocon-care-close{position:sticky;top:0;float:right;z-index:3;border:1px solid #dfb98e;border-radius:5px!important;width:38px;height:38px;background:#253031;color:#dfb98e;font:400 26px/1 Arial,sans-serif;cursor:pointer;margin:-12px -12px 0 0;display:grid;place-items:center}
+#app .cocon-care-close:hover{background:#dfb98e;color:#253031}
+@media(max-width:1250px){#app .cocon-catalogue-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){#app .cocon-catalogue-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#app .cocon-care-photo{height:clamp(110px,17vw,160px)}}
+@media(max-width:620px){#app .cocon-catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#app .cocon-care-photo{height:clamp(110px,32vw,200px)}#app .cocon-care-tile-copy{padding:8px}#app .cocon-care-tile-title{font-size:19px}#app .cocon-care-more{font-size:10px}#app .cocon-catalogue-filters{gap:5px}html body #app .cocon-care-filter{font-size:11px;padding:6px 9px}#app .cocon-catalogue-topbar{gap:9px;margin-bottom:10px}#app .cocon-catalogue-title h1{font-size:32px}html body #app .cocon-care-panel{padding:17px}html body #app .cocon-care-panel>.catalogue-card{grid-template-columns:1fr!important;gap:12px}html body #app .cocon-care-panel>.catalogue-card>.catalogue-photo{max-height:240px!important}html body #app .cocon-care-panel>.catalogue-card>.catalogue-body{padding:0!important}}
+@media(prefers-reduced-motion:reduce){html body #app .cocon-care-tile{transition:none!important;transform:none!important}}
