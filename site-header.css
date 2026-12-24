@@ -8,8 +8,8 @@ select{font:inherit}
 .links{display:flex;align-items:center;gap:22px}
 .links a{font:600 11px/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em}
 .links a:hover,.links a.active{color:var(--gold)}
-select{background:#3b4648;color:white;padding:10px;border:1px solid #768082;border-radius:4px;font-size:12px;max-width:95px}
-.hamb{display:none;color:white;background:none;border:1px solid var(--line);border-radius:4px;font-size:24px;padding:3px 10px}
+select{background:#3b4648;color:white;padding:10px;border:1px solid #768082;border-radius:var(--cocon-button-radius,5px);font-size:12px;max-width:95px}
+.hamb{display:none;color:white;background:none;border:1px solid var(--line);border-radius:var(--cocon-button-radius,5px);font-size:24px;padding:3px 10px}
 @media(max-width:980px){.links{gap:12px}
 .links a{font-size:10px}
 }
@@ -153,8 +153,8 @@ footer .foot > div:first-child:has(.cocon-footer-logo){width:100%!important;text
 footer .foot strong:has(.cocon-footer-logo){display:block!important;width:100%!important;text-align:center!important;}
 
 /* Identité visuelle commune : angles doux sur tous les éléments rectangulaires. */
-:root { --cocon-ui-radius:16px; }
-@media(max-width:600px){ :root { --cocon-ui-radius:12px; } }
+:root { --cocon-ui-radius:var(--cocon-button-radius,5px); }
+@media(max-width:600px){ :root { --cocon-ui-radius:var(--cocon-button-radius,5px); } }
 :root { --cocon-button-radius:5px; }
 html body :is(button:not(.photo-step):not(.gift-help-toggle):not(.lightbox-close), input[type="button"],input[type="submit"],input[type="reset"],input:not([type]),input[type="text"],input[type="email"],input[type="tel"],input[type="search"],textarea,select,[role="button"],.btn,.button,.book,.hamb,.review-feature-button,.save-contact-btn,.contact-gold-link,.contact-international,.pagesjaunes-link,.legal-back,.cocon-product-preview,.gift-option-cta,.cocon-social-link,.mini-links a,.catalogue-nav a,.review-entry a,#cocon-mobile-book a,.cookie-banner button,.cookie-consent button,.gift-help-service button,.gift-help-planity-tab) {
   border-radius:var(--cocon-button-radius)!important;
@@ -187,7 +187,7 @@ html body a.cocon-gift-animated:not(.hero-home a){
  position:relative;isolation:isolate;overflow:hidden;display:inline-grid!important;
  grid-template-columns:34px minmax(0,1fr) 34px!important;align-items:center;justify-items:center;gap:8px!important;
  max-width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px!important;
- border:1px solid #dfbd86!important;border-radius:5px!important;
+ border:1px solid #dfbd86!important;border-radius:var(--cocon-button-radius,5px)!important;
  background:linear-gradient(115deg,#314337 0%,#26362f 48%,#3b4134 100%)!important;
  box-shadow:inset 0 0 0 1px rgba(255,238,201,.17),0 0 24px rgba(220,179,112,.22),0 9px 25px rgba(0,0,0,.24);
  color:#f3d28d!important;text-decoration:none!important;text-align:center;white-space:normal!important;
@@ -232,3 +232,10 @@ html body footer [data-footer-booking] > a[href*="planity.com"] {background:#dfb
 @media(min-width:1440px) and (min-height:800px){
  html body[data-legacy-route="rituels-premium"] .premium-visual figure img{height:clamp(235px,26vh,300px)!important;object-fit:cover}
 }
+
+/* Le Cocon — référence unique : arrondi 5 px du CTA cadeau d'accueil. */
+:root {--cocon-button-radius:5px;--cocon-ui-radius:var(--cocon-button-radius);--cocon-photo-radius:var(--cocon-button-radius);}
+html body :is(.panel,.cure-offer,.cure-conditions,.cure-booking-instructions,.cure-booking-path,.cure-details,.cure-local-towns,.catalogue-cure,.home-care-families>a,.care-catalogue-cta,.contact-form,.gift-help-planity,.premium-visual,.product-zoom-panel){border-radius:var(--cocon-button-radius)!important}
+html body :is(.hero-photo,.hero-visual,.cure-photos,.cure-photos img,.detail-image,.detail-image img,.company-grid img,.premium-visual img,.premium-hero img,.premium-photo-grid,.reflexology-pair){border-radius:var(--cocon-button-radius)!important}
+html body :is(.premium-photo-grid,.reflexology-pair,.cure-photos){overflow:hidden}
+/* Les logos, QR, pictogrammes circulaires et les raccords internes des diptyques gardent leurs formes. */

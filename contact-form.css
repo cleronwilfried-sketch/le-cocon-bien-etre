@@ -12,7 +12,7 @@ html body #app > .contact-access > .container > .contact-map > .map-wrap{positio
 html body #app > .contact-access .contact-map iframe:not([hidden]){display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important}
 html body #app > .contact-access .contact-map iframe[hidden],html body #app > .contact-access .contact-map .cocon-map-choice[hidden]{display:none!important}
 html body #app > .contact-access .contact-map .cocon-map-choice:not([hidden]){position:relative;z-index:1;margin:12px auto!important;max-width:90%;width:auto!important}
-html body #app > .contact-access > .container > .cocon-inquiry{grid-area:inquiry;align-self:stretch!important;box-sizing:border-box;min-width:0;margin:0!important;padding:14px 18px!important;background:linear-gradient(135deg,#303b3d,#293335);border:1px solid rgba(223,185,142,.3);border-radius:8px}
+html body #app > .contact-access > .container > .cocon-inquiry{grid-area:inquiry;align-self:stretch!important;box-sizing:border-box;min-width:0;margin:0!important;padding:14px 18px!important;background:linear-gradient(135deg,#303b3d,#293335);border:1px solid rgba(223,185,142,.3);border-radius:var(--cocon-button-radius,5px)}
 html body #app > .contact-access > .container > .contact-local{grid-area:local;max-width:100%;margin:0!important;padding:3px 0}
 html body #app > .contact-access .contact-local h2{font-size:clamp(19px,1.7vw,25px)!important;line-height:1.2!important;margin:4px 0 7px!important}
 html body #app > .contact-access .contact-local p{margin:4px 0!important}
@@ -25,7 +25,7 @@ html body #app .cocon-inquiry .inquiry-intro{font-size:13px!important;line-heigh
 .cocon-inquiry .inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;align-items:end}
 .cocon-inquiry .inquiry-field{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-width:0;font:inherit}
 .cocon-inquiry .inquiry-field>span{font-size:12px;line-height:1.3}
-html body #app .cocon-inquiry .inquiry-field :is(input,select,textarea){display:block!important;font:13px/1.35 Arial,sans-serif!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;background:#f5eee4!important;color:#242d2f!important;border:1px solid #bba78d!important;border-radius:5px!important;padding:6px 9px!important;margin:0!important}
+html body #app .cocon-inquiry .inquiry-field :is(input,select,textarea){display:block!important;font:13px/1.35 Arial,sans-serif!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;background:#f5eee4!important;color:#242d2f!important;border:1px solid #bba78d!important;border-radius:var(--cocon-button-radius,5px)!important;padding:6px 9px!important;margin:0!important}
 html body #app .cocon-inquiry .inquiry-field :is(input,select){height:34px!important;min-height:34px!important}
 html body #app .cocon-inquiry .inquiry-field select{appearance:auto!important;text-overflow:ellipsis}
 html body #app .cocon-inquiry .inquiry-field :is(input,select,textarea):focus{outline:2px solid #dfb98e;outline-offset:2px}
@@ -117,7 +117,7 @@ html body #app > .contact-access + .cta > .btn{grid-area:booking;justify-self:en
  html body #app > .contact-access > .container > .contact-map,
  html body #app > .contact-access > .container > .contact-map > .map-wrap{min-height:230px!important}
  html body #app .contact-quick-links{grid-area:quick;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- html body #app .contact-quick-links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:7px 5px;color:#f5eee4;background:#344043;border:1px solid rgba(223,185,142,.55);border-radius:5px;font:600 12px/1.3 Arial,sans-serif;text-decoration:none}
+ html body #app .contact-quick-links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:7px 5px;color:#f5eee4;background:#344043;border:1px solid rgba(223,185,142,.55);border-radius:var(--cocon-button-radius,5px);font:600 12px/1.3 Arial,sans-serif;text-decoration:none}
  html body #app #cocon-inquiry,html body #app #cocon-contact-map{scroll-margin-top:100px}
  html body #app > .contact-access + .cta{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "description" "booking";text-align:center!important;row-gap:8px;padding:14px 16px!important}
  html body #app > .contact-access + .cta > .btn{justify-self:center;min-height:44px!important}
