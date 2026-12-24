@@ -1,13 +1,13 @@
 const giftLabels = {
-  fr: ['Acheter une carte cadeau', 'Acheter une carte cadeau pour Noël'],
-  en: ['Buy a gift card', 'Buy a Christmas gift card'],
-  es: ['Comprar una tarjeta regalo', 'Comprar una tarjeta regalo para Navidad'],
-  de: ['Einen Gutschein kaufen', 'Einen Weihnachtsgutschein kaufen'],
-  it: ['Acquista una carta regalo', 'Acquista una carta regalo per Natale'],
-  nl: ['Koop een cadeaubon', 'Koop een cadeaubon voor Kerstmis'],
-  ru: ['Купить подарочный сертификат', 'Купить подарочный сертификат на Рождество'],
-  zh: ['购买礼品卡', '购买圣诞礼品卡'],
-  ja: ['ギフトカードを購入', 'クリスマスギフトカードを購入']
+  fr: ['Acheter une carte cadeau', 'Offrir une carte cadeau pour Noël'],
+  en: ['Buy a gift card', 'Give a Christmas gift card'],
+  es: ['Comprar una tarjeta regalo', 'Regalar una tarjeta regalo por Navidad'],
+  de: ['Einen Gutschein kaufen', 'Weihnachtsgutschein verschenken'],
+  it: ['Acquista una carta regalo', 'Regala una carta regalo per Natale'],
+  nl: ['Koop een cadeaubon', 'Geef een kerstcadeaubon'],
+  ru: ['Купить подарочный сертификат', 'Подарить подарочную карту на Рождество'],
+  zh: ['购买礼品卡', '赠送圣诞礼品卡'],
+  ja: ['ギフトカードを購入', 'クリスマスギフトカードを贈る']
 };
 
 function stars(side, count) {
@@ -35,7 +35,7 @@ export function addGiftButton(parent, lang) {
   const label = link.querySelector('.christmas-gift-label');
   const text = (giftLabels[lang] || giftLabels.fr)[Number(christmas)];
   if (christmas && lang === 'fr' && (parent.hasAttribute('data-footer-booking') || parent.classList.contains('wellness-hero-actions'))) {
-    label.replaceChildren(document.createTextNode('Acheter une carte cadeau'), document.createElement('br'), document.createTextNode('pour Noël'));
+    label.replaceChildren(document.createTextNode('Offrir une carte cadeau'), document.createElement('br'), document.createTextNode('pour Noël'));
   } else {
     label.textContent = text;
   }
