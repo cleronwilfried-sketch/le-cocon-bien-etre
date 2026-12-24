@@ -1,14 +1,65 @@
 const giftLabels = {
-  fr: ['Acheter une carte cadeau', 'Offrir une carte cadeau pour Noël'],
-  en: ['Buy a gift card', 'Give a Christmas gift card'],
-  es: ['Comprar una tarjeta regalo', 'Regalar una tarjeta regalo por Navidad'],
-  de: ['Einen Gutschein kaufen', 'Weihnachtsgutschein verschenken'],
-  it: ['Acquista una carta regalo', 'Regala una carta regalo per Natale'],
-  nl: ['Koop een cadeaubon', 'Geef een kerstcadeaubon'],
-  ru: ['Купить подарочный сертификат', 'Подарить подарочную карту на Рождество'],
-  zh: ['购买礼品卡', '赠送圣诞礼品卡'],
-  ja: ['ギフトカードを購入', 'クリスマスギフトカードを贈る']
+  fr: ['Offrir une carte cadeau', 'Offrir une carte cadeau pour Noël'],
+  en: ['Give a gift card', 'Give a Christmas gift card'],
+  es: ['Regalar una tarjeta regalo', 'Regalar una tarjeta regalo por Navidad'],
+  de: ['Einen Gutschein verschenken', 'Weihnachtsgutschein verschenken'],
+  it: ['Regala una carta regalo', 'Regala una carta regalo per Natale'],
+  nl: ['Geef een cadeaubon', 'Geef een kerstcadeaubon'],
+  ru: ['Подарить подарочную карту', 'Подарить подарочную карту на Рождество'],
+  zh: ['赠送礼品卡', '赠送圣诞礼品卡'],
+  ja: ['ギフトカードを贈る', 'クリスマスギフトカードを贈る']
 };
+
+// Point unique de gestion des libellés génériques des cartes cadeaux.
+const GIFT_CHRISTMAS_START = '2026-11-27';
+const GIFT_CHRISTMAS_END = '2026-12-27'; // date exclusive, heure de Paris
+const parisDate = (now = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+export function giftSeasonActive(now = new Date()) {
+  const day = parisDate(now);
+  return day >= GIFT_CHRISTMAS_START && day < GIFT_CHRISTMAS_END;
+}
+const oldGenericGiftLabels = ["Acheter une carte cadeau","Buy a gift card","Comprar una tarjeta regalo","Einen Gutschein kaufen","Acquista una carta regalo","Koop een cadeaubon","Купить подарочный сертификат","购买礼品卡","ギフトカードを購入","Acheter une carte cadeau pour Noël","Acheter une carte cadeaupour Noël"];
+const normalizeGift = value => String(value || '').normalize('NFC').replace(/\s+/g,' ').trim().toLocaleLowerCase();
+const genericGiftLabels = new Set([...Object.values(giftLabels).flat(),...oldGenericGiftLabels].map(normalizeGift));
+let currentGiftLang = 'fr', giftTimer, giftWatching = false;
+function isGenericGiftLink(link) {
+  if (link.matches('.gift-option-cta')) return false;
+  const href = link.getAttribute('href') || '';
+  if (!/^(?:https?:\/\/www\.lecocon14\.com)?\/(?:#\/)?cartes-cadeaux(?:[\/?#]|$)/i.test(href)) return false;
+  const label = link.querySelector('.christmas-gift-label') || link;
+  const text = normalizeGift(label.textContent);
+  return link.hasAttribute('data-seasonal-gift') || link.hasAttribute('data-gift-synced') || genericGiftLabels.has(text);
+}
+function syncGenericGiftButtons(lang) {
+  const festive = giftSeasonActive();
+  const text = (giftLabels[lang] || giftLabels.fr)[Number(festive)];
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (!isGenericGiftLink(link)) continue;
+    link.setAttribute('data-gift-synced','');
+    const label = link.querySelector('.christmas-gift-label') || link;
+    const twoLines = festive && lang === 'fr' && (link.closest('[data-footer-booking]') || link.closest('.wellness-hero-actions'));
+    const expected = twoLines ? 'Offrir une carte cadeaupour Noël' : text;
+    if (label.textContent !== expected) {
+      if (twoLines) label.replaceChildren(document.createTextNode('Offrir une carte cadeau'),document.createElement('br'),document.createTextNode('pour Noël'));
+      else label.textContent = text;
+    }
+  }
+}
+function watchGenericGiftButtons(lang) {
+  currentGiftLang=lang;
+  syncGenericGiftButtons(lang);
+  if (!giftWatching) {
+    giftWatching=true;
+    const app=document.querySelector('#app')||document.querySelector('main')||document.body;
+    if(app) new MutationObserver(records=>{
+      if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('a[href]')||n.querySelector('a[href]'))))) syncGenericGiftButtons(currentGiftLang);
+    }).observe(app,{childList:true,subtree:true});
+  }
+  clearTimeout(giftTimer);
+  const end = new Date(GIFT_CHRISTMAS_END+'T00:00:00+01:00').getTime();
+  const delay=end-Date.now();
+  if(delay>0) giftTimer=setTimeout(()=>paintGiftButtons(currentGiftLang),Math.min(delay+100,2147483647));
+}
 
 function stars(side, count) {
   const group = document.createElement('span');
@@ -30,8 +81,7 @@ export function addGiftButton(parent, lang) {
     link.append(stars('left', 4), label, stars('right', 5));
     parent.append(link);
   }
-  const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  const christmas = date >= '2026-11-27' && date < '2027-01-05';
+  const christmas = giftSeasonActive();
   const label = link.querySelector('.christmas-gift-label');
   const text = (giftLabels[lang] || giftLabels.fr)[Number(christmas)];
   if (christmas && lang === 'fr' && (parent.hasAttribute('data-footer-booking') || parent.classList.contains('wellness-hero-actions'))) {
@@ -72,7 +122,7 @@ export function paintGiftButtons(lang) {
     addGiftButton(actions, lang);
   }
   const route = location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname;
-  if (!/^\/head-spa(?:\.html)?\/?$/.test(route)) return;
+  if (!/^\/head-spa(?:\.html)?\/?$/.test(route)) { watchGenericGiftButtons(lang); return; }
   const reserve = document.querySelector('main a[href*="planity.com"], #app a[href*="planity.com"]');
   if (reserve) {
     const parent = reserve.parentElement;
@@ -82,4 +132,5 @@ export function paintGiftButtons(lang) {
     parent.style.gap = '8px';
     addGiftButton(parent, lang);
   }
+  watchGenericGiftButtons(lang);
 }
