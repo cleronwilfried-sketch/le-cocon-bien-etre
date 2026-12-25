@@ -50,3 +50,15 @@ html body #app .cocon-care-close{position:sticky;top:0;float:right;z-index:3;bor
 #app .cocon-care-tile-copy,#app .cocon-care-tile-title,#app .cocon-care-benefit{text-align:left!important;align-self:stretch}
 @media(min-width:621px){html body #app .cocon-care-panel .catalogue-formulas summary{display:grid!important;grid-template-columns:12px minmax(0,1fr) auto!important;grid-template-rows:auto!important;column-gap:7px;row-gap:0;padding:9px 0!important;align-items:baseline}html body #app .cocon-care-panel .catalogue-formulas summary>.catalogue-duration{grid-column:3!important;grid-row:1!important;justify-self:end;white-space:nowrap}html body #app .cocon-care-panel .catalogue-formulas summary>span:first-child{grid-row:1!important;text-wrap:initial}}
 html body #app .cocon-care-panel>.catalogue-card>img.catalogue-photo{border-radius:5px!important}
+
+/* Durée et prix : une ligne, avec une largeur de carte adaptée uniquement si nécessaire. */
+#app .cocon-care-tariff{flex-wrap:nowrap}
+#app .cocon-care-tariff>span{white-space:nowrap}
+@media(max-width:620px){
+ #app .cocon-catalogue-grid{--range-card-min:162px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(var(--range-card-min),calc((100% - 9px)/2))),1fr))}
+ html:lang(en) #app .cocon-catalogue-grid{--range-card-min:171px}
+ html:lang(de) #app .cocon-catalogue-grid{--range-card-min:187px}
+ html:lang(nl) #app .cocon-catalogue-grid{--range-card-min:179px}
+ html:lang(zh) #app .cocon-catalogue-grid{--range-card-min:164px}
+}
+@media(min-width:621px) and (max-width:655px){html:lang(de) #app .cocon-catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
