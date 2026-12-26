@@ -19,7 +19,7 @@ jobs:
       - name: Controle des libelles et dimensions
         shell: bash
         run: |
-          for i in {1..20}; do curl -fsSL 'https://www.lecocon14.com/soins' | grep -q 'site-app.js?v=20261227giftsize' && break; sleep 6; done
+          for i in {1..20}; do curl -fsSL 'https://www.lecocon14.com/soins' | grep -q 'site-app.js?v=20261227giftstable' && break; sleep 6; done
           mkdir -p resultats-cadeaux
           cat > check.cjs <<'JS'
           const {chromium}=require('playwright');
@@ -36,7 +36,7 @@ jobs:
             const p=await ctx.newPage();
             const row={width,route,languages:[],errors:[],geometry:[]};
             const inspect=()=>p.evaluate(()=>[...document.querySelectorAll('a[data-gift-synced],a[data-seasonal-gift]')].filter(e=>e.getAttribute('href')?.includes('cartes-cadeaux')).map(e=>{let r=e.getBoundingClientRect();return {text:(e.querySelector('.christmas-gift-label')||e).textContent.trim(),w:Math.round(r.width*10)/10,h:Math.round(r.height*10)/10,cls:e.className,visible:r.width>0&&r.height>0,href:e.getAttribute('href')}}));
-            const load=async(date)=>{await p.clock.setFixedTime(date);let resp=await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});if(resp?.status()!==200)throw Error('HTTP '+resp?.status());await p.waitForFunction(()=>document.querySelector('a[data-gift-synced]')!==null,{}, {timeout:15000});let refuse=p.getByRole('button',{name:/tout refuser|refuser les cookies|refuser/i}).first();if(await refuse.isVisible())await refuse.click().catch(()=>{});await p.evaluate(()=>document.fonts.ready);};
+            const load=async(date)=>{await p.clock.setFixedTime(date);let resp=await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});if(resp?.status()!==200)throw Error('HTTP '+resp?.status());await p.waitForFunction(()=>document.querySelector('a[data-gift-synced]')!==null,{}, {timeout:15000});let refuse=p.getByRole('button',{name:/tout refuser|refuser les cookies|refuser/i}).first();if(await refuse.isVisible())await refuse.click().catch(()=>{});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);};
             try {
               await load(start); const before=await inspect();
               await load(end); const after=await inspect();
@@ -57,7 +57,7 @@ jobs:
             row.pass=row.errors.length===0&&row.languages.length===9&&row.languages.every(x=>x.ok)&&(!row.specific||row.specific.length>=2);
             rows.push(row);console.log(JSON.stringify(row));await ctx.close();
           }
-          (async()=>{const browser=await chromium.launch();for(const [width,mobile] of [[390,true],[1366,false]]){for(let i=0;i<routes.length;i+=4)await Promise.all(routes.slice(i,i+4).map(route=>check(browser,width,mobile,route)))}await browser.close();fs.writeFileSync('resultats-cadeaux/rapport.json',JSON.stringify(rows,null,2));console.log('RESULTAT',rows.length,rows.filter(r=>r.pass).length,'OK; GEOMETRIE',JSON.stringify(rows.filter(r=>r.geometryChanged?.length).map(r=>[r.width,r.route,r.geometryChanged])));if(rows.some(r=>!r.pass))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
+          (async()=>{const browser=await chromium.launch();for(const [width,mobile] of [[390,true],[1366,false],[320,true],[768,true],[1920,false]]){const paths=[390,1366].includes(width)?routes:['/','/soins','/cures-bien-etre','/bien-etre-a-deux','/cartes-cadeaux','/prendre-soin-de-soi','/head-spa','/rituels-premium'];for(let i=0;i<paths.length;i+=4)await Promise.all(paths.slice(i,i+4).map(route=>check(browser,width,mobile,route)))}await browser.close();fs.writeFileSync('resultats-cadeaux/rapport.json',JSON.stringify(rows,null,2));console.log('RESULTAT',rows.length,rows.filter(r=>r.pass).length,'OK; GEOMETRIE',JSON.stringify(rows.filter(r=>r.geometryChanged?.length).map(r=>[r.width,r.route,r.geometryChanged])));if(rows.some(r=>!r.pass))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node check.cjs
       - name: Rapport et captures
@@ -69,3 +69,5 @@ jobs:
           retention-days: 7
 
 # Recontrole apres la conservation des dimensions
+
+# Recontrole aux tailles 320, 768, 1920
