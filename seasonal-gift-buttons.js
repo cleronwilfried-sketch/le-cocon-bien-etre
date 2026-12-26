@@ -35,7 +35,7 @@ export function giftLabel(lang, now = new Date()) {return (giftLabels[lang] || g
 // Reserve the same intrinsic space as the seasonal wording, without showing it.
 // The visible label and its accessible text remain exactly the neutral label.
 function preserveGiftLabelSize(link, label, lang, festive) {
-  if (label === link || link.closest('.hero-home')) return;
+  if (label === link) return;
   if (festive) {
     label.removeAttribute('data-gift-size-reference');
     link.removeAttribute('data-gift-stable-two-line');
