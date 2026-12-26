@@ -38,6 +38,7 @@ function preserveGiftLabelSize(link, label, lang, festive) {
   if (label === link || link.closest('.hero-home')) return;
   if (festive) {
     label.removeAttribute('data-gift-size-reference');
+    link.removeAttribute('data-gift-stable-two-line');
     return;
   }
   if (!document.getElementById('cocon-gift-stable-size')) {
@@ -45,12 +46,22 @@ function preserveGiftLabelSize(link, label, lang, festive) {
     style.id = 'cocon-gift-stable-size';
     style.textContent = `.christmas-gift-label[data-gift-size-reference]{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:center}
 .christmas-gift-label[data-gift-size-reference]::before{content:attr(data-gift-size-reference);visibility:hidden;grid-area:1/1;white-space:pre-line;min-width:0;pointer-events:none}
-.christmas-gift-label[data-gift-size-reference]>.gift-current-label{grid-area:1/1;min-width:0;align-self:center}`;
+.christmas-gift-label[data-gift-size-reference]>.gift-current-label{grid-area:1/1;min-width:0;align-self:center}
+a[data-gift-stable-two-line]{min-height:48.8px!important}
+@media(max-width:480px){[data-footer-booking] a[data-gift-stable-two-line]{min-height:48px!important}}`;
     document.head.append(style);
   }
-  const reference = lang === 'fr' && (link.closest('[data-footer-booking]') || link.closest('.wellness-hero-actions'))
-    ? 'Offrir une carte cadeau\npour Noël'
-    : (giftLabels[lang] || giftLabels.fr)[1];
+  // The French footer and wellness button previously used the neutral text
+  // on line one. Keep that existing width and measured two-line minimum height.
+  const splitFrench = lang === 'fr' && (link.closest('[data-footer-booking]') || link.closest('.wellness-hero-actions'));
+  if (splitFrench) {
+    link.setAttribute('data-gift-stable-two-line','');
+    label.removeAttribute('data-gift-size-reference');
+    if (label.querySelector(':scope > .gift-current-label')) label.textContent = label.textContent;
+    return;
+  }
+  link.removeAttribute('data-gift-stable-two-line');
+  const reference = (giftLabels[lang] || giftLabels.fr)[1];
   if (label.getAttribute('data-gift-size-reference') !== reference) label.setAttribute('data-gift-size-reference', reference);
   if (!label.querySelector(':scope > .gift-current-label')) {
     const current = document.createElement('span');
