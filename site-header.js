@@ -1,4 +1,4 @@
-import('/site-common.js?v=20261213common1').then(chrome=>chrome.init()).catch(console.error);
+import('/site-common.js?v=20261226routines').then(chrome=>chrome.init()).catch(console.error);
 const consentScript=document.createElement('script');consentScript.src='/site-consent.js?v=20261210meta1';document.head.append(consentScript);
 /* Apply the shared festive gift CTA to action links, not navigation or footer links. */
 function coconDecorateGiftActions(){
