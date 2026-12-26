@@ -19,6 +19,7 @@ jobs:
       - name: Controle des libelles et dimensions
         shell: bash
         run: |
+          for i in {1..20}; do curl -fsSL 'https://www.lecocon14.com/soins' | grep -q 'site-app.js?v=20261227giftsize' && break; sleep 6; done
           mkdir -p resultats-cadeaux
           cat > check.cjs <<'JS'
           const {chromium}=require('playwright');
@@ -66,3 +67,5 @@ jobs:
           name: controle-cartes-cadeaux
           path: resultats-cadeaux/
           retention-days: 7
+
+# Recontrole apres la conservation des dimensions
