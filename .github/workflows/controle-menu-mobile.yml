@@ -1,0 +1,63 @@
+name: Controle du menu public mobile et ordinateur
+on:
+  push:
+    branches: [controle-menu-mobile-20261226]
+    paths: ['.github/workflows/controle-menu-mobile.yml']
+permissions:
+  contents: read
+jobs:
+  verifie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Installer les navigateurs de test
+        run: |
+          npm install playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Verifier le site public sans traceurs
+        shell: bash
+        run: |
+          mkdir -p resultats-menu
+          cat > check.cjs <<'JS'
+          const {chromium,webkit}=require('playwright');
+          const fs=require('fs');
+          const base='https://www.lecocon14.com';
+          const routes=['/','/soins','/cures-bien-etre','/bien-etre-a-deux','/cartes-cadeaux','/le-lieu','/galerie','/prendre-soin-de-soi','/massages-en-entreprise','/contact-et-acces','/head-spa','/massage-bien-etre','/massage-huiles','/massage-pierres-chaudes','/reflexologie-plantaire','/reflexologie-palmaire','/naturopathie','/rituels-premium','/avis','/mentions-legales','/politique-confidentialite','/cookies','/conditions-generales'];
+          const rows=[];
+          const profiles=[['Android',chromium,390,844,true,routes],['Portable',chromium,1366,768,false,routes],['iPhone',webkit,390,844,true,['/','/soins','/cures-bien-etre','/head-spa','/contact-et-acces']],['Compact',chromium,320,568,true,['/','/soins','/cures-bien-etre','/head-spa']]];
+          async function check(profile,engine,width,height,mobile,paths){
+            const browser=await engine.launch();
+            const ctx=await browser.newContext({viewport:{width,height},hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1,locale:'fr-FR',reducedMotion:'reduce'});
+            await ctx.route('**/*',r=>{let u=r.request().url();return u.startsWith(base+'/')||!/^https?:/.test(u)?r.continue():r.abort()});
+            const work=async (route)=>{
+              const p=await ctx.newPage(); const row={profile,route,width,height};
+              try {
+                const resp=await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});
+                row.http=resp?.status(); await p.waitForFunction(()=>document.querySelector('#links a[href="/cures-bien-etre"]')!==null,{},{timeout:10000});
+                // Bloquer les traceurs externes; si bandeau consentement visible, refuser.
+                const refusal=p.getByRole('button',{name:/tout refuser|refuser les cookies|refuser/i}).first();
+                if(await refusal.isVisible())await refusal.click({timeout:4000});
+                if(mobile){await p.locator('#hamb').click({timeout:8000});await p.locator('#links a[href="/cures-bien-etre"]').waitFor({state:'visible',timeout:8000});}
+                await p.waitForFunction(()=>document.querySelector('#links a[href="/cures-bien-etre"]')?.innerText.replace(/\\s+/g,' ').toUpperCase()==='NOS CURES ET ROUTINES',{}, {timeout:8000}).catch(()=>{});
+                const a=p.locator('#links a[href="/cures-bien-etre"]');row.visible=await a.isVisible();row.info=await a.evaluate(e=>{let r=e.getBoundingClientRect();return {text:e.innerText,html:e.innerHTML,rect:{x:r.x,y:r.y,w:r.width,h:r.height},spans:[...e.querySelectorAll('span')].map(s=>({txt:s.innerText,y:s.getBoundingClientRect().y,h:s.getBoundingClientRect().height,display:getComputedStyle(s).display})),viewport:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,expanded:document.querySelector('#hamb')?.getAttribute('aria-expanded')}});
+                row.pass=row.http===200&&row.visible&&row.info.text.trim().replace(/\\s+/g,' ').toUpperCase()==='NOS CURES ET ROUTINES'&&(!mobile||row.info.text.trim().split(/\\n+/).length===2||row.info.spans.length===2&&row.info.spans[1].y>row.info.spans[0].y+3)&&row.info.rect.x>=0&&row.info.rect.x+row.info.rect.w<=width+2;
+                if(route==='/'||route==='/soins'||route==='/cures-bien-etre'||route==='/head-spa'||!row.pass)await p.screenshot({path:'resultats-menu/'+profile+(route==='/'?'-accueil':route.replaceAll('/','-'))+'.png',animations:'disabled'});
+              } catch(e){row.error=String(e);row.pass=false;await p.screenshot({path:'resultats-menu/'+profile+(route==='/'?'-accueil':route.replaceAll('/','-'))+'-erreur.png'}).catch(()=>{})}
+              rows.push(row);console.log(JSON.stringify(row));await p.close();
+            };
+            for(let i=0;i<paths.length;i+=4)await Promise.all(paths.slice(i,i+4).map(work));
+            await browser.close();
+          }
+          (async()=>{for(const p of profiles)await check(...p);fs.writeFileSync('resultats-menu/rapport.json',JSON.stringify(rows,null,2));console.log('RESULTAT',rows.length,rows.filter(r=>r.pass).length,'OK');if(rows.some(r=>!r.pass))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node check.cjs
+      - name: Captures et rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: controle-menu-public
+          path: resultats-menu/
+          retention-days: 7
