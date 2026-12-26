@@ -19,7 +19,7 @@ jobs:
       - name: Controle des libelles et dimensions
         shell: bash
         run: |
-          for i in {1..20}; do curl -fsSL 'https://www.lecocon14.com/soins' | grep -q 'site-app.js?v=20261227giftstable' && break; sleep 6; done
+          for i in {1..20}; do curl -fsSL 'https://www.lecocon14.com/soins' | grep -q 'site-app.js?v=20261227giftfinal' && break; sleep 6; done
           mkdir -p resultats-cadeaux
           cat > check.cjs <<'JS'
           const {chromium}=require('playwright');
@@ -71,3 +71,5 @@ jobs:
 # Recontrole apres la conservation des dimensions
 
 # Recontrole aux tailles 320, 768, 1920
+
+# Recontrole hauteur accueil
