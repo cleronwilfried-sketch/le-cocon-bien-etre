@@ -31,6 +31,35 @@ function isGenericGiftLink(link) {
   return link.hasAttribute('data-seasonal-gift') || link.hasAttribute('data-gift-synced') || genericGiftLabels.has(text);
 }
 export function giftLabel(lang, now = new Date()) {return (giftLabels[lang] || giftLabels.fr)[Number(giftSeasonActive(now))];}
+
+// Reserve the same intrinsic space as the seasonal wording, without showing it.
+// The visible label and its accessible text remain exactly the neutral label.
+function preserveGiftLabelSize(link, label, lang, festive) {
+  if (label === link || link.closest('.hero-home')) return;
+  if (festive) {
+    label.removeAttribute('data-gift-size-reference');
+    return;
+  }
+  if (!document.getElementById('cocon-gift-stable-size')) {
+    const style = document.createElement('style');
+    style.id = 'cocon-gift-stable-size';
+    style.textContent = `.christmas-gift-label[data-gift-size-reference]{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:center}
+.christmas-gift-label[data-gift-size-reference]::before{content:attr(data-gift-size-reference);visibility:hidden;grid-area:1/1;white-space:pre-line;min-width:0;pointer-events:none}
+.christmas-gift-label[data-gift-size-reference]>.gift-current-label{grid-area:1/1;min-width:0;align-self:center}`;
+    document.head.append(style);
+  }
+  const reference = lang === 'fr' && (link.closest('[data-footer-booking]') || link.closest('.wellness-hero-actions'))
+    ? 'Offrir une carte cadeau\npour Noël'
+    : (giftLabels[lang] || giftLabels.fr)[1];
+  if (label.getAttribute('data-gift-size-reference') !== reference) label.setAttribute('data-gift-size-reference', reference);
+  if (!label.querySelector(':scope > .gift-current-label')) {
+    const current = document.createElement('span');
+    current.className = 'gift-current-label';
+    current.textContent = label.textContent;
+    label.replaceChildren(current);
+  }
+}
+
 export function syncGenericGiftButtons(lang) {
   const festive = giftSeasonActive();
   const text = giftLabel(lang);
@@ -44,6 +73,7 @@ export function syncGenericGiftButtons(lang) {
       if (twoLines) label.replaceChildren(document.createTextNode('Offrir une carte cadeau'),document.createElement('br'),document.createTextNode('pour Noël'));
       else label.textContent = text;
     }
+    preserveGiftLabelSize(link, label, lang, festive);
   }
 }
 function watchGenericGiftButtons(lang) {
@@ -53,7 +83,7 @@ function watchGenericGiftButtons(lang) {
     giftWatching=true;
     const app=document.querySelector('#app')||document.querySelector('main')||document.body;
     if(app) new MutationObserver(records=>{
-      if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('a[href]')||n.querySelector('a[href]'))))) syncGenericGiftButtons(currentGiftLang);
+      if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('a[href],.christmas-gift-label')||n.querySelector('a[href],.christmas-gift-label'))))) syncGenericGiftButtons(currentGiftLang);
     }).observe(app,{childList:true,subtree:true});
   }
   clearTimeout(giftTimer);
