@@ -1,4 +1,4 @@
-name: Audit Superpowers public
+name: Audit Superpowers - controle du parcours Premium
 on:
   push:
     branches: [controle-menu-mobile-20261226]
@@ -37,7 +37,7 @@ jobs:
           const { chromium }=require('playwright');
           const fs=require('fs');
           const base='https://www.lecocon14.com';
-          const routes=['/','/soins','/cures-bien-etre','/bien-etre-a-deux','/cartes-cadeaux','/le-lieu','/galerie','/prendre-soin-de-soi','/massages-en-entreprise','/contact-et-acces','/head-spa','/massage-bien-etre','/massage-huiles','/massage-pierres-chaudes','/reflexologie-plantaire','/reflexologie-palmaire','/naturopathie','/rituels-premium','/avis','/mentions-legales','/politique-confidentialite','/cookies','/conditions-generales'];
+          const routes=['/rituels-premium'];
           const langs={fr:'Nos cures et routines',en:'Wellness packages',es:'Bonos bienestar',de:'Wellnesspakete',it:'Pacchetti benessere',nl:'Wellnesspakketten',ru:'Абонементы',zh:'护理套餐',ja:'ウェルネスコース'};
           const gift={fr:'Offrir une carte cadeau',en:'Give a gift card',es:'Regalar una tarjeta regalo',de:'Einen Gutschein verschenken',it:'Regala una carta regalo',nl:'Geef een cadeaubon',ru:'Подарить подарочную карту',zh:'赠送礼品卡',ja:'ギフトカードを贈る'};
           const planity='https://www.planity.com/le-cocon-head-spa-modelage-14130-pont-leveque';
@@ -75,12 +75,24 @@ jobs:
            const refuse=p.getByRole('button',{name:/tout refuser|refuser les cookies|refuser/i}).first();if(await refuse.isVisible())await refuse.click().catch(()=>{});
            if(route==='/soins')await p.waitForSelector('.cocon-care-tile',{timeout:15000});
            for(const lang of Object.keys(langs)){
-             const select=p.locator('#language');await select.selectOption(lang,{force:true,timeout:6000});await p.waitForFunction(l=>document.querySelector('#language')?.value===l&&document.documentElement.lang===l,lang,{timeout:5000}).catch(()=>{});
+             if(lang!=='fr'&&new URL(p.url()).pathname!=='/rituels-premium'){
+                 if(await p.locator('#care-overlay-rituel-5').isVisible()){await p.keyboard.press('Escape');await p.locator('#care-overlay-rituel-5').waitFor({state:'hidden',timeout:5000});}
+                 await p.locator('#language').selectOption('fr',{force:true});await p.waitForFunction(()=>document.documentElement.lang==='fr',{},{timeout:5000});
+                 await p.goto(base+'/rituels-premium',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.querySelector('#language')&&document.querySelector('#links a[href="/cures-bien-etre"]'),{},{timeout:15000});
+               }
+               const select=p.locator('#language');await select.selectOption(lang,{force:true,timeout:6000});
+               if(lang!=='fr'){await p.waitForURL('**/soins#rituel-5',{timeout:15000});await p.locator('#care-overlay-rituel-5').waitFor({state:'visible',timeout:15000});}
+               await p.waitForFunction(l=>document.querySelector('#language')?.value===l&&document.documentElement.lang===l,lang,{timeout:5000});
              await p.waitForTimeout(100);
              const a=await inspect(p); const lrow={lang,issues:[]};
              assert(lrow,a.language===lang&&a.selected===lang,'language',{language:a.language,selected:a.selected});
              assert(lrow,a.h1.length===1&&a.h1[0]?.trim(),'h1',a.h1);
-             assert(lrow,a.canonical===base+route,'canonical',a.canonical);
+             assert(lrow,a.canonical===base+(lang==='fr'?route:'/soins'),'canonical',a.canonical);
+             if(lang!=='fr'){
+                const d=p.locator('#care-overlay-rituel-5');assert(lrow,await d.isVisible(),'premium-redirect-dialog',p.url());
+                const prices=await d.locator('.catalogue-duration').allTextContents();assert(lrow,prices.length===2&&prices.some(x=>/150\s*€|€\s*150/.test(x))&&prices.some(x=>/130\s*€|€\s*130/.test(x)),'premium-prices',prices);
+                await d.locator('.cocon-care-close').click();assert(lrow,!(await d.isVisible()),'premium-close',p.url());
+             }
              assert(lrow,norm(a.nav)===norm(langs[lang])&&a.navHref===base+'/cures-bien-etre','menu-cures',{text:a.nav,href:a.navHref});
              assert(lrow,a.overflow<=2,'horizontal-overflow',{px:a.overflow,examples:a.badBounds});
              assert(lrow,a.missingAlt.length===0,'missing-alt',a.missingAlt);
@@ -97,7 +109,7 @@ jobs:
              }
              row.links.push(...a.links);row.checks.push({lang,pass:!lrow.issues.length,issues:lrow.issues});
            }
-           await p.locator('#language').selectOption('fr',{force:true});await p.waitForFunction(()=>document.documentElement.lang==='fr',{},{timeout:5000}).catch(()=>{});
+           await p.locator('#language').selectOption('fr',{force:true});await p.waitForFunction(()=>document.documentElement.lang==='fr',{},{timeout:5000});await p.goto(base+'/rituels-premium',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.querySelector('#language')&&document.querySelector('#links a[href="/cures-bien-etre"]'),{},{timeout:15000});
            const hb=p.locator('#hamb');if(await hb.isVisible()){await hb.click();const nav=await p.evaluate(()=>{let a=document.querySelector('#links a[href="/cures-bien-etre"]');return a?{text:a.innerText,visible:a.getClientRects().length>0&&getComputedStyle(a).visibility!=='hidden',rect:a.getBoundingClientRect().toJSON()}:null});assert(row,nav?.visible&&norm(nav.text)===norm(langs.fr),'mobile-menu-open',nav);await hb.click();row.interactions.push('menu');}
            if(route==='/soins'){
              const filter=p.locator('.cocon-care-filter');assert(row,await filter.count()===7,'filters-count',await filter.count());
