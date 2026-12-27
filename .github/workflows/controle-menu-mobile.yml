@@ -1,4 +1,4 @@
-name: Controle des cartes cadeaux publiques
+name: Audit Superpowers public
 on:
   push:
     branches: [controle-menu-mobile-20261226]
@@ -7,8 +7,22 @@ permissions:
   contents: read
 jobs:
   verifie:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - { width: 320, height: 568 }
+          - { width: 390, height: 844 }
+          - { width: 768, height: 1024 }
+          - { width: 1024, height: 768 }
+          - { width: 1366, height: 768 }
+          - { width: 1920, height: 1080 }
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      WIDTH: ${{ matrix.width }}
+      HEIGHT: ${{ matrix.height }}
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -16,60 +30,102 @@ jobs:
       - run: |
           npm install playwright
           npx playwright install --with-deps chromium
-      - name: Controle des libelles et dimensions
+      - name: Controle des pages, langues et interactions
         shell: bash
         run: |
-          for i in {1..20}; do curl -fsSL 'https://www.lecocon14.com/soins' | grep -q 'site-app.js?v=20261227giftfinal' && break; sleep 6; done
-          mkdir -p resultats-cadeaux
-          cat > check.cjs <<'JS'
-          const {chromium}=require('playwright');
+          cat > check.cjs <<'CHECKJS'
+          const { chromium }=require('playwright');
           const fs=require('fs');
           const base='https://www.lecocon14.com';
           const routes=['/','/soins','/cures-bien-etre','/bien-etre-a-deux','/cartes-cadeaux','/le-lieu','/galerie','/prendre-soin-de-soi','/massages-en-entreprise','/contact-et-acces','/head-spa','/massage-bien-etre','/massage-huiles','/massage-pierres-chaudes','/reflexologie-plantaire','/reflexologie-palmaire','/naturopathie','/rituels-premium','/avis','/mentions-legales','/politique-confidentialite','/cookies','/conditions-generales'];
-          const labels={fr:'Offrir une carte cadeau',en:'Give a gift card',es:'Regalar una tarjeta regalo',de:'Einen Gutschein verschenken',it:'Regala una carta regalo',nl:'Geef een cadeaubon',ru:'Подарить подарочную карту',zh:'赠送礼品卡',ja:'ギフトカードを贈る'};
-          const clean=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
-          const rows=[];
-          const start=new Date('2026-12-26T22:55:00Z'),end=new Date('2026-12-26T23:05:00Z');
-          async function check(browser,width,mobile,route){
-            const ctx=await browser.newContext({viewport:{width,height:mobile?844:768},hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1,locale:'fr-FR',reducedMotion:'reduce'});
-            await ctx.route('**/*',r=>{let u=r.request().url();return u.startsWith(base+'/')||!/^https?:/.test(u)?r.continue():r.abort()});
-            const p=await ctx.newPage();
-            const row={width,route,languages:[],errors:[],geometry:[]};
-            const inspect=()=>p.evaluate(()=>[...document.querySelectorAll('a[data-gift-synced],a[data-seasonal-gift]')].filter(e=>e.getAttribute('href')?.includes('cartes-cadeaux')).map(e=>{let r=e.getBoundingClientRect();return {text:(e.querySelector('.christmas-gift-label')||e).textContent.trim(),w:Math.round(r.width*10)/10,h:Math.round(r.height*10)/10,cls:e.className,visible:r.width>0&&r.height>0,href:e.getAttribute('href')}}));
-            const load=async(date)=>{await p.clock.setFixedTime(date);let resp=await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});if(resp?.status()!==200)throw Error('HTTP '+resp?.status());await p.waitForFunction(()=>document.querySelector('a[data-gift-synced]')!==null,{}, {timeout:15000});let refuse=p.getByRole('button',{name:/tout refuser|refuser les cookies|refuser/i}).first();if(await refuse.isVisible())await refuse.click().catch(()=>{});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);};
-            try {
-              await load(start); const before=await inspect();
-              await load(end); const after=await inspect();
-              row.geometry=after.map((a,i)=>({cls:a.cls,before:before[i]&&[before[i].w,before[i].h],after:[a.w,a.h],visible:a.visible}));
-              row.geometryChanged=row.geometry.filter(g=>g.visible&&g.before&&(Math.abs(g.before[0]-g.after[0])>1||Math.abs(g.before[1]-g.after[1])>1));
-              if(route==='/cartes-cadeaux')row.specific=await p.getByRole('link',{name:/acheter une carte cadeau en ligne|venir acheter une carte cadeau au salon/i}).allTextContents();
-              for(const [lang,label] of Object.entries(labels)){
-                if(lang!=='fr'){
-                  const select=p.locator('#language');
-                  await select.selectOption(lang,{force:true,timeout:5000});
-                }
-                await p.waitForFunction(({label})=>{let all=[...document.querySelectorAll('a[data-gift-synced],a[data-seasonal-gift]')].filter(e=>e.getAttribute('href')?.includes('cartes-cadeaux'));return all.length>0&&all.every(e=>(e.querySelector('.christmas-gift-label')||e).textContent.trim().replace(/\s+/g,' ').toLowerCase()===label.toLowerCase())},{label},{timeout:5000}).catch(()=>{});
-                const a=await inspect();const ok=a.length>0&&a.every(x=>clean(x.text)===clean(label));row.languages.push({lang,count:a.length,ok,bad:a.filter(x=>clean(x.text)!==clean(label)).map(x=>x.text)});
-              }
-              await p.locator('#language').selectOption('fr',{force:true}).catch(()=>{});
-              if(['/','/soins','/cartes-cadeaux','/head-spa','/prendre-soin-de-soi','/rituels-premium','/bien-etre-a-deux'].includes(route))await p.screenshot({path:'resultats-cadeaux/'+width+(route==='/'?'-accueil':route.replaceAll('/','-'))+'.png',animations:'disabled'}).catch(()=>{});
-            }catch(e){row.errors.push(String(e));}
-            row.pass=row.errors.length===0&&row.languages.length===9&&row.languages.every(x=>x.ok)&&(!row.specific||row.specific.length>=2);
-            rows.push(row);console.log(JSON.stringify(row));await ctx.close();
+          const langs={fr:'Nos cures et routines',en:'Wellness packages',es:'Bonos bienestar',de:'Wellnesspakete',it:'Pacchetti benessere',nl:'Wellnesspakketten',ru:'Абонементы',zh:'护理套餐',ja:'ウェルネスコース'};
+          const gift={fr:'Offrir une carte cadeau',en:'Give a gift card',es:'Regalar una tarjeta regalo',de:'Einen Gutschein verschenken',it:'Regala una carta regalo',nl:'Geef een cadeaubon',ru:'Подарить подарочную карту',zh:'赠送礼品卡',ja:'ギフトカードを贈る'};
+          const planity='https://www.planity.com/le-cocon-head-spa-modelage-14130-pont-leveque';
+          const w=Number(process.env.WIDTH), h=Number(process.env.HEIGHT), mobile=w<=768;
+          const rows=[], issues=[];
+          const norm=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+          const key=(r,l)=>w+'-'+(r==='/'?'accueil':r.slice(1))+'-'+l;
+          function assert(row,condition,name,detail){if(!condition)row.issues.push({name,detail});}
+          async function inspect(p){
+           return p.evaluate(()=>{
+             const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none'&&!e.closest('[hidden]');
+             const nav=document.querySelector('#links');
+             const menu=nav?.querySelector('a[href="/cures-bien-etre"]');
+             const overflow=document.documentElement.scrollWidth-document.documentElement.clientWidth;
+             const badBounds=overflow>2?[...document.querySelectorAll('main *,#app *,header *,footer *')].filter(e=>{if(!vis(e))return false;let r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+3&&r.left>=0;}).slice(0,8).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,100),text:e.textContent.trim().slice(0,60),right:Math.round(e.getBoundingClientRect().right)})):[];
+             const gifs=[...document.querySelectorAll('a[data-gift-synced],a[data-seasonal-gift]')].filter(a=>a.getAttribute('href')?.includes('cartes-cadeaux')).map(a=>({label:(a.querySelector('.christmas-gift-label')||a).textContent.trim(),href:a.getAttribute('href')}));
+             const imgs=[...document.images].filter(e=>vis(e)&&e.getBoundingClientRect().top<innerHeight&&e.getBoundingClientRect().bottom>=0&&e.getAttribute('src')&&e.src.startsWith(location.origin+'/')).map(x=>({src:x.getAttribute('src'),complete:x.complete,width:x.naturalWidth,alt:x.hasAttribute('alt')}));
+             const linkset=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(x=>x.startsWith(location.origin+'/'));
+             const h1=[...document.querySelectorAll('h1')].filter(vis).map(e=>e.innerText);
+             const care={
+              tiles:document.querySelectorAll('.cocon-care-tile').length,options:document.querySelectorAll('.cocon-care-overlay .catalogue-formulas details').length,
+              dialogs:[...document.querySelectorAll('.cocon-care-overlay')].map(d=>({id:d.id,gifts:[...d.querySelectorAll('a.catalogue-gift-cta')].map(a=>a.getAttribute('href')),plan:[...d.querySelectorAll('.catalogue-actions a[href*="planity.com"]')].map(a=>a.href),cure:[...d.querySelectorAll('.catalogue-cure a.cure-link')].map(a=>a.getAttribute('href'))}))
+             };
+             const faq=document.querySelector('[data-cure-local-key="9"]');
+             return {language:document.documentElement.lang,selected:document.querySelector('#language')?.value,h1,canonical:document.querySelector('link[rel="canonical"]')?.href,nav:menu?.innerText||menu?.textContent||'',navHref:menu?.href,navVisible:menu?!!vis(menu):false,hamb:!!vis(document.querySelector('#hamb')),overflow,badBounds,gifs,imgs,links:linkset,missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')&&vis(i)).map(i=>i.getAttribute('src')),care,cures:{titles:[...document.querySelectorAll('.cure-offer h3')].map(e=>e.innerText),faq:faq?.innerText||faq?.textContent||'',price:[...document.querySelectorAll('.cure-pricing strong')].map(e=>e.innerText),book:[...document.querySelectorAll('.cure-offer a[href="#cure-reservation"]')].map(a=>a.href),plan:[...document.querySelectorAll('#cure-reservation a[href*="planity"]')].map(a=>a.href),tel:[...document.querySelectorAll('#cure-reservation a[href^="tel:"]')].map(a=>a.href)}};
+           });
           }
-          (async()=>{const browser=await chromium.launch();for(const [width,mobile] of [[390,true],[1366,false],[320,true],[768,true],[1920,false]]){const paths=[390,1366].includes(width)?routes:['/','/soins','/cures-bien-etre','/bien-etre-a-deux','/cartes-cadeaux','/prendre-soin-de-soi','/head-spa','/rituels-premium'];for(let i=0;i<paths.length;i+=4)await Promise.all(paths.slice(i,i+4).map(route=>check(browser,width,mobile,route)))}await browser.close();fs.writeFileSync('resultats-cadeaux/rapport.json',JSON.stringify(rows,null,2));console.log('RESULTAT',rows.length,rows.filter(r=>r.pass).length,'OK; GEOMETRIE',JSON.stringify(rows.filter(r=>r.geometryChanged?.length).map(r=>[r.width,r.route,r.geometryChanged])));if(rows.some(r=>!r.pass))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
-          JS
+          async function audit(browser,route){
+           const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,locale:'fr-FR',reducedMotion:'reduce'});
+           await ctx.route('**/*',r=>{let u=r.request().url();return u.startsWith(base+'/')||!/^https?:/.test(u)?r.continue():r.abort()});
+           const p=await ctx.newPage(), row={width:w,height:h,route,checks:[],issues:[],pageErrors:[],interactions:[],links:[]};p.on('pageerror',e=>row.pageErrors.push(String(e)));
+           try {
+           const resp=await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:35000});assert(row,resp?.status()===200,'http',resp?.status());
+           await p.waitForFunction(()=>document.querySelector('#language')&&document.querySelector('#links a[href="/cures-bien-etre"]'),{},{timeout:20000});
+           const refuse=p.getByRole('button',{name:/tout refuser|refuser les cookies|refuser/i}).first();if(await refuse.isVisible())await refuse.click().catch(()=>{});
+           if(route==='/soins')await p.waitForSelector('.cocon-care-tile',{timeout:15000});
+           for(const lang of Object.keys(langs)){
+             const select=p.locator('#language');await select.selectOption(lang,{force:true,timeout:6000});await p.waitForFunction(l=>document.querySelector('#language')?.value===l&&document.documentElement.lang===l,lang,{timeout:5000}).catch(()=>{});
+             await p.waitForTimeout(100);
+             const a=await inspect(p); const lrow={lang,issues:[]};
+             assert(lrow,a.language===lang&&a.selected===lang,'language',{language:a.language,selected:a.selected});
+             assert(lrow,a.h1.length===1&&a.h1[0]?.trim(),'h1',a.h1);
+             assert(lrow,a.canonical===base+route,'canonical',a.canonical);
+             assert(lrow,norm(a.nav)===norm(langs[lang])&&a.navHref===base+'/cures-bien-etre','menu-cures',{text:a.nav,href:a.navHref});
+             assert(lrow,a.overflow<=2,'horizontal-overflow',{px:a.overflow,examples:a.badBounds});
+             assert(lrow,a.missingAlt.length===0,'missing-alt',a.missingAlt);
+             assert(lrow,a.gifs.length>0&&a.gifs.every(g=>norm(g.label)===norm(gift[lang])&&g.href.includes('/cartes-cadeaux')),'gift-buttons',a.gifs);
+             const broken=a.imgs.filter(i=>i.complete&&i.width===0);assert(lrow,broken.length===0,'broken-visible-image',broken);
+             if(route==='/soins'){
+               assert(lrow,a.care.tiles===10&&a.care.options===23,'catalogue-count',{tiles:a.care.tiles,options:a.care.options});
+               assert(lrow,a.care.dialogs.length===10&&a.care.dialogs.every(d=>d.gifts.length===1&&d.gifts[0]==='/cartes-cadeaux'&&d.plan.length===1&&d.plan[0]===planity),'catalogue-destinations',a.care.dialogs);
+               assert(lrow,a.care.dialogs.filter(d=>d.cure.length).length===5&&a.care.dialogs.every(d=>d.cure.every(v=>v.startsWith('/cures-bien-etre#'))),'catalogue-cure-links',a.care.dialogs.map(d=>[d.id,d.cure]));
+             }
+             if(route==='/cures-bien-etre'){
+               assert(lrow,a.cures.titles.length===2&&a.cures.titles.every(t=>a.cures.faq.includes(t))&&!/Les 5 parenthèses|Les 5 rituels/.test(a.cures.faq),'routine-faq',{titles:a.cures.titles,faq:a.cures.faq});
+               assert(lrow,a.cures.price.join('|')==='325 €|275 €'&&a.cures.book.length===2&&a.cures.book.every(v=>v===base+'/cures-bien-etre#cure-reservation')&&a.cures.plan.includes(planity)&&a.cures.tel.includes('tel:+33259163936'),'routine-destinations',a.cures);
+             }
+             row.links.push(...a.links);row.checks.push({lang,pass:!lrow.issues.length,issues:lrow.issues});
+           }
+           await p.locator('#language').selectOption('fr',{force:true});await p.waitForFunction(()=>document.documentElement.lang==='fr',{},{timeout:5000}).catch(()=>{});
+           const hb=p.locator('#hamb');if(await hb.isVisible()){await hb.click();const nav=await p.evaluate(()=>{let a=document.querySelector('#links a[href="/cures-bien-etre"]');return a?{text:a.innerText,visible:a.getClientRects().length>0&&getComputedStyle(a).visibility!=='hidden',rect:a.getBoundingClientRect().toJSON()}:null});assert(row,nav?.visible&&norm(nav.text)===norm(langs.fr),'mobile-menu-open',nav);await hb.click();row.interactions.push('menu');}
+           if(route==='/soins'){
+             const filter=p.locator('.cocon-care-filter');assert(row,await filter.count()===7,'filters-count',await filter.count());
+             if(await filter.count()===7){const want=[10,1,5,1,1,1,1];for(let i=0;i<7;i++){await filter.nth(i).click();await p.waitForTimeout(40);let n=await p.locator('.cocon-care-tile:visible').count();assert(row,n===want[i],'filter-result',{index:i,actual:n,expected:want[i]});}await filter.first().click();}
+             for(let i=0;i<10;i++){let tile=p.locator('.cocon-care-tile').nth(i);let target=await tile.getAttribute('aria-controls');await tile.click();let dlg=p.locator('#'+target);assert(row,await dlg.isVisible(),'open-dialog',{i,target});const close=dlg.locator('.cocon-care-close');let focus=await close.evaluate(e=>document.activeElement===e);assert(row,focus,'dialog-focus',i);await p.keyboard.press('Escape');assert(row,!(await dlg.isVisible()),'escape-close',i);let restored=await tile.evaluate(e=>document.activeElement===e);assert(row,restored,'restore-focus',i);}
+             row.interactions.push('7 filters and 10 dialogs');
+           }
+           if(route==='/cures-bien-etre'){
+             const faq=p.locator('details').filter({has:p.locator('[data-cure-local-key="9"]')});if(await faq.count()===1){await faq.locator('summary').click();assert(row,await faq.locator('[data-cure-local-key="9"]').isVisible(),'faq-expanded');}
+             const buttons=p.locator('.cure-offer a[href="#cure-reservation"]');for(let i=0;i<2;i++){if(await buttons.count()>i){await buttons.nth(i).click();assert(row,new URL(p.url()).hash==='#cure-reservation','cure-anchor',p.url());}}
+             row.interactions.push('FAQ and 2 booking anchors');
+           }
+           if(route==='/cartes-cadeaux'){
+             const spec=await p.getByRole('link',{name:/acheter une carte cadeau en ligne|venir acheter une carte cadeau au salon/i}).allTextContents();assert(row,spec.length>=2,'specific-gift-ctas',spec);
+           }
+           row.links=[...new Set(row.links)];
+           if(row.issues.length||row.checks.some(c=>!c.pass)||row.pageErrors.length||['/','/soins','/cures-bien-etre','/cartes-cadeaux'].includes(route))await p.screenshot({path:'resultats/'+key(route,'fr')+'.png',animations:'disabled'}).catch(()=>{});
+           }catch(e){row.issues.push({name:'runner',detail:String(e)});}
+           row.pass=!row.issues.length&&!row.pageErrors.length&&row.checks.length===9&&row.checks.every(c=>c.pass);
+           rows.push(row);console.log(JSON.stringify({width:w,route,pass:row.pass,states:row.checks.length,issues:row.issues,langIssues:row.checks.filter(r=>!r.pass),pageErrors:row.pageErrors,interactions:row.interactions}));await ctx.close();
+          }
+          (async()=>{fs.mkdirSync('resultats',{recursive:true});const browser=await chromium.launch();for(let i=0;i<routes.length;i+=3)await Promise.all(routes.slice(i,i+3).map(r=>audit(browser,r)));await browser.close();fs.writeFileSync('resultats/report.json',JSON.stringify(rows,null,2));let checked=rows.reduce((n,r)=>n+r.checks.length,0),failed=rows.reduce((n,r)=>n+r.checks.filter(x=>!x.pass).length,0);console.log('RESULTAT_SUPERPOWERS',JSON.stringify({width:w,height:h,pages:rows.length,pagesPassed:rows.filter(r=>r.pass).length,languageStates:checked,languageStatesFailed:failed,otherErrors:rows.filter(r=>r.issues.length||r.pageErrors.length).length}));if(rows.some(r=>!r.pass))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
+          CHECKJS
           node check.cjs
       - name: Rapport et captures
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: controle-cartes-cadeaux
-          path: resultats-cadeaux/
+          name: audit-superpowers-${{ matrix.width }}
+          path: resultats/
           retention-days: 7
-
-# Recontrole apres la conservation des dimensions
-
-# Recontrole aux tailles 320, 768, 1920
-
-# Recontrole hauteur accueil
