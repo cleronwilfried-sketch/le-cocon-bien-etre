@@ -183,3 +183,43 @@ jobs:
           name: cocon-audit-results
           path: audit-results/
           retention-days: 14
+
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit mobile Lighthouse CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts --no-save --no-package-lock --no-audit --no-fund @lhci/cli@0.18.0
+          python -m http.server 8766 --bind 127.0.0.1 >/dev/null 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/soins.html >/dev/null
+          "$RUNNER_TEMP/lh/node_modules/.bin/lhci" collect --numberOfRuns=1 --chromePath="$(command -v google-chrome)" --url=http://127.0.0.1:8766/ --url=http://127.0.0.1:8766/soins.html
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          files = glob.glob('.lighthouseci/lhr-*.json')
+          assert len(files) >= 2
+          for file in files:
+              with open(file) as src:
+                  data = json.load(src)
+              print('###', data['requestedUrl'])
+              for key in ('performance', 'accessibility', 'best-practices', 'seo'):
+                  print('-', key, round(100 * data['categories'][key]['score']))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-mobile
+          path: .lighthouseci/lhr-*.json
+          include-hidden-files: true
+          retention-days: 7
