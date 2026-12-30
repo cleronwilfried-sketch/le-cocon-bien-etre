@@ -1725,3 +1725,31 @@ html body :is(.premium-photo-grid,.reflexology-pair,.cure-photos){overflow:hidde
 
 html body #app .planity-catalogue .catalogue-card > img.catalogue-photo,body #app .home-catalogue-grid>.card>img {border-radius:var(--cocon-button-radius)!important}
 html body #app .planity-catalogue #rituel-6 > .reflexology-pair,html body #app .home-catalogue-grid>.card>.premium-photo-grid,html body #app .planity-catalogue .catalogue-card>.premium-photo-grid {border-radius:var(--cocon-button-radius)!important;overflow:hidden}
+
+/* Cocon motion 20261230: progressive enhancement, no hidden content. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation-duration: 160ms; }
+  ::view-transition-new(root) { animation-duration: 300ms; }
+  @keyframes cocon-soft-arrival { from { opacity: .65; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  @supports (animation-timeline: view()) {
+    #app :is(.sectiontop,.testimonials-heading,.photo-heading,.cures-home-promo-inner > div,.split > .copy,.home-care-families > a,.testimonial-card,.salon-grid > button) {
+      animation: cocon-soft-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+  #app :is(a.btn,a.care-catalogue-cta):not(.christmas-gift-cta,.cocon-gift-animated) {
+    transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  #app :is(a.btn,a.care-catalogue-cta):not(.christmas-gift-cta,.cocon-gift-animated):active { transform: scale(.985); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #app :is(.home-care-families > a,.salon-grid > button) { overflow: hidden; }
+  #app :is(.home-care-families > a,.salon-grid > button) > img { transition: scale .65s cubic-bezier(.2,.65,.3,1); }
+  #app :is(.home-care-families > a,.salon-grid > button):hover > img { scale: 1.035; }
+  #app :is(a.btn,a.care-catalogue-cta):not(.christmas-gift-cta,.cocon-gift-animated):hover { box-shadow: 0 5px 16px rgba(0,0,0,.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app :is(.sectiontop,.testimonials-heading,.photo-heading,.cures-home-promo-inner > div,.split > .copy,.home-care-families > a,.testimonial-card,.salon-grid > button) { animation: none !important; }
+}
