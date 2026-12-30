@@ -25,6 +25,7 @@ jobs:
         run: |
           node tests/motion-static.cjs
           NODE_PATH="$RUNNER_TEMP/cocon-audit/node_modules" node tests/motion-check.cjs
+          NODE_PATH="$RUNNER_TEMP/cocon-audit/node_modules" node tests/first-paint.cjs
       - name: Serve the checked-out site and run checks
         shell: bash
         run: |

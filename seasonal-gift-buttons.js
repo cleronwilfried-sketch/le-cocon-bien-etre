@@ -41,7 +41,7 @@ function preserveGiftLabelSize(link, label, lang, festive) {
     link.removeAttribute('data-gift-stable-two-line');
     return;
   }
-  if (!document.getElementById('cocon-gift-stable-size')) {
+  if (!document.querySelector('link[href*="site-first-paint.css"]') && !document.getElementById('cocon-gift-stable-size')) {
     const style = document.createElement('style');
     style.id = 'cocon-gift-stable-size';
     style.textContent = `.christmas-gift-label[data-gift-size-reference]{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:center}
