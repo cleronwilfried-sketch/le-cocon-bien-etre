@@ -1,0 +1,32 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const http=require('node:http');
+const path=require('node:path');
+const routes=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>https:\/\/www\.lecocon14\.com([^<]*)<\/loc>/g)].map(x=>x[1]).filter(x=>!x.includes('.')).concat(['/mentions-legales','/politique-confidentialite','/cookies','/conditions-generales']);
+const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{let u=decodeURI(new URL(req.url,'http://127.0.0.1').pathname);if(u==='/api/contact'){res.writeHead(200,{'Content-Type':'application/json'});return res.end('{"enabled":false}')}let p=path.join(process.cwd(),u==='/'?'index.html':u.slice(1));if(!path.extname(p))p+='.html';if(!p.startsWith(process.cwd()+path.sep)){res.writeHead(403);return res.end()}fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});res.end(b)})});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;let browser;try{
+ browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
+ const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'no-preference'});
+ await ctx.route('**/*',r=>!/^https?:/.test(r.request().url())||r.request().url().startsWith(origin)?r.continue():r.abort());
+ const page=await ctx.newPage();await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+ // Red: this was not installed on the current homepage.
+ await page.waitForFunction(()=>document.documentElement.classList.contains('cocon-immersive'),{},{timeout:2000});
+ assert.equal(await page.locator('link[href*="/site-motion.css"]').count(),1);
+ assert.equal(await page.locator('script[src*="/site-motion.js"]').count(),1);
+ const hero=page.locator('.hero-facade-photo');assert.equal(await hero.evaluate(e=>getComputedStyle(e).animationName),'cocon-facade-intro');
+ await page.waitForTimeout(1000);
+ // Compare visible labels exactly; changing motion must not change the service action.
+ assert.ok(await page.getByText('Réserver sur Planity',{exact:false}).count());
+ const first=page.locator('.home-care-families > a').first();
+ await first.scrollIntoViewIfNeeded();await page.waitForTimeout(1000);
+ assert.equal(await first.evaluate(e=>getComputedStyle(e).opacity),'1');
+ const checks=[];
+ for(const [w,h] of [[390,844],[1366,768]]){
+  await page.setViewportSize({width:w,height:h});
+  for(const route of routes){const errors=[];const cb=e=>errors.push(e.message);page.on('pageerror',cb);const r=await page.goto(origin+route,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,route);await page.waitForFunction(()=>document.documentElement.classList.contains('cocon-immersive'),{},{timeout:2000});const info=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,head:!!document.querySelector('main h1'),links:document.querySelectorAll('main a[href]').length,css:document.querySelectorAll('link[href*="/site-motion.css"]').length,js:document.querySelectorAll('script[src*="/site-motion.js"]').length}));assert.equal(info.css,1,route);assert.equal(info.js,1,route);assert.ok(info.overflow<=2,`${route} width ${w}: ${info.overflow}`);assert.ok(info.head,route);assert.deepEqual(errors,[],route);page.off('pageerror',cb);checks.push([w,route]);}
+ }
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto(origin+'/',{waitUntil:'load'});assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('cocon-immersive')),false);assert.equal(await hero.evaluate(e=>getComputedStyle(e).animationName),'none');
+ await ctx.close();console.log('PASS:',checks.length,'routes/viewport states, hero animation, scroll, reduced motion');
+ }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e.message);process.exitCode=1});

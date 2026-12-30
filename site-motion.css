@@ -1,0 +1,75 @@
+/* Cocon — motion approuvé le 30 décembre 2026.
+   Les éléments restent visibles et les liens utilisables sans le script. */
+@media (prefers-reduced-motion:no-preference) {
+  /* Existing 30 Dec effects yield to this progressive enhancement only when it is active. */
+  html.cocon-immersive #app :is(.sectiontop,.testimonials-heading,.photo-heading,.cures-home-promo-inner>div,.split>.copy,.home-care-families>a,.testimonial-card,.salon-grid>button) {
+    animation:none!important;
+  }
+
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root) {animation-duration:180ms}
+  ::view-transition-new(root) {animation-duration:320ms}
+
+  @keyframes cocon-facade-intro {
+    from {scale:1.065;opacity:.72}
+    to {scale:1;opacity:1}
+  }
+  @keyframes cocon-heading-intro {
+    from {opacity:.25}
+    to {opacity:1}
+  }
+  @keyframes cocon-soft-intro {
+    from {opacity:.35;translate:0 18px}
+    to {opacity:1;translate:0 0}
+  }
+  html.cocon-immersive #app .hero-home.with-storefront>.hero-facade-photo {
+    animation:cocon-facade-intro 2.8s cubic-bezier(.16,.76,.25,1) both;
+  }
+  /* Do not translate the homepage H1: its position is calculated from photo landmarks. */
+  html.cocon-immersive main h1.cocon-motion-title {
+    animation:cocon-heading-intro .95s cubic-bezier(.2,.8,.2,1) both;
+  }
+  html.cocon-immersive #app .hero-home .hero-intro-panel>p {
+    animation:cocon-soft-intro .9s cubic-bezier(.2,.8,.2,1) .18s both;
+  }
+  html.cocon-immersive #app .hero-home .actions {
+    animation:cocon-heading-intro .75s cubic-bezier(.2,.8,.2,1) .20s both;
+  }
+  html.cocon-immersive main .cocon-motion-target {
+    transition:opacity .8s cubic-bezier(.22,.62,.26,1),translate .8s cubic-bezier(.22,.62,.26,1);
+    transition-delay:var(--cocon-motion-delay,0ms);
+  }
+  html.cocon-immersive main .cocon-motion-target.cocon-motion-wait {
+    opacity:.30;
+    translate:0 18px;
+  }
+  html.cocon-immersive main .cocon-motion-target.cocon-motion-shown,
+  html.cocon-immersive main .cocon-motion-target:focus-within {
+    opacity:1;
+    translate:0 0;
+  }
+  html.cocon-immersive main .cocon-motion-target:focus-within {
+    transition:none!important;
+  }
+  html.cocon-immersive main :is(a.btn,a.care-catalogue-cta,button.btn):not(.christmas-gift-cta,.cocon-gift-animated) {
+    transition:background-color .25s,border-color .25s,box-shadow .3s,scale .25s;
+  }
+  html.cocon-immersive main :is(a.btn,a.care-catalogue-cta,button.btn):not(.christmas-gift-cta,.cocon-gift-animated):active {
+    scale:.98;
+    box-shadow:0 0 0 4px #d8b58c33;
+  }
+  html.cocon-immersive .lightbox.open #big-image {animation:cocon-heading-intro .35s ease both;}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html.cocon-immersive main :is(.home-care-families>a,.salon-grid>button)>img {transition:scale .85s cubic-bezier(.18,.7,.18,1)}
+  html.cocon-immersive main :is(.home-care-families>a,.salon-grid>button):hover>img {scale:1.055}
+  html.cocon-immersive main :is(a.btn,a.care-catalogue-cta):not(.christmas-gift-cta,.cocon-gift-animated):hover {
+    box-shadow:0 0 0 2px #dfb98e55,0 6px 20px #0004;
+  }
+}
+/* Selectors are limited to our own elements; never override all site transforms. */
+@media (prefers-reduced-motion:reduce) {
+  main .cocon-motion-target,main h1.cocon-motion-title {animation:none!important;transition:none!important;opacity:1!important;translate:none!important}
+  #app .hero-home .hero-facade-photo {animation:none!important}
+  .lightbox.open #big-image {animation:none!important}
+}
