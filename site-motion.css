@@ -26,8 +26,11 @@
     animation:cocon-facade-intro 2.8s cubic-bezier(.16,.76,.25,1) both;
   }
   /* Do not translate the homepage H1: its position is calculated from photo landmarks. */
-  html.cocon-immersive main h1.cocon-motion-title {
+  html.cocon-immersive h1.cocon-motion-title {
     animation:cocon-heading-intro .95s cubic-bezier(.2,.8,.2,1) both;
+  }
+  html.cocon-immersive :is(.hero:not(.hero-home) .hero-photo,.hero:not(.hero-home) .hero-img,.company-translated .hero-photo) {
+    animation:cocon-heading-intro 1s cubic-bezier(.2,.8,.2,1) .1s both;
   }
   html.cocon-immersive #app .hero-home .hero-intro-panel>p {
     animation:cocon-soft-intro .9s cubic-bezier(.2,.8,.2,1) .18s both;
@@ -69,7 +72,7 @@
 }
 /* Selectors are limited to our own elements; never override all site transforms. */
 @media (prefers-reduced-motion:reduce) {
-  main .cocon-motion-target,main h1.cocon-motion-title {animation:none!important;transition:none!important;opacity:1!important;translate:none!important}
+  main .cocon-motion-target,h1.cocon-motion-title {animation:none!important;transition:none!important;opacity:1!important;translate:none!important}
   #app .hero-home .hero-facade-photo {animation:none!important}
   .lightbox.open #big-image {animation:none!important}
 }

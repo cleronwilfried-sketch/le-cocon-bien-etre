@@ -20,7 +20,7 @@
   function scan() {
     frame = 0;
     if (media.matches || !observer) return;
-    document.querySelectorAll('main h1').forEach(el => {
+    document.querySelectorAll('main h1,body > .hero h1').forEach(el => {
       if (!el.closest('[role="dialog"],dialog,.lightbox')) el.classList.add(title);
     });
     let count = 0;
