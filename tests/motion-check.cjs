@@ -36,6 +36,18 @@ const server=http.createServer((req,res)=>{let u=decodeURI(new URL(req.url,'http
  assert.equal(await handle.evaluate(e=>getComputedStyle(e).translate),'none','revealed text rests at normal position');
  assert.equal(await handle.evaluate(e=>getComputedStyle(e).opacity),'1','revealed text fully visible');
  // Keep a DOM handle because the waiting class disappears when revealed.
+ // A catalogue photo that starts below the screen should rise with
+ // its corresponding text, whereas the first screen remains untouched.
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(origin+'/soins',{waitUntil:'load'});
+ await page.waitForFunction(()=>document.documentElement.classList.contains('cocon-immersive'));
+ const offscreenImage=page.locator('.cocon-care-photo img.cocon-motion-wait').first();
+ assert.ok(await offscreenImage.count(),'off-screen catalogue photos should reveal too');
+ const imageHandle=await offscreenImage.elementHandle();
+ assert.ok(await imageHandle.evaluate(e=>e.getBoundingClientRect().top>=innerHeight),'only below-fold images move');
+ assert.notEqual(await imageHandle.evaluate(e=>getComputedStyle(e).translate),'none','image has vertical offset');
+ await imageHandle.scrollIntoViewIfNeeded();
+ await page.waitForFunction(e=>e.classList.contains('cocon-motion-shown')&&getComputedStyle(e).opacity==='1'&&getComputedStyle(e).translate==='none',imageHandle,{timeout:2500});
  const checks=[];
  for(const [w,h] of [[390,844],[1366,768]]){
   await page.setViewportSize({width:w,height:h});

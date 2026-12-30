@@ -8,7 +8,7 @@
   // Interior pages animate individual text blocks, not whole panels or images
   // that are already on screen. This keeps first paint and hit targets stable.
   const interior = root.dataset.coconMotionPage === 'interior';
-  const interiorSelector = 'main :is(h2,h3,p,.cocon-care-tile-copy,.salon-grid>button)';
+  const interiorSelector = 'main :is(h2,h3,p,img,.cocon-care-tile-copy,.salon-grid>button)';
   const wait = 'cocon-motion-wait';
   const show = 'cocon-motion-shown';
   const target = 'cocon-motion-target';
@@ -90,6 +90,7 @@
     if (el) reveal(el);
   });
   window.addEventListener('resize',queue,{passive:true});
+  if (interior) document.addEventListener('load',event => { if (event.target instanceof HTMLImageElement) queue(); },true);
   if (media.addEventListener) media.addEventListener('change',start);
   else if (media.addListener) media.addListener(start);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});

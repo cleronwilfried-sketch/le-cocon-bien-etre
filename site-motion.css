@@ -93,10 +93,10 @@
     animation:none!important;
   }
   html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target {
-    transition:opacity .65s cubic-bezier(.22,.62,.26,1),translate .65s cubic-bezier(.22,.62,.26,1),transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+    transition:opacity .8s cubic-bezier(.22,.62,.26,1),translate .8s cubic-bezier(.22,.62,.26,1),transform .24s ease,box-shadow .24s ease,border-color .24s ease;
     transition-delay:0ms;
   }
-  html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target.cocon-motion-wait {opacity:.55;translate:0 14px;}
+  html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target.cocon-motion-wait {opacity:.45;translate:0 18px;}
   html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target.cocon-motion-shown,
   html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target:focus-within {opacity:1;translate:none;}
 }
