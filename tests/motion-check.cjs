@@ -22,10 +22,36 @@ const server=http.createServer((req,res)=>{let u=decodeURI(new URL(req.url,'http
  const first=page.locator('.home-care-families > a').first();
  await first.scrollIntoViewIfNeeded();await page.waitForTimeout(1000);
  assert.equal(await first.evaluate(e=>getComputedStyle(e).opacity),'1');
+ // The inner pages must reveal off-screen text upwards, while leaving
+ // every already-visible element at its actual position when loading.
+ await page.setViewportSize({width:1366,height:768});
+ await page.goto(origin+'/head-spa',{waitUntil:'load'});
+ await page.waitForFunction(()=>document.documentElement.classList.contains('cocon-immersive'));
+ const initiallyWaiting=page.locator('.cocon-motion-wait').first();
+ assert.ok(await initiallyWaiting.count(),'an interior page has an off-screen reveal target');
+ const handle=await initiallyWaiting.elementHandle();const initialOffset=await handle.evaluate(e=>getComputedStyle(e).translate);
+ assert.notEqual(initialOffset,'none','off-screen text must start with a vertical offset');
+ await handle.scrollIntoViewIfNeeded();
+ await page.waitForTimeout(1000);
+ assert.equal(await handle.evaluate(e=>getComputedStyle(e).translate),'none','revealed text rests at normal position');
+ assert.equal(await handle.evaluate(e=>getComputedStyle(e).opacity),'1','revealed text fully visible');
+ // Keep a DOM handle because the waiting class disappears when revealed.
  const checks=[];
  for(const [w,h] of [[390,844],[1366,768]]){
   await page.setViewportSize({width:w,height:h});
-  for(const route of routes){const errors=[];const cb=e=>errors.push(e.message);page.on('pageerror',cb);const r=await page.goto(origin+route,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,route+' HTTP');await page.waitForFunction(()=>document.documentElement.classList.contains('cocon-immersive'),{},{timeout:2000});const info=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,head:!!document.querySelector('h1'),titleAnimated:!!document.querySelector('h1.cocon-motion-title'),links:document.querySelectorAll('main a[href]').length,css:document.querySelectorAll('link[href*="/site-motion.css"]').length,js:document.querySelectorAll('script[src*="/site-motion.js"]').length}));assert.equal(info.css,1,route+' CSS');assert.equal(info.js,1,route+' JS');assert.ok(info.overflow<=2,`${route} width ${w}: ${info.overflow}`);assert.ok(info.head,route+' H1');assert.ok(info.titleAnimated,route+' H1 motion');assert.deepEqual(errors,[],route+' JS errors');if(route!=='/'){const visual=await page.evaluate(()=>({mode:document.documentElement.dataset.coconMotionPage,translate:[...document.querySelectorAll('.cocon-motion-target')].map(e=>getComputedStyle(e).translate),nav:[...document.querySelectorAll('header #links a')].map(a=>a.getAttribute('href')),common:document.querySelectorAll('link[href*="/site-common.css"]').length}));assert.equal(visual.mode,'interior',route);assert.ok(visual.translate.every(t=>t==='none'),route+' no vertical reveal');assert.deepEqual(visual.nav,["/","/soins","/cures-bien-etre","/bien-etre-a-deux","/cartes-cadeaux","/le-lieu","/galerie","/prendre-soin-de-soi","/massages-en-entreprise","/contact-et-acces","https://www.planity.com/le-cocon-head-spa-modelage-14130-pont-leveque"],route+' menu order');assert.equal(visual.common,1,route+' one common style');}page.off('pageerror',cb);checks.push([w,route]);}
+  for(const route of routes){const errors=[];const cb=e=>errors.push(e.message);page.on('pageerror',cb);const r=await page.goto(origin+route,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200,route+' HTTP');await page.waitForFunction(()=>document.documentElement.classList.contains('cocon-immersive'),{},{timeout:2000});const info=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,head:!!document.querySelector('h1'),titleAnimated:!!document.querySelector('h1.cocon-motion-title'),links:document.querySelectorAll('main a[href]').length,css:document.querySelectorAll('link[href*="/site-motion.css"]').length,js:document.querySelectorAll('script[src*="/site-motion.js"]').length}));assert.equal(info.css,1,route+' CSS');assert.equal(info.js,1,route+' JS');assert.ok(info.overflow<=2,`${route} width ${w}: ${info.overflow}`);assert.ok(info.head,route+' H1');assert.ok(info.titleAnimated,route+' H1 motion');assert.deepEqual(errors,[],route+' JS errors');if(route!=='/'){const visual=await page.evaluate(()=>({mode:document.documentElement.dataset.coconMotionPage,translate:[...document.querySelectorAll('.cocon-motion-target')].filter(e=>!e.classList.contains('cocon-motion-wait')).map(e=>getComputedStyle(e).translate),nav:[...document.querySelectorAll('header #links a')].map(a=>a.getAttribute('href')),common:document.querySelectorAll('link[href*="/site-common.css"]').length}));assert.equal(visual.mode,'interior',route);assert.ok(visual.translate.every(t=>t==='none'),route+' no vertical movement of already-visible content');assert.deepEqual(visual.nav,["/","/soins","/cures-bien-etre","/bien-etre-a-deux","/cartes-cadeaux","/le-lieu","/galerie","/prendre-soin-de-soi","/massages-en-entreprise","/contact-et-acces","https://www.planity.com/le-cocon-head-spa-modelage-14130-pont-leveque"],route+' menu order');assert.equal(visual.common,1,route+' one common style');
+    // No target whose original box was visible at page load may slide in.
+    const waiting=page.locator('.cocon-motion-wait');
+    const count=await waiting.count();
+    if(count){
+      const candidate=await waiting.first().elementHandle();
+      const before=await candidate.evaluate(e=>({offset:getComputedStyle(e).translate,top:e.getBoundingClientRect().top,viewport:innerHeight}));
+      assert.ok(before.top>=before.viewport,route+' waiting only below the initial viewport');
+      await candidate.scrollIntoViewIfNeeded();
+      await page.waitForFunction(e=>e.classList.contains('cocon-motion-shown')&&getComputedStyle(e).opacity==='1'&&getComputedStyle(e).translate==='none',candidate,{timeout:2500});
+      console.log(w,route,'scroll reveal',count);
+    }else console.log(w,route,'no off-screen text to reveal');
+  }page.off('pageerror',cb);checks.push([w,route]);}
  }
 
  // Compare first paint with scripts disabled against the final hydrated header.
