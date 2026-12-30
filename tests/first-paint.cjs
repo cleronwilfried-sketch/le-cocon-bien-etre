@@ -13,6 +13,22 @@ let gate=null;
 await context.route('**/*',async r=>{const url=r.request().url();if(/^https?:/.test(url)&&!url.startsWith(origin))return r.abort();if(gate&&r.request().resourceType()==='script')await gate;return r.continue()});
 const page=await context.newPage();
 const inspect=p=>p.evaluate(()=>{const root=document.querySelector('#app')||document.querySelector('main')||document.body; const norm=s=>s.replace(/\\s+/g,' ').trim();const rect=e=>{const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]};return {tiles:root.querySelectorAll('.cocon-care-tile').length,old:root.querySelectorAll('.catalogue-grid > .catalogue-card').length,headings:[...root.querySelectorAll('h1,h2,h3')].filter(e=>!e.closest('[hidden]')).map(e=>norm(e.textContent)),footer:norm(document.querySelector('footer')?.textContent||''),tilePositions:[...root.querySelectorAll('.cocon-care-tile')].map(rect),header:rect(document.querySelector('header.nav')),mobileBook:rect(document.querySelector('#cocon-mobile-book')),footerLinks:[...document.querySelectorAll('footer a')].map(a=>a.getAttribute('href'))}});
+// Homepage entrance begins with the stylesheet, never after JS hydration.
+await page.emulateMedia({reducedMotion:'no-preference'});
+let releaseHome;gate=new Promise(r=>releaseHome=r);
+await page.goto(origin+'/',{waitUntil:'commit'});
+try{
+ const photo=page.locator('.hero-facade-photo');await photo.waitFor({state:'attached'});
+ await page.waitForFunction(()=>[...document.styleSheets].some(x=>x.href?.includes('site-motion.css')));
+ await page.waitForTimeout(100);
+ assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationName),'cocon-facade-intro','Facade animation starts with the first paint, not when scripts arrive');
+ await photo.evaluate(e=>window.firstFacade=e);
+ releaseHome();gate=null;
+ await page.waitForLoadState('load');await page.waitForTimeout(300);
+ assert.ok(await photo.evaluate(e=>e===window.firstFacade),'Facade image must not be re-created');
+ assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationName),'cocon-facade-intro');
+}finally{releaseHome();gate=null;}
+await page.emulateMedia({reducedMotion:'reduce'});
 const errors=[];
 for(const [width,height] of [[1366,768],[390,844]]){
  await page.setViewportSize({width,height});

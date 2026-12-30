@@ -19,20 +19,20 @@
     from {opacity:.35;translate:0 18px}
     to {opacity:1;translate:0 0}
   }
-  html.cocon-immersive #app .hero-home.with-storefront>.hero-facade-photo {
+  html[data-cocon-motion-page="home"] #app .hero-home.with-storefront>.hero-facade-photo {
     animation:cocon-facade-intro 2.8s cubic-bezier(.16,.76,.25,1) both;
   }
   /* Do not translate the homepage H1: its position is calculated from photo landmarks. */
-  html.cocon-immersive h1.cocon-motion-title {
+  html[data-cocon-motion-page="home"] #app .hero-home h1, html.cocon-immersive h1.cocon-motion-title {
     animation:cocon-heading-intro .95s cubic-bezier(.2,.8,.2,1) both;
   }
   html.cocon-immersive :is(.hero:not(.hero-home) .hero-photo,.hero:not(.hero-home) .hero-img,.company-translated .hero-photo) {
     animation:cocon-heading-intro 1s cubic-bezier(.2,.8,.2,1) .1s both;
   }
-  html.cocon-immersive #app .hero-home .hero-intro-panel>p {
+  html[data-cocon-motion-page="home"] #app .hero-home .hero-intro-panel>p {
     animation:cocon-soft-intro .9s cubic-bezier(.2,.8,.2,1) .18s both;
   }
-  html.cocon-immersive #app .hero-home .actions {
+  html[data-cocon-motion-page="home"] #app .hero-home .actions {
     animation:cocon-heading-intro .75s cubic-bezier(.2,.8,.2,1) .20s both;
   }
   html.cocon-immersive main .cocon-motion-target {
