@@ -9,16 +9,37 @@ const lightboxOpen=()=>document.getElementById('lightbox')?.classList.contains('
 function close(){if(!active)return;active.hidden=true;active=null;document.body.classList.remove('cocon-care-open');opener?.focus({preventScroll:true});opener=null;}
 function show(overlay,tile){if(active)close();active=overlay;opener=tile;overlay.hidden=false;document.body.classList.add('cocon-care-open');overlay.querySelector('.cocon-care-close')?.focus({preventScroll:true});}
 document.addEventListener('keydown',e=>{if(!active||lightboxOpen())return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){const q=[...active.querySelectorAll('button:not([disabled]),a[href],summary,[tabindex="0"]')].filter(x=>x.getClientRects().length&&!x.closest('[hidden]'));if(!q.length)return;const first=q[0],last=q[q.length-1];if(e.shiftKey&&(document.activeElement===first||!active.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!active.contains(document.activeElement))){e.preventDefault();first.focus()}}},true);
+// The French catalogue is already rendered in the document. Bind its controls
+// without rebuilding the grid or creating an intermediate legacy layout.
+const boundSections=new WeakSet();
+function bindCatalogue(section,route){
+ const tiles=[...section.querySelectorAll('.cocon-care-tile')],filters=[...section.querySelectorAll('.cocon-care-filter')];
+ if(tiles.length!==10||filters.length!==categories.length)return false;
+ const overlays=new Map(tiles.map(tile=>[tile.id.replace('catalogue-',''),{tile,overlay:document.getElementById(tile.getAttribute('aria-controls'))}]));
+ if([...overlays.values()].some(entry=>!entry.overlay))return false;
+ if(!boundSections.has(section)){
+  boundSections.add(section);
+  for(const {tile,overlay} of overlays.values()){
+   tile.addEventListener('click',()=>show(overlay,tile));
+   overlay.querySelector('.cocon-care-close')?.addEventListener('click',close);
+   overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+  }
+  filters.forEach((b,i)=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tiles.forEach(t=>t.hidden=categories[i]!=='all'&&t.dataset.category!==categories[i]);}));
+ }
+ const jump=overlays.get(route);if(jump)requestAnimationFrame(()=>{jump.tile.scrollIntoView({block:'nearest'});show(jump.overlay,jump.tile)});
+ return true;
+}
 window.coconUpgradeCatalogue=function(language='fr',route=''){
  if(active&&!active.isConnected){active=null;opener=null;document.body.classList.remove('cocon-care-open')}
  const section=document.querySelector('#app .planity-catalogue');if(!section)return;
+ if(section.querySelector('.cocon-catalogue-grid'))return bindCatalogue(section,route);
  const grid=section.querySelector('.catalogue-grid');if(!grid)return;
  const cards=[...grid.querySelectorAll(':scope > .catalogue-card')];if(cards.length!==10||cards.some(c=>!META.some(m=>m[0]===c.id)||!c.querySelector('.catalogue-photo')||!c.querySelector('.catalogue-body h2')))return;
  const L=I18N[language]||I18N.fr,header=section.querySelector('.sectiontop'),originalNote=header?.nextElementSibling,oldTitle=header?.querySelector('h1'),oldIntro=header?.querySelector('p');if(!oldTitle)return;
  const top=el('div','cocon-catalogue-topbar'),title=el('div','cocon-catalogue-title'),filters=el('div','cocon-catalogue-filters');filters.setAttribute('role','group');filters.setAttribute('aria-label',L[1]);
  title.append(oldTitle,el('span','cocon-catalogue-count',L[0].replace('23',String(cards.reduce((n,c)=>n+c.querySelectorAll('.catalogue-formulas details').length,0)))));top.append(title,filters);header.replaceWith(top);
  const tiles=el('div','cocon-catalogue-grid'),note=el('div','cocon-catalogue-note');grid.before(tiles);grid.after(note);if(oldIntro)note.append(oldIntro);if(originalNote?.tagName==='P')note.append(originalNote);
- const overlays=new Map(),buttons=[];
+ 
  for(const card of cards){
   const idx=META.findIndex(m=>m[0]===card.id),m=META[idx],visual=card.querySelector('.catalogue-photo'),body=card.querySelector('.catalogue-body'),detailTitle=body.querySelector('h2'),formulas=body.querySelectorAll('.catalogue-formulas details'),values=[...body.querySelectorAll('.catalogue-duration')].map(x=>{const p=x.textContent.match(/(\d+(?:[.,]\d+)?)\s*€|€\s*(\d+(?:[.,]\d+)?)/);return p?Number((p[1]||p[2]).replace(',','.')):NaN;}).filter(Number.isFinite);
   if(visual.tagName==='IMG')visual.style.removeProperty('border-radius');
@@ -27,11 +48,10 @@ window.coconUpgradeCatalogue=function(language='fr',route=''){
   const copy=el('span','cocon-care-tile-copy'),h=el('span','cocon-care-tile-title',L[11][idx]),benefit=el('span','cocon-care-benefit',L[12][idx]),tariff=el('span','cocon-care-tariff'),range=el('span','',formatRange(m[2],m[3],language)+(rangeLocale[language]||rangeLocale.fr)[1]),price=el('strong','',formatRange(...(values.length?[Math.min(...values),Math.max(...values)]:fallbackPrices[idx]),language)+' €');tariff.append(range,price);
   const more=el('span','cocon-care-more'),count=el('span','',formulas.length+' '+L[8]),go=el('span','',L[9]+' →');more.append(count,go);copy.append(h,benefit,tariff,more);tile.append(photo,copy);tiles.append(tile);
   const overlay=el('div','cocon-care-overlay');overlay.id='care-overlay-'+card.id;overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');detailTitle.id='care-title-'+card.id;overlay.setAttribute('aria-labelledby',detailTitle.id);
-  const panel=el('div','cocon-care-panel'),btn=el('button','cocon-care-close','×');btn.type='button';btn.setAttribute('aria-label',L[10]);panel.append(btn,card);overlay.append(panel);section.append(overlay);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});btn.addEventListener('click',close);tile.addEventListener('click',()=>show(overlay,tile));overlays.set(card.id,{overlay,tile});buttons.push(tile);
+  const panel=el('div','cocon-care-panel'),btn=el('button','cocon-care-close','×');btn.type='button';btn.setAttribute('aria-label',L[10]);panel.append(btn,card);overlay.append(panel);section.append(overlay);
  }
  grid.remove();
- for(const [i,key] of categories.entries()){const b=el('button','cocon-care-filter',L[i+1]);b.type='button';b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));buttons.forEach(t=>t.hidden=key!=='all'&&t.dataset.category!==key)});filters.append(b)}
- const jump=overlays.get(route);if(jump)requestAnimationFrame(()=>{jump.tile.scrollIntoView({block:'nearest'});show(jump.overlay,jump.tile)});
- return true;
+ for(const [i,key] of categories.entries()){const b=el('button','cocon-care-filter',L[i+1]);b.type='button';b.setAttribute('aria-pressed',String(i===0));filters.append(b)}
+ return bindCatalogue(section,route);
 };
 })();
