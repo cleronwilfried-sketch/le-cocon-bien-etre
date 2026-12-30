@@ -5,6 +5,10 @@
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   const selector = 'main:not(.legal-shell) :is(.sectiontop,.testimonials-heading,.photo-heading,.cures-heading,.cures-home-promo-inner>div,.split>.copy,.home-care-families>a,.testimonial-card,.salon-grid>button,.catalogue-card,.cure-offer,.premium-cards>.panel,.content>.panel,.company-grid,.company-translated-content .company-grid,.gift-option,.info-card)';
+  // Interior pages animate individual text blocks, not whole panels or images
+  // that are already on screen. This keeps first paint and hit targets stable.
+  const interior = root.dataset.coconMotionPage === 'interior';
+  const interiorSelector = 'main :is(h2,h3,p,.cocon-care-tile-copy,.salon-grid>button)';
   const wait = 'cocon-motion-wait';
   const show = 'cocon-motion-shown';
   const target = 'cocon-motion-target';
@@ -24,12 +28,12 @@
       if (!el.closest('[role="dialog"],dialog,.lightbox')) el.classList.add(title);
     });
     let count = 0;
-    const elements = [...document.querySelectorAll(selector)];
+    const elements = [...document.querySelectorAll(interior ? interiorSelector : selector)];
     const set = new Set(elements);
     for (const el of marked) if (!el.isConnected) {observer.unobserve(el);marked.delete(el);}
     for (const el of elements) {
       // No nested animations, forms, dialogs, maps, or interactive premium content.
-      if (marked.has(el) || el.closest('[role="dialog"],dialog,.lightbox,form,.contact-map,[aria-hidden="true"]')) continue;
+      if (marked.has(el) || el.closest('[role="dialog"],dialog,.lightbox,form,.contact-map,[aria-hidden="true"]') || (interior && el.closest('details,.catalogue-formulas,[hidden],nav'))) continue;
       if (el.querySelector('form,iframe,[role="dialog"],dialog')) continue;
       let ancestor = el.parentElement;
       while (ancestor && !set.has(ancestor)) ancestor = ancestor.parentElement;
@@ -38,6 +42,9 @@
       const r = el.getBoundingClientRect();
       if (r.height <= 0 || r.width <= 0 || r.height > window.innerHeight * 2) continue;
       marked.add(el);
+      // Do not set motion classes on any already-visible interior text,
+      // including after viewport resize, bfcache restoration, or a deep link.
+      if (interior && (r.top < window.innerHeight + 24 || el.contains(document.activeElement))) continue;
       el.classList.add(target);
       el.style.setProperty('--cocon-motion-delay', ((count++) % 3) * 70 + 'ms');
       // Keep everything visible in the first screen and content already passed.
@@ -66,7 +73,7 @@
     try {
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
-      }, {threshold:.04});
+      }, interior ? {threshold:.04,rootMargin:'0px 0px -2% 0px'} : {threshold:.04});
       root.classList.add(enabled);
       scan();
       if ('MutationObserver' in window) {
