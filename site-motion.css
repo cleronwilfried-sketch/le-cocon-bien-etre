@@ -6,9 +6,6 @@
     animation:none!important;
   }
 
-  @view-transition { navigation:auto; }
-  ::view-transition-old(root) {animation-duration:180ms}
-  ::view-transition-new(root) {animation-duration:320ms}
 
   @keyframes cocon-facade-intro {
     from {scale:1.065;opacity:.72}
@@ -75,4 +72,35 @@
   main .cocon-motion-target,h1.cocon-motion-title {animation:none!important;transition:none!important;opacity:1!important;translate:none!important}
   #app .hero-home .hero-facade-photo {animation:none!important}
   .lightbox.open #big-image {animation:none!important}
+}
+
+/* 30/12 : une seule image à la fois lors de la navigation.
+   Le mouvement immersif de l'accueil est conservé. Ailleurs, fondu seul. */
+@view-transition { navigation:none; }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes cocon-page-fade {from{opacity:.55}to{opacity:1}}
+  html[data-cocon-motion-page="interior"] :is(body > .hero,body > main) {
+    animation:cocon-page-fade .48s ease-out;
+  }
+  /* A keyboard focus or an open dialog must never be delayed by a fade. */
+  html[data-cocon-motion-page="interior"] main:focus-within,
+  html[data-cocon-motion-page="interior"] main:has([role="dialog"][aria-hidden="false"],dialog[open]) {
+    animation:none!important;
+  }
+  html[data-cocon-motion-page="interior"] h1.cocon-motion-title,
+  html[data-cocon-motion-page="interior"] :is(.hero:not(.hero-home) .hero-photo,.hero:not(.hero-home) .hero-img,.company-translated .hero-photo),
+  html[data-cocon-motion-page="interior"] #app :is(.sectiontop,.testimonials-heading,.photo-heading,.cures-home-promo-inner>div,.split>.copy,.home-care-families>a,.testimonial-card,.salon-grid>button) {
+    animation:none!important;
+  }
+  html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target {
+    translate:none!important;
+    transition:opacity .55s ease,transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+    transition-delay:0ms;
+  }
+  html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target.cocon-motion-wait {opacity:.55;}
+  html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target.cocon-motion-shown,
+  html[data-cocon-motion-page="interior"].cocon-immersive main .cocon-motion-target:focus-within {opacity:1;}
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-cocon-motion-page="interior"] :is(body > .hero,body > main) {animation:none!important}
 }
